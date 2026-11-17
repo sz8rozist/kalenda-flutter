@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_gate/viewmodel/app_gate_viewmodel.dart';
 import '../../app_lock/viewmodel/app_lock_viewmodel.dart';
-import '../../auth/viewmodel/customer_session_viewmodel.dart';
 import '../../staff/viewmodel/staff_session_viewmodel.dart';
 
 /// Az indítás: megvárja a munkamenetet, a szerver-beállításokat és az alkalmazászárat, de legalább egy rövid ideig
@@ -14,7 +13,6 @@ class StartupViewModel extends AsyncNotifier<void> {
   @override
   Future<void> build() async {
     final loading = Future.wait<Object?>([
-      ref.watch(customerSessionProvider.future),
       ref.watch(staffSessionProvider.future),
       ref.watch(remoteConfigProvider.future),
       ref.watch(appLockProvider.future),

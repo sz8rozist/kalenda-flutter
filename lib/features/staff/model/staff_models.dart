@@ -10,14 +10,10 @@ class StaffUser {
     required this.email,
     required this.isStaff,
     required this.isOwner,
-    this.isAdmin = false,
     this.businessName,
     this.businessId,
     this.businessSlug,
   });
-
-  /// A platform adminisztrátora (az admin felület elérhető).
-  final bool isAdmin;
 
   final String? businessSlug;
 
@@ -39,7 +35,6 @@ class StaffUser {
       email: j['email'] as String? ?? '',
       isStaff: roles['staff'] as bool? ?? false,
       isOwner: roles['business_owner'] as bool? ?? false,
-      isAdmin: roles['admin'] as bool? ?? false,
       businessName: (business?['name'] ?? staffBusiness?['name']) as String?,
       businessId: ((business?['id'] ?? staffBusiness?['id']) as num?)?.toInt(),
       businessSlug: (business?['slug'] ?? staffBusiness?['slug']) as String?,
@@ -103,13 +98,19 @@ class ClockState {
   bool get isClockedIn => openSince != null;
 
   factory ClockState.fromJson(Map<String, dynamic>? j) => ClockState(
-        openSince: j?['open_since'] == null ? null : DateTime.parse(j!['open_since'] as String),
-        isStale: j?['is_stale'] as bool? ?? false,
-      );
+    openSince: j?['open_since'] == null ? null : DateTime.parse(j!['open_since'] as String),
+    isStale: j?['is_stale'] as bool? ?? false,
+  );
 }
 
 class PortalDashboard {
-  PortalDashboard({required this.staffName, required this.businessName, required this.todayCount, required this.upcoming, required this.clock});
+  PortalDashboard({
+    required this.staffName,
+    required this.businessName,
+    required this.todayCount,
+    required this.upcoming,
+    required this.clock,
+  });
 
   final String staffName;
   final String businessName;
@@ -118,12 +119,12 @@ class PortalDashboard {
   final ClockState clock;
 
   factory PortalDashboard.fromJson(Map<String, dynamic> j) => PortalDashboard(
-        staffName: (j['staff'] as Map<String, dynamic>?)?['name'] as String? ?? '',
-        businessName: (j['business'] as Map<String, dynamic>?)?['name'] as String? ?? '',
-        todayCount: (j['today_count'] as num?)?.toInt() ?? 0,
-        upcoming: _list(j['upcoming'], PortalAppointment.fromJson),
-        clock: ClockState.fromJson(j['time_clock'] as Map<String, dynamic>?),
-      );
+    staffName: (j['staff'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+    businessName: (j['business'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+    todayCount: (j['today_count'] as num?)?.toInt() ?? 0,
+    upcoming: _list(j['upcoming'], PortalAppointment.fromJson),
+    clock: ClockState.fromJson(j['time_clock'] as Map<String, dynamic>?),
+  );
 }
 
 class PortalLeave {
@@ -134,10 +135,10 @@ class PortalLeave {
   final String? reason;
 
   factory PortalLeave.fromJson(Map<String, dynamic> j) => PortalLeave(
-        dateFrom: DateTime.parse(j['date_from'] as String),
-        dateTo: DateTime.parse(j['date_to'] as String),
-        reason: j['reason'] as String?,
-      );
+    dateFrom: DateTime.parse(j['date_from'] as String),
+    dateTo: DateTime.parse(j['date_to'] as String),
+    reason: j['reason'] as String?,
+  );
 }
 
 class PortalCalendar {
@@ -146,10 +147,8 @@ class PortalCalendar {
   final List<PortalAppointment> appointments;
   final List<PortalLeave> leaves;
 
-  factory PortalCalendar.fromJson(Map<String, dynamic> j) => PortalCalendar(
-        appointments: _list(j['appointments'], PortalAppointment.fromJson),
-        leaves: _list(j['leaves'], PortalLeave.fromJson),
-      );
+  factory PortalCalendar.fromJson(Map<String, dynamic> j) =>
+      PortalCalendar(appointments: _list(j['appointments'], PortalAppointment.fromJson), leaves: _list(j['leaves'], PortalLeave.fromJson));
 }
 
 /// A saját szabadság-igénylés (`/staff-portal/leave-requests`); a status: pending | approved | rejected | cancelled.
@@ -165,10 +164,10 @@ class LeaveRequest {
   bool get cancellable => status == 'pending';
 
   factory LeaveRequest.fromJson(Map<String, dynamic> j) => LeaveRequest(
-        id: (j['id'] as num).toInt(),
-        dateFrom: DateTime.parse(j['date_from'] as String),
-        dateTo: DateTime.parse(j['date_to'] as String),
-        status: j['status'] as String? ?? '',
-        reason: j['reason'] as String?,
-      );
+    id: (j['id'] as num).toInt(),
+    dateFrom: DateTime.parse(j['date_from'] as String),
+    dateTo: DateTime.parse(j['date_to'] as String),
+    status: j['status'] as String? ?? '',
+    reason: j['reason'] as String?,
+  );
 }

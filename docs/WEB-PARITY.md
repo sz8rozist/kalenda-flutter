@@ -4,17 +4,7 @@ A webes felület (`kalenda/resources/js/Pages`) és a mobilapp összevetése. A 
 „csak" mobil-felületet igényelnek. Állapot: ✅ kész · 🟡 részben · ⬜ hiányzik.
 
 ## Ügyfél (nyilvános foglalás és fiók)
-| Web | Mobil |
-|---|---|
-| Foglalás (Booking/Show), csoportos alkalom, várólista | ✅ |
-| Foglalás kezelése, áthelyezés, lemondás (Manage, Cancel, Cancelled) | ✅ |
-| Fizetés, megszakított fizetés (PaymentCancelled) | ✅ |
-| Bérlet / ajándékutalvány vásárlás (PassPurchaseModal, PassSuccess, Voucher) | ✅ (Stripe Checkout böngészőben) |
-| Értékelés (Review/Show) | ✅ |
-| Ügyfélfiók (CustomerAccount) | ✅ |
-| Várólista-leiratkozás (WaitlistRemoved), marketing-leiratkozás | ✅ (a marketing-leiratkozás a szerver oldalán, böngészőben fejeződik be) |
-| Ügyfél-dokumentumok (számla/nyugta letöltése a Fiókomban) | ✅ |
-| Eszköz-kölcsönzés (rentals): erőforrás és időtartam választás, foglalás | ✅ |
+Az app hatóköre 2026-11 óta a vállalkozó és a munkatársak; az ügyfél-oldal (foglalás, foglalás kezelése, ügyfélfiók, értékelés, bérletvásárlás) kikerült, az ügyfelek a webes oldalt használják.
 
 ## Munkatárs-portál (StaffPortal)
 | Web | Mobil |
@@ -58,7 +48,7 @@ A webes felület (`kalenda/resources/js/Pages`) és a mobilapp összevetése. A 
 | Fiók: jelszócsere, elfelejtett jelszó, visszajelzés (Profile, Feedback, ForgotPassword) | ✅ |
 
 ## Admin
-Irányítópult, vállalkozások (be/kikapcsolás), foglalások, visszajelzések (megválaszolás) | ✅
+Kikerült az appból (2026-11): a platform-üzemeltetés a webes felületen marad.
 
 ## Megjegyzések
 - ⚠ **Előfizetés:** az App Store / Play szabályai szerint a digitális előfizetést az alkalmazáson belül az áruház fizetési rendszerével kell

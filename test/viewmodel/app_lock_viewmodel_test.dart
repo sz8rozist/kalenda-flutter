@@ -9,28 +9,25 @@ import '../support/fakes.dart';
 void main() {
   late DateTime now;
 
-  ProviderContainer container({required FakeAppLockRepository repository, String? customerToken, String? staffToken}) {
+  ProviderContainer container({required FakeAppLockRepository repository, String? staffToken}) {
     now = DateTime(2026, 11, 5, 12);
-    final c = ProviderContainer.test(overrides: [
-      appLockRepositoryProvider.overrideWithValue(repository),
-      tokenStoreProvider.overrideWithValue(FakeTokenStore(customer: customerToken, staff: staffToken)),
-      appLockClockProvider.overrideWithValue(() => now),
-    ]);
+    final c = ProviderContainer.test(
+      overrides: [
+        appLockRepositoryProvider.overrideWithValue(repository),
+        tokenStoreProvider.overrideWithValue(FakeTokenStore(staff: staffToken)),
+        appLockClockProvider.overrideWithValue(() => now),
+      ],
+    );
     c.listen(appLockProvider, (_, _) {});
     return c;
   }
 
   group('indításkori zárolás', () {
     test('bekapcsolva, támogatva és belépett fiókkal: zárolt', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: true), staffToken: 'tok');
       final state = await c.read(appLockProvider.future);
 
       expect(state.locked, isTrue);
-    });
-
-    test('a munkatársi belépés is számít', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true), staffToken: 'tok');
-      expect((await c.read(appLockProvider.future)).locked, isTrue);
     });
 
     test('belépett fiók nélkül nincs mit védeni', () async {
@@ -39,17 +36,17 @@ void main() {
     });
 
     test('kikapcsolva vagy nem támogatott eszközön nem zárol', () async {
-      final off = container(repository: FakeAppLockRepository(enabled: false), customerToken: 'tok');
+      final off = container(repository: FakeAppLockRepository(enabled: false), staffToken: 'tok');
       expect((await off.read(appLockProvider.future)).locked, isFalse);
 
-      final unsupported = container(repository: FakeAppLockRepository(enabled: true, supported: false), customerToken: 'tok');
+      final unsupported = container(repository: FakeAppLockRepository(enabled: true, supported: false), staffToken: 'tok');
       expect((await unsupported.read(appLockProvider.future)).locked, isFalse);
     });
   });
 
   group('háttérből visszatérés', () {
     test('a türelmi idő alatt nem zárol', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: true), staffToken: 'tok');
       final notifier = c.read(appLockProvider.notifier);
       await c.read(appLockProvider.future);
       await notifier.unlock('ok'); // feloldjuk az indításkori zárat
@@ -62,7 +59,7 @@ void main() {
     });
 
     test('a türelmi idő után zárol', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: true), staffToken: 'tok');
       final notifier = c.read(appLockProvider.notifier);
       await c.read(appLockProvider.future);
       await notifier.unlock('ok');
@@ -75,7 +72,7 @@ void main() {
     });
 
     test('kikapcsolt zárnál soha nem zárol', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: false), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: false), staffToken: 'tok');
       final notifier = c.read(appLockProvider.notifier);
       await c.read(appLockProvider.future);
 
@@ -89,7 +86,7 @@ void main() {
 
   group('feloldás és beállítás', () {
     test('sikeres azonosítás feloldja', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: true), staffToken: 'tok');
       await c.read(appLockProvider.future);
 
       await c.read(appLockProvider.notifier).unlock('ok');
@@ -100,7 +97,7 @@ void main() {
     });
 
     test('sikertelen azonosítás zárolva hagyja, és jelzi', () async {
-      final c = container(repository: FakeAppLockRepository(enabled: true, authenticates: false), customerToken: 'tok');
+      final c = container(repository: FakeAppLockRepository(enabled: true, authenticates: false), staffToken: 'tok');
       await c.read(appLockProvider.future);
 
       await c.read(appLockProvider.notifier).unlock('ok');

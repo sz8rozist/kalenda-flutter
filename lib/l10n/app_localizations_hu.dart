@@ -12,28 +12,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appTitle => 'Kalenda';
 
   @override
-  String get loginTitle => 'Belépés';
-
-  @override
-  String get loginIntro =>
-      'Add meg az e-mail-címed, és küldünk egy belépő linket.';
-
-  @override
   String get email => 'E-mail-cím';
-
-  @override
-  String get sendLink => 'Belépő link küldése';
-
-  @override
-  String get linkSent =>
-      'Ha az e-mail-cím szerepel nálunk, elküldtük a belépő linket.';
-
-  @override
-  String get tokenLabel => 'Kód a levélből';
-
-  @override
-  String get tokenHelp =>
-      'Másold be a levélben kapott linket (vagy a kódot a /belepes/ után).';
 
   @override
   String get updateRequiredTitle => 'Frissítés szükséges';
@@ -92,13 +71,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Valami félresiklott a szerveren. Próbáld újra egy kicsit később.';
 
   @override
-  String get welcomeTitle => 'Foglalj időpontot pár koppintással';
-
-  @override
-  String get welcomeText =>
-      'Keresd meg kedvenc szalonod, stúdiód vagy edződ, és foglalj online.';
-
-  @override
   String get splashTagline => 'Időpontfoglalás egyszerűen';
 
   @override
@@ -111,9 +83,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String upcomingBookings(int count) {
     return '$count közelgő foglalás';
   }
-
-  @override
-  String get ownerManage => 'Kezelés';
 
   @override
   String get ownerLeaves => 'Szabadságkérelmek';
@@ -259,119 +228,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sendReminder => 'Fizetési emlékeztető küldése';
 
   @override
-  String get scanQr => 'QR-kód beolvasása';
-
-  @override
-  String get scanQrTitle => 'QR-kód beolvasása';
-
-  @override
-  String get scanQrHint =>
-      'Irányítsd a kamerát a vállalkozás foglalási QR-kódjára.';
-
-  @override
-  String get cameraUnavailable =>
-      'A kamera nem érhető el. Engedélyezd a kamera használatát a beállításokban.';
-
-  @override
-  String get addToCalendar => 'Mentés a naptárba';
-
-  @override
-  String get passesAndVouchers => 'Bérletek és utalványok';
-
-  @override
-  String get passPurchaseTitle => 'Bérlet / utalvány vásárlása';
-
-  @override
-  String sessionsCountLabel(int count) {
-    return '$count alkalom';
-  }
-
-  @override
-  String valueLabel(String value) {
-    return 'Érték: $value';
-  }
-
-  @override
-  String validityDaysLabel(int days) {
-    return '$days napig érvényes';
-  }
-
-  @override
-  String get passBuyerEmail =>
-      'Az e-mail-címed (ide megy a bizonylat és a kód)';
-
-  @override
-  String get passGift => 'Ajándékba veszem';
-
-  @override
   String get recipientName => 'A megajándékozott neve';
-
-  @override
-  String get recipientEmail => 'A megajándékozott e-mail-címe';
-
-  @override
-  String get senderName => 'A te neved (ajándékozó)';
-
-  @override
-  String get giftMessage => 'Üzenet az ajándékhoz';
-
-  @override
-  String get passBuy => 'Tovább a fizetéshez';
-
-  @override
-  String get passAfterPayment =>
-      'A fizetés a böngészőben történik. Utána a bérleted a Fiókom fülön jelenik meg (a vásárláskor megadott e-mail-címmel belépve).';
-
-  @override
-  String get reviewTitle => 'Értékelés';
-
-  @override
-  String get reviewQuestion => 'Hogy tetszett a szolgáltatás?';
-
-  @override
-  String get reviewFeedback => 'Szeretnél hozzáfűzni valamit? (nem kötelező)';
-
-  @override
-  String get reviewSubmit => 'Értékelés elküldése';
-
-  @override
-  String get reviewThanks => 'Köszönjük az értékelésed!';
-
-  @override
-  String get reviewOnGoogle => 'Értékelés a Google-on is';
 
   @override
   String get groupSessions => 'Csoportos alkalmak';
 
   @override
-  String get groupSessionTitle => 'Jelentkezés alkalomra';
-
-  @override
   String placesLeft(int count) {
     return '$count szabad hely';
   }
-
-  @override
-  String get sessionFull => 'Betelt';
-
-  @override
-  String get joinSession => 'Jelentkezem';
-
-  @override
-  String get joinWaitlist => 'Várólistára iratkozom';
-
-  @override
-  String get waitlistJoined =>
-      'Feliratkoztál a várólistára, értesítünk, ha felszabadul egy időpont.';
-
-  @override
-  String get orSignInWith => 'vagy';
-
-  @override
-  String get continueWithApple => 'Folytatás Apple-fiókkal';
-
-  @override
-  String get continueWithGoogle => 'Folytatás Google-fiókkal';
 
   @override
   String get settingsTitle => 'Beállítások';
@@ -418,31 +283,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sendEmailLabel => 'Értesítő e-mail az ügyfélnek';
 
   @override
-  String get backToStart => 'Vissza a kezdőlapra';
-
-  @override
   String get signIn => 'Belépés';
 
   @override
   String get signOut => 'Kijelentkezés';
 
   @override
-  String get myAppointments => 'Foglalásaim';
-
-  @override
-  String get newBooking => 'Új foglalás';
-
-  @override
   String get upcoming => 'Közelgő';
-
-  @override
-  String get past => 'Korábbi';
-
-  @override
-  String get noUpcoming => 'Nincs közelgő foglalásod.';
-
-  @override
-  String get noPast => 'Még nincs korábbi foglalásod.';
 
   @override
   String get retry => 'Újra';
@@ -464,13 +311,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get findBusinessTitle => 'Vállalkozás keresése';
-
-  @override
-  String get findBusinessIntro =>
-      'Írd be a vállalkozás foglalási címét (azonosítóját), vagy másold be a foglalási linket.';
-
-  @override
   String get businessSlug => 'Azonosító vagy link';
 
   @override
@@ -480,31 +320,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get services => 'Szolgáltatások';
 
   @override
-  String get book => 'Foglalás';
-
-  @override
-  String get bookingTitle => 'Időpontfoglalás';
-
-  @override
   String get staffLabel => 'Munkatárs';
 
   @override
   String get addons => 'Kiegészítők';
 
   @override
-  String get dateLabel => 'Dátum';
-
-  @override
   String get pickDate => 'Válassz napot';
 
   @override
-  String get timeLabel => 'Időpont';
-
-  @override
   String get noSlots => 'Ezen a napon nincs szabad időpont.';
-
-  @override
-  String get yourDetails => 'Adataid';
 
   @override
   String get name => 'Név';
@@ -516,38 +341,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get notes => 'Megjegyzés';
 
   @override
-  String get passCode => 'Bérletkód (ha van)';
-
-  @override
   String get marketingConsent => 'Hírlevelet kérek';
 
   @override
-  String get confirmBooking => 'Foglalás megerősítése';
-
-  @override
-  String get payDeposit => 'Fizetés';
-
-  @override
-  String get bookingDone => 'Sikeres foglalás';
-
-  @override
-  String get bookingDoneText => 'A visszaigazolást elküldtük e-mailben.';
-
-  @override
-  String get paymentRequired =>
-      'A foglalás véglegesítéséhez fizetés szükséges.';
-
-  @override
-  String get payNow => 'Fizetés most';
-
-  @override
-  String get manageBooking => 'Foglalás kezelése';
-
-  @override
   String get reschedule => 'Áthelyezés';
-
-  @override
-  String get cancelBooking => 'Lemondás';
 
   @override
   String get cancelConfirmTitle => 'Biztosan lemondod?';
@@ -577,25 +374,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get call => 'Hívás';
 
   @override
-  String get backToBookings => 'Vissza a foglalásokhoz';
-
-  @override
   String get required => 'A mező megadása kötelező.';
 
   @override
   String get invalidEmail => 'Érvénytelen e-mail-cím.';
 
   @override
-  String get accountTitle => 'Fiókom';
-
-  @override
   String get profile => 'Profil';
 
   @override
   String get save => 'Mentés';
-
-  @override
-  String get loyaltyTitle => 'Hűségpontok';
 
   @override
   String loyaltyBalance(int points) {
@@ -608,51 +396,15 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get passesTitle => 'Bérletek és utalványok';
-
-  @override
   String sessionsLeft(int count) {
     return '$count alkalom van hátra';
-  }
-
-  @override
-  String balanceLeft(String value) {
-    return 'Egyenleg: $value';
-  }
-
-  @override
-  String expiresOn(String date) {
-    return 'Lejár: $date';
   }
 
   @override
   String get expired => 'Lejárt';
 
   @override
-  String get consentsTitle => 'Hírlevél-hozzájárulások';
-
-  @override
   String get nothingYet => 'Még nincs itt semmi.';
-
-  @override
-  String get deleteAccount => 'Fiók törlése';
-
-  @override
-  String get deleteAccountTitle => 'Biztosan törlöd a fiókod?';
-
-  @override
-  String get deleteAccountText =>
-      'A személyes adataid törlődnek, a belépésed és az eszközeid megszűnnek. Ez nem vonható vissza. Közelgő foglalással nem törölhető a fiók.';
-
-  @override
-  String get staffLoginLink => 'Munkatárs vagy vállalkozó vagyok';
-
-  @override
-  String get staffLoginTitle => 'Belépés munkatársként';
-
-  @override
-  String get staffLoginIntro =>
-      'Lépj be a Kalenda-fiókod e-mail-címével és jelszavával.';
 
   @override
   String get password => 'Jelszó';
@@ -750,9 +502,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get leaveDay => 'Szabadság';
 
   @override
-  String get ownerLoginLink => 'Vállalkozóként lépek be';
-
-  @override
   String get ownerOverview => 'Áttekintés';
 
   @override
@@ -778,11 +527,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get receivablesTitle => 'Kintlévőségek';
 
   @override
-  String receivablesOutstanding(String amount, int count) {
-    return 'Nyitott: $amount ($count db)';
-  }
-
-  @override
   String receivablesOverdue(String amount, int count) {
     return 'Lejárt: $amount ($count db)';
   }
@@ -804,18 +548,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get favorites => 'Kedvenceid';
-
-  @override
-  String get recentBusinesses => 'Legutóbb megnyitott';
-
-  @override
-  String get addFavorite => 'Hozzáadás a kedvencekhez';
-
-  @override
-  String get removeFavorite => 'Eltávolítás a kedvencek közül';
-
-  @override
   String get offlineBanner => 'Nincs internetkapcsolat';
 
   @override
@@ -825,70 +557,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get skip => 'Kihagyom';
 
   @override
-  String get getStarted => 'Kezdjük';
-
-  @override
-  String get onboardingTitle1 => 'Találd meg a helyed';
-
-  @override
-  String get onboardingText1 =>
-      'Szalonok, stúdiók, edzők – keresd meg név szerint, link alapján vagy olvasd be a QR-kódot.';
-
-  @override
-  String get onboardingTitle2 => 'Foglalj pár koppintással';
-
-  @override
-  String get onboardingText2 =>
-      'Válassz szolgáltatást, szakembert és szabad időpontot, a visszaigazolás azonnal megvan.';
-
-  @override
-  String get onboardingTitle3 => 'Mindig tudsz róla';
-
-  @override
-  String get onboardingText3 =>
-      'Emlékeztetőt kapsz, a foglalásaidat egy helyen látod, és bármikor áthelyezheted vagy lemondhatod.';
-
-  @override
-  String get stepStaff => 'Kivel és mit?';
-
-  @override
-  String get stepDateTime => 'Mikor?';
-
-  @override
-  String get stepDetails => 'Adataid';
-
-  @override
   String get pickAnotherDate => 'Másik nap';
 
   @override
-  String get dayToday => 'Ma';
-
-  @override
-  String get dayTomorrow => 'Holnap';
-
-  @override
-  String get bookingDoneTitle => 'Sikeres foglalás!';
-
-  @override
-  String get statusLabelPrefix => 'Állapot';
-
-  @override
-  String get customerLabel => 'Ügyfél';
-
-  @override
-  String get offlineShowingSaved => 'Mentett adatok látszanak';
-
-  @override
-  String get remindersTitle => 'Értesítések';
-
-  @override
-  String get profileInitial => 'Profil';
-
-  @override
   String get actionDelete => 'Törlés';
-
-  @override
-  String get actionAdd => 'Új';
 
   @override
   String get dialogCancel => 'Mégse';
@@ -976,9 +648,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get inviteStaff => 'Meghívó küldése';
 
   @override
-  String get inviteSent => 'A meghívó elment.';
-
-  @override
   String get revokeAccess => 'Hozzáférés megvonása';
 
   @override
@@ -1045,9 +714,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String loyaltyRedeemed(String discount) {
     return 'Beváltva: $discount kedvezmény';
   }
-
-  @override
-  String get loyaltyNoReward => 'Nincs elég pont a jutalomhoz.';
 
   @override
   String get loyaltyHistory => 'Előzmények';
@@ -1392,9 +1058,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get registerDeleteTitle => 'Törlöd a tételt?';
 
   @override
-  String get registerToday => 'Ma';
-
-  @override
   String get ownerProducts => 'Termékek és készlet';
 
   @override
@@ -1405,9 +1068,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get newProduct => 'Új termék';
-
-  @override
-  String get editProduct => 'Termék szerkesztése';
 
   @override
   String get productPrice => 'Eladási ár (Ft)';
@@ -1437,9 +1097,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get sellQuantity => 'Mennyiség';
 
   @override
-  String get productSold => 'Az eladás rögzítve.';
-
-  @override
   String stockLabel(int count) {
     return 'Készlet: $count';
   }
@@ -1449,9 +1106,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get newSupplier => 'Új beszállító';
-
-  @override
-  String get editSupplier => 'Beszállító szerkesztése';
 
   @override
   String get supplierContact => 'Kapcsolattartó';
@@ -1467,9 +1121,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get orderSupplier => 'Beszállító';
-
-  @override
-  String get orderLines => 'Tételek';
 
   @override
   String get orderLineDescription => 'Megnevezés';
@@ -1529,9 +1180,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get newPassType => 'Új típus';
-
-  @override
-  String get passTypeKind => 'Fajta';
 
   @override
   String get passTypeSessions => 'Alkalmak száma';
@@ -1598,9 +1246,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get newCampaign => 'Új kampány';
-
-  @override
-  String get editCampaign => 'Kampány szerkesztése';
 
   @override
   String get campaignName => 'Belső név';
@@ -1954,9 +1599,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'A régi hivatkozás megszűnik, a naptáraidban újra fel kell venned az újat.';
 
   @override
-  String get settingsSaved => 'Mentve';
-
-  @override
   String get forgotPassword => 'Elfelejtett jelszó';
 
   @override
@@ -2054,87 +1696,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get feedbackSend => 'Küldés';
-
-  @override
-  String get feedbackThanks => 'Köszönjük a visszajelzést!';
-
-  @override
-  String get adminTitle => 'Adminisztráció';
-
-  @override
-  String get adminOverview => 'Áttekintés';
-
-  @override
-  String get adminBusinesses => 'Vállalkozások';
-
-  @override
-  String get adminAppointments => 'Foglalások';
-
-  @override
-  String get adminFeedback => 'Visszajelzések';
-
-  @override
-  String adminUsers(int count) {
-    return 'Felhasználók: $count';
-  }
-
-  @override
-  String adminBusinessCount(int count) {
-    return 'Vállalkozások: $count';
-  }
-
-  @override
-  String adminAppointmentCount(int count) {
-    return 'Foglalások: $count';
-  }
-
-  @override
-  String adminToday(int count) {
-    return 'Ma: $count';
-  }
-
-  @override
-  String adminThisMonth(int count) {
-    return 'Ebben a hónapban: $count';
-  }
-
-  @override
-  String adminActiveSubscriptions(int count) {
-    return 'Aktív előfizetés: $count';
-  }
-
-  @override
-  String adminPlans(int free, int basic, int pro) {
-    return 'Csomagok: próba $free · alap $basic · profi $pro';
-  }
-
-  @override
-  String get adminActive => 'Aktív';
-
-  @override
-  String get adminInactive => 'Kikapcsolva';
-
-  @override
-  String get adminAllStatuses => 'Mind';
-
-  @override
-  String get feedbackStatusNew => 'Beérkezett';
-
-  @override
-  String get feedbackStatusInProgress => 'Folyamatban';
-
-  @override
-  String get feedbackStatusResolved => 'Megoldva';
-
-  @override
-  String get feedbackStatusRejected => 'Elutasítva';
-
-  @override
-  String get feedbackAnswer => 'Válasz';
-
-  @override
-  String get feedbackAnswerPlaceholder =>
-      'Válasz a felhasználónak (nem kötelező)';
 
   @override
   String get ownerAddons => 'Kiegészítők';
@@ -2295,63 +1856,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get markAllRead => 'Mind olvasott';
 
   @override
-  String get customerInvoicesTitle => 'Számláim';
-
-  @override
-  String get invoiceOpenPdf => 'Számla megnyitása';
-
-  @override
-  String get rentalsTitle => 'Bérelhető';
-
-  @override
-  String rentalPricePerHour(String price) {
-    return '$price / óra';
-  }
-
-  @override
-  String get waitlistRemoveTitle => 'Leiratkozás a várólistáról';
-
-  @override
-  String get waitlistRemoveDone =>
-      'Leiratkoztál a várólistáról, több értesítést nem küldünk.';
-
-  @override
-  String get unsubscribeTitle => 'Leiratkozás a hírlevélről';
-
-  @override
-  String get unsubscribeText => 'A leiratkozást a böngészőben fejezheted be.';
-
-  @override
-  String get openInBrowser => 'Megnyitás a böngészőben';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Szia, $name!';
-  }
-
-  @override
-  String get homeGreetingGuest => 'Szia!';
-
-  @override
-  String get homeQuestion => 'Mikor jössz legközelebb?';
-
-  @override
-  String get nextAppointmentLabel => 'Következő időpontod';
-
-  @override
   String get languageTitle => 'Nyelv';
 
   @override
   String get languageSystem => 'Rendszer';
-
-  @override
-  String get rebook => 'Újra foglalok';
-
-  @override
-  String get mapOpen => 'Térkép';
-
-  @override
-  String get mapDirections => 'Útvonal';
 
   @override
   String get ownerQr => 'QR-plakát';

@@ -30,6 +30,8 @@ Ami **hiányzik** a mobilhoz:
 | Minimum kliensverzió | nincs kényszerfrissítési mechanizmus |
 | Univerzális linkek | `apple-app-site-association`, `assetlinks.json` a Caddyből kiszolgálva |
 
+> **Hatókör-változás (2026-11):** az app csak a vállalkozóknak és a munkatársaknak szól. Az „Ügyfél" szakasz és az üzemeltetői (admin) felület kikerült; az alábbi ügyfél-pontok csak a webes foglalásra vonatkoznak.
+
 ## 2. Célcsoportok és funkciók
 
 ### Ügyfél (1. fázis – MVP)

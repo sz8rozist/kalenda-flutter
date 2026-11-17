@@ -9,7 +9,7 @@ import 'package:kalenda_mobile/features/owner/model/finance_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/owner_tools_viewmodels.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/settings_viewmodels.dart';
 
-ApiClient _api() => ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {});
+ApiClient _api() => ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {});
 
 class _FakeSettings extends SettingsRepository {
   _FakeSettings() : super(_api());
@@ -23,7 +23,8 @@ class _FakeSettings extends SettingsRepository {
   Future<void> saveStaffHours(int businessId, int staffId, List<StaffHour> hours) async => calls.add('hours:$staffId:${hours.length}');
 
   @override
-  Future<void> saveServiceMaterials(int businessId, int serviceId, Map<int, double> materials) async => calls.add('materials:$serviceId:$materials');
+  Future<void> saveServiceMaterials(int businessId, int serviceId, Map<int, double> materials) async =>
+      calls.add('materials:$serviceId:$materials');
 
   @override
   Future<void> uploadImage(int businessId, String kind, String filePath) async => calls.add('upload:$kind');
@@ -48,7 +49,9 @@ class _Picker extends ImagePickerGateway {
 void main() {
   test('a kiegészítő, a munkaidő, az anyagok és a fotó a megfelelő végpontra kerülnek', () async {
     final settings = _FakeSettings();
-    final container = ProviderContainer(overrides: [settingsRepositoryProvider.overrideWithValue(settings), imagePickerProvider.overrideWithValue(const _Picker())]);
+    final container = ProviderContainer(
+      overrides: [settingsRepositoryProvider.overrideWithValue(settings), imagePickerProvider.overrideWithValue(const _Picker())],
+    );
     addTearDown(container.dispose);
     final actions = container.read(extrasActionsProvider.notifier);
 
@@ -79,7 +82,10 @@ void main() {
     expect(week.firstWhere((h) => h.dayOfWeek == 0).isDayOff, isTrue);
     expect(week.firstWhere((h) => h.dayOfWeek == 6).startAt, '08:00');
     expect(week.firstWhere((h) => h.dayOfWeek == 2).isDayOff, isFalse);
-    expect(const StaffHour(dayOfWeek: 1, startAt: '09:00', endAt: '17:00', isDayOff: true).toJson(), {'day_of_week': 1, 'is_day_off': true});
+    expect(const StaffHour(dayOfWeek: 1, startAt: '09:00', endAt: '17:00', isDayOff: true).toJson(), {
+      'day_of_week': 1,
+      'is_day_off': true,
+    });
   });
 
   test('a kifizetések, a hiányzó bizonylat és a portál-munkaidő a válaszból épül', () {

@@ -8,7 +8,7 @@ import 'package:kalenda_mobile/features/owner/model/register_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/inventory_viewmodels.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/owner_tools_viewmodels.dart';
 
-ApiClient _api() => ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {});
+ApiClient _api() => ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {});
 
 class _FakeInventory extends InventoryRepository {
   _FakeInventory() : super(_api());
@@ -19,8 +19,13 @@ class _FakeInventory extends InventoryRepository {
   Future<void> saveProduct(int businessId, Product product) async => calls.add('saveProduct:${product.id}:${product.name}');
 
   @override
-  Future<void> sellProduct(int businessId, {required int productId, required int quantity, String? customerName, String? paymentMethod}) async =>
-      calls.add('sell:$productId:$quantity:$paymentMethod');
+  Future<void> sellProduct(
+    int businessId, {
+    required int productId,
+    required int quantity,
+    String? customerName,
+    String? paymentMethod,
+  }) async => calls.add('sell:$productId:$quantity:$paymentMethod');
 
   @override
   Future<void> createOrder(
@@ -57,7 +62,8 @@ class _FakeTools extends OwnerToolsRepository {
   }) async => calls.add('record:$kind:$method:$amountHuf');
 
   @override
-  Future<void> closeRegister(int businessId, DateTime date, {required int countedCashHuf, String? note}) async => calls.add('close:$countedCashHuf');
+  Future<void> closeRegister(int businessId, DateTime date, {required int countedCashHuf, String? note}) async =>
+      calls.add('close:$countedCashHuf');
 }
 
 void main() {
@@ -77,10 +83,7 @@ void main() {
   test('a termék mentése és az eladás a repository-ig jut', () async {
     final actions = container.read(inventoryActionsProvider.notifier);
 
-    await actions.saveProduct(
-      1,
-      const Product(id: 0, name: 'Sampon', priceHuf: 3000, stockQuantity: 5, isActive: true, isLowStock: false),
-    );
+    await actions.saveProduct(1, const Product(id: 0, name: 'Sampon', priceHuf: 3000, stockQuantity: 5, isActive: true, isLowStock: false));
     await actions.sell(1, productId: 7, quantity: 2, paymentMethod: 'card');
 
     expect(inventory.calls, ['saveProduct:0:Sampon', 'sell:7:2:card']);

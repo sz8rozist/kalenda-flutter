@@ -7,7 +7,7 @@ import 'package:kalenda_mobile/features/owner/model/settings_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/settings_viewmodels.dart';
 
 class _FakeSettings extends SettingsRepository {
-  _FakeSettings() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _FakeSettings() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
 
@@ -21,8 +21,12 @@ class _FakeSettings extends SettingsRepository {
   }) async => calls.add('policy:$cancellationDeadlineHours:$allowCustomerReschedule:$noShowThreshold');
 
   @override
-  Future<void> savePaymentSettings(int businessId, {required String depositType, required int depositPercentage, required int refundCutoffHours}) async =>
-      calls.add('payments:$depositType:$depositPercentage:$refundCutoffHours');
+  Future<void> savePaymentSettings(
+    int businessId, {
+    required String depositType,
+    required int depositPercentage,
+    required int refundCutoffHours,
+  }) async => calls.add('payments:$depositType:$depositPercentage:$refundCutoffHours');
 
   @override
   Future<void> setSolo(int businessId, bool isSolo) async => calls.add('solo:$isSolo');
@@ -111,7 +115,13 @@ void main() {
       'platform_fee_percent': 1.5,
       'stripe_connect': {'connected': true, 'charges_enabled': true},
     });
-    final invoicing = InvoicingSettings.fromJson({'enabled': true, 'provider': 'szamlazz', 'has_api_key': true, 'vat': '27%', 'vat_codes': ['AAM', '27%']});
+    final invoicing = InvoicingSettings.fromJson({
+      'enabled': true,
+      'provider': 'szamlazz',
+      'has_api_key': true,
+      'vat': '27%',
+      'vat_codes': ['AAM', '27%'],
+    });
     final feeds = CalendarFeeds.fromJson({
       'business_feed_url': 'https://x/b.ics',
       'staff_feeds': [

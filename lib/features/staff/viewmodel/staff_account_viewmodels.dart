@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/auth/token_store.dart';
 import '../../../core/providers.dart';
 import '../../../core/viewmodel/action_state.dart';
 import '../data/staff_account_repository.dart';
@@ -14,7 +13,7 @@ class StaffAccountViewModel extends ActionNotifier {
   /// Új fiók létrehozása; sikernél a felhasználó be is van lépve.
   Future<bool> register({required String name, required String email, required String password}) => perform(() async {
     final result = await _repo.register(name: name, email: email, password: password);
-    await ref.read(tokenStoreProvider).write(result.token, TokenKind.staff);
+    await ref.read(tokenStoreProvider).write(result.token);
     ref.read(staffSessionProvider.notifier).adopt(result.user);
   });
 

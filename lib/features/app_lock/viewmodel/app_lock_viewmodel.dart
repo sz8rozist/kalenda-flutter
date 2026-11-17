@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/auth/token_store.dart';
 import '../../../core/providers.dart';
-import '../../auth/viewmodel/customer_session_viewmodel.dart';
 import '../../staff/viewmodel/staff_session_viewmodel.dart';
 import '../data/app_lock_repository.dart';
 
@@ -54,8 +52,8 @@ class AppLockViewModel extends AsyncNotifier<AppLockState> {
   }
 
   Future<bool> _hasSession() async {
-    final store = ref.read(tokenStoreProvider);
-    return await store.read(TokenKind.customer) != null || await store.read(TokenKind.staff) != null;
+
+    return await ref.read(tokenStoreProvider).read() != null;
   }
 
   /// Az app a háttérbe került.
@@ -83,9 +81,8 @@ class AppLockViewModel extends AsyncNotifier<AppLockState> {
     state = AsyncData(state.value!.copyWith(busy: false, locked: !ok, failed: !ok));
   }
 
-  /// Kiút, ha az azonosítás nem működik (pl. megváltozott az eszköz zárja): kijelentkezés minden fiókból, a zár feloldódik.
+  /// Kiút, ha az azonosítás nem működik (pl. megváltozott az eszköz zárja): kijelentkezés, a zár feloldódik.
   Future<void> signOutAndUnlock() async {
-    await ref.read(customerSessionProvider.notifier).signOut();
     await ref.read(staffSessionProvider.notifier).signOut();
     final current = state.value;
     if (current != null) state = AsyncData(current.copyWith(locked: false, failed: false));

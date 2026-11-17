@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalenda_mobile/core/viewmodel/action_state.dart';
 import 'package:kalenda_mobile/core/viewmodel/simple_viewmodels.dart';
-import 'package:kalenda_mobile/features/auth/viewmodel/login_viewmodel.dart';
-import 'package:kalenda_mobile/features/booking/viewmodel/business_viewmodels.dart';
 
 class _Actions extends ActionNotifier {
   Future<bool> run(Future<void> Function() action, {FlashKind? success}) => perform(action, success: success);
@@ -89,34 +87,6 @@ void main() {
       expect(container.read(provider), 0);
       container.read(provider.notifier).select(3);
       expect(container.read(provider), 3);
-    });
-  });
-
-  group('linkek értelmezése', () {
-    test('foglalási link vagy azonosító → slug', () {
-      expect(slugFromBusinessLink('https://kalenda.example/booking/szalon'), 'szalon');
-      expect(slugFromBusinessLink('https://kalenda.example/booking/szalon/'), 'szalon');
-      expect(slugFromBusinessLink('  szalon '), 'szalon');
-      expect(slugFromBusinessLink('/szalon/'), 'szalon');
-      expect(slugFromBusinessLink('   '), isNull);
-    });
-
-    test('a QR-beolvasó csak az első kódot veszi figyelembe', () {
-      final container = ProviderContainer.test();
-      container.listen(scanViewModelProvider, (_, _) {});
-      final scan = container.read(scanViewModelProvider.notifier);
-
-      scan.onCode(null);
-      expect(container.read(scanViewModelProvider), isNull);
-
-      scan.onCode('https://kalenda.example/booking/elso');
-      scan.onCode('https://kalenda.example/booking/masodik');
-      expect(container.read(scanViewModelProvider), 'elso');
-    });
-
-    test('a levélből beillesztett belépő link → kód', () {
-      expect(LoginViewModel.extractCode('https://kalenda.example/fiokom/belepes/AbC123'), 'AbC123');
-      expect(LoginViewModel.extractCode('  AbC123  '), 'AbC123');
     });
   });
 }

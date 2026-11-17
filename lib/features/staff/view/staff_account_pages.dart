@@ -71,7 +71,7 @@ class _StaffRegisterPageState extends ConsumerState<StaffRegisterPage> {
     if (!_formKey.currentState!.validate()) return;
     final router = GoRouter.of(context);
     final ok = await ref.read(staffAccountProvider.notifier).register(name: _name.text, email: _email.text, password: _password.text);
-    if (ok) router.go('/staff');
+    if (ok) router.go('/');
   }
 
   @override
@@ -209,7 +209,7 @@ class _OwnerSetupPageState extends ConsumerState<OwnerSetupPage> {
           address: _address.text,
           city: _city.text,
         );
-    if (ok) router.go('/staff');
+    if (ok) router.go('/');
   }
 
   @override

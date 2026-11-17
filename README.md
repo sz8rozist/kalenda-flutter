@@ -1,13 +1,14 @@
-# Kalenda – mobilalkalmazás
+# Kalenda – mobilalkalmazás vállalkozóknak és munkatársaknak
 
-Flutter-alkalmazás a Kalenda időpontfoglalóhoz (iOS + Android). Backend:
+Flutter-alkalmazás a Kalenda időpontfoglalóhoz (iOS + Android), **a vállalkozók és a munkatársaik számára**. Az ügyfelek a webes
+foglalási oldalt használják (az app nem ügyfél-oldali). Backend:
 [kalenda-java-backend](https://github.com/sz8rozist/kalenda-java-backend) REST API (`/api/v1`).
-Terv, funkciók, backend-teendők: [docs/PLAN.md](docs/PLAN.md).
+Terv, funkciók, backend-teendők: [docs/PLAN.md](docs/PLAN.md); a webes funkciók lefedettsége: [docs/WEB-PARITY.md](docs/WEB-PARITY.md).
 
 ## Állapot
-Alap: Riverpod + go_router + Dio, hu/en lokalizáció, ügyfél-belépés e-mailes linkkel
-(`/customer/login-link` → `/customer/login`), tárolt token (Keychain/Keystore),
-„Foglalásaim" (`/customer/account`).
+Riverpod + go_router + Dio, hu/en lokalizáció, e-mail + jelszavas belépés (`/auth/login`), a token Keychainben / Keystore-ban,
+szerepkör szerinti kezdőlap: vállalkozói felület (áttekintés, naptár, ügyfelek, számlák, riportok + „Továbbiak" menü) vagy munkatársi
+felület (ma, naptár, szabadság, időmérés).
 
 ## Fejlesztés
 ```bash
@@ -32,7 +33,9 @@ Az app Firebase-konfiguráció nélkül is épül és fut (a push ilyenkor ki va
 3. **iOS előfeltételek** (Apple Developer fiók – 99 USD/év): az App ID-n a *Push Notifications* képesség bekapcsolása, APNs-hitelesítési kulcs (`.p8`) létrehozása és feltöltése a Firebase-projekt Cloud Messaging beállításaiba (Key ID + Team ID).
    A projekt már tartalmazza az iOS-oldali beállítást: `Runner/Runner.entitlements` (Debug/Profile: `aps-environment = development`), `Runner/RunnerRelease.entitlements` (Release: `production`) és a `UIBackgroundModes → remote-notification` az `Info.plist`-ben. A `GoogleService-Info.plist`-et az Xcode-ban a Runner target erőforrásai közé kell venni (a `flutterfire configure` ezt megteszi). Az iOS-t csak Macen vagy felhős buildben (pl. Codemagic) lehet fordítani; push csak valódi eszközön megy.
 4. A backenden `FCM_CREDENTIALS_FILE` a Firebase service account JSON útvonalával (ld. a backend `env.docker.example`); a kulcs titok, nem kerül git-be.
-Az értesítés-engedélyt az app az első foglalás után kéri; belépés után az eszköz-token a `/customer/devices` végponton regisztrálódik.
+
+Az értesítés-engedélyt az app az első belépés után kéri; az eszköz-token a `/me/devices` végponton regisztrálódik, kijelentkezéskor a szerver törli.
+Értesítések: új, módosított és lemondott foglalás a vállalkozónak, reggeli napi összefoglaló (Beállítások → Értesítések); koppintásra a foglalás megnyílik.
 
 ## Architektúra: Riverpod + MVVM
 Állapotkezelés: **Riverpod**. Tervezési minta: **MVVM**, funkciónként (`lib/features/<funkció>/`):
@@ -47,57 +50,43 @@ Szabályok: a View nem hív repository-t / Dio-t, és üzleti állapotot nem tar
 közös segédek: `core/viewmodel/` (`ActionNotifier`, fül-/hét-/dátumválasztó ViewModel-ek), `shared/` (`AsyncView`, `WeekHeader`, formázók).
 Új képernyő = `view` + `viewmodel` (+ `model`/`data`, ha új adat kell).
 
-## Fizetés (Stripe PaymentSheet)
-Előleges foglalásnál a visszaigazoló képernyőn „Fizetés most" gomb indítja a Stripe PaymentSheetet (kártya, Apple Pay, Google Pay).
-A backend (`POST /public/bookings/{token}/payment/sheet`) készíti a PaymentIntentet a vállalkozó Connect-fiókján; az app a `client_secret`-tel,
-a publikus kulccsal és a `stripe_account_id`-val nyitja a lapot, majd a `…/payment/confirm-intent`-tel igazol vissza.
-- **Backend beállítás:** `STRIPE_PUBLISHABLE_KEY`; a Connect webhook-végponton kapcsold be a `payment_intent.succeeded` eseményt.
-- **Android:** a `MainActivity` `FlutterFragmentActivity`, a téma MaterialComponents (kész). Google Pay-hez a Stripe-fiókban és az éles appban engedélyezés kell.
-- **iOS (teendő, Mac/CI-n):** minimum deployment target 13.0 a `Podfile`-ban; Apple Pay-hez Merchant ID az Apple Developer-fiókban és a *Apple Pay* capability az Xcode-ban.
-- Teszteléshez Stripe teszt-kulcsok és a `4242 4242 4242 4242` tesztkártya.
+Mappák: `features/staff` (belépés, munkatársi felület, munkamenet), `features/owner` (a vállalkozói felület), `features/booking`
+(csak a vállalkozás nyilvános adatlapja, amiből a vállalkozói „új foglalás" szolgáltatást és munkatársat választ), `features/app_lock`,
+`features/app_gate` (kötelező frissítés), `features/settings` (nyelv, téma), `features/connectivity`, `features/splash`.
 
 ## Alkalmazászár (biometrikus azonosítás)
-A „Zárolás biometrikus azonosítással" kapcsoló az ügyfél **Fiókom** fülén, munkatársnak / vállalkozónak a **Beállítások** (fogaskerék) lapon van.
+A „Zárolás biometrikus azonosítással" kapcsoló a **Beállítások** (fogaskerék) lapon van.
 Bekapcsolva belépett fiók mellett az app indításkor és a háttérből való visszatéréskor (30 mp türelmi idő után) zárolt: ujjlenyomat / arcfelismerés,
 ennek hiányában az eszköz képernyőzára oldja fel. Ha az azonosítás nem működik, a zárképernyőről kijelentkezéssel lehet továbblépni.
 Bekapcsolás előtt egy próba-azonosítás fut. Android: `USE_BIOMETRIC` engedély, a `MainActivity` `FlutterFragmentActivity`; iOS: `NSFaceIDUsageDescription` az `Info.plist`-ben.
 Architektúra: `features/app_lock` (`AppLockViewModel`, `AppLockGate` az egész app fölött a `MaterialApp.builder`-ben).
 
-## Közösségi belépés (Google, Apple) – ügyfélfiók
-A belépő képernyőn a „Folytatás Google-/Apple-fiókkal" gombok csak akkor látszanak, ha a szerver jelzi (`GET /app-config` → `google_login` / `apple_login`).
-Az app a szolgáltató id-tokenjét küldi a `/customer/login/google|apple` végpontra; a szerver ellenőrzi, és ugyanazt az ügyfél-tokent adja, mint a belépő link.
-A munkatársi / vállalkozói belépés továbbra is e-mail + jelszó.
-
-Beállítás (a fejlesztői fiókokból):
-- **Google:** Google Cloud Console → OAuth-kliensek: egy *Web* típusú (ennek az azonosítója a `--dart-define=GOOGLE_SERVER_CLIENT_ID=…` és a backend `GOOGLE_CLIENT_IDS`-e), egy *Android* (csomagnév `hu.kalenda.kalenda_mobile` + az aláíró SHA-1) és egy *iOS* (bundle ID). iOS-en az `Info.plist`-be a `GIDClientID` és a fordított kliensazonosító URL-séma is kell.
-- **Apple:** az Apple Developer-fiókban az App ID-n a *Sign in with Apple* képesség, Xcode-ban a *Sign in with Apple* capability; a backend `APPLE_CLIENT_IDS`-e az iOS bundle azonosító.
-- Az iOS-store megköveteli a Sign in with Apple-t, ha más külső belépés is van (ezért az Apple gomb az iOS-en mindig megjelenik, ha a szerver be van állítva).
-
 ## Felület és design
 
-- **Téma:** márka-kék Material 3 téma világos/sötét módban, Inter betűtípus (`lib/core/theme/app_theme.dart`); oldalátmenetek platformonként.
+- **Téma:** a webes design (`_kalenda-design`) palettája: kékeszöld márkaszín (#086288), hűvös világoskék háttér, lapos, keretes kártyák; világos/sötét mód.
+  Betűk: Bricolage Grotesque (címek) és Figtree (törzsszöveg), bundle-ölve az `assets/fonts` alatt (SIL OFL). `lib/core/theme/app_theme.dart`.
 - **Közös elemek** (`lib/shared/ui/`): `AppLogo`, `StatusChip`, `DateBadge`, `EmptyState`/`EmptyNote`, skeleton-betöltés, `StepSection`, `DayStrip`, `AppImage` (gyorsítótáras kép), `Haptics`.
 - **Hibák és visszajelzés:** `describeError` → barátságos hibaablak „Újra" gombbal (`showErrorAlert`), `showToast`, `showConfirmAlert`.
-- **Indulás:** natív splash + animált Flutter splash; első indításkor háromlépéses bevezető (`features/onboarding`).
-- **Kedvencek / legutóbbiak:** az eszközön tárolva (`features/favorites`, `shared_preferences`).
-- **Offline:** „nincs internet" sáv (`features/connectivity`); a Foglalásaim/Fiókom utolsó állapota gyorsítótárban, kijelentkezéskor törlődik.
-- **Értékelés kérése:** a második sikeres foglalás után egyszer, a rendszer saját ablakával (`in_app_review`).
+- **Indulás:** natív splash + animált Flutter splash; a márka-állományok a `tool/generate_brand_assets_test.dart`-tal készülnek az `AppLogo`-ból.
+- **Offline:** „nincs internet" sáv (`features/connectivity`); a vállalkozás nyilvános adatlapja gyorsítótárban.
 - **Akadálymentesség:** betűméret-skálázás 0,9–1,4 között, `Semantics` a választókon.
 
-## Ügyfél-funkciók (összefoglaló)
-Vállalkozás megnyitása azonosítóval / linkkel / **QR-kóddal**; foglalás (munkatárs, kiegészítők, időpont), **várólista** a betelt napokra, **csoportos alkalmakra jelentkezés**,
-**bérlet- és ajándékutalvány-vásárlás** (Stripe Checkout böngészőben), előleg fizetése PaymentSheettel, foglalás kezelése (áthelyezés, lemondás, **mentés az eszköz naptárába**),
-**értékelés** a levélből (`/velemeny/{token}`), Fiókom (profil, hűségpont, bérletek, hozzájárulások, fióktörlés), push, biometrikus zár, Google/Apple belépés.
-Engedélyek: kamera (QR), naptár (mentés) – Android `CAMERA`, iOS `NSCameraUsageDescription` / `NSCalendars…UsageDescription`.
+## Funkciók
+Vállalkozó: áttekintés, naptár, foglalások (felvitel, áthelyezés, fizetés, számla / nyugta, üzenet az ügyfélnek), ügyfelek, szolgáltatások és kiegészítők,
+munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak, várólista, számlák és kintlévőségek, ajánlatok, pénztár, költségek, kifizetések, riportok,
+termékek és beszerzés, bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő, tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás,
+naptár-szinkron, QR-plakát), előfizetés (csak olvasható; a csomag szerint zárolódnak a funkciók).
+Munkatárs: ma és naptár, foglalás állapota és áthelyezése, szabadság, ki- és bejelentkezés, saját profil és naptár-feed.
+Engedélyek: értesítések, fényképek (logó, szolgáltatás-képek, bizonylat), biometria (zár).
 
 ## Tesztek
 ```bash
-flutter test      # 146 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
+flutter test      # 104 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
 flutter analyze
 ```
-- `test/model` – JSON-értelmezés, verzió-összehasonlítás, `SlotQuery` egyenlőség, nyitvatartás/számla/foglalás modellek.
-- `test/viewmodel` – `ActionNotifier`, hét/fül ViewModel-ek, linkek értelmezése, alkalmazászár (türelmi idő, feloldás, bekapcsolás), ügyfél-munkamenet és belépés (kód, beillesztett link, Google/Apple, fióktörlés), foglalási űrlap és várólista.
-- `test/app_smoke_test.dart` – az app elindul magyar felülettel: fülek belépés előtt/után, közösségi gombok a szerver jelzése szerint, zárképernyő, kötelező frissítés.
+- `test/model` – JSON-értelmezés, verzió-összehasonlítás, nyitvatartás / számla / foglalás modellek.
+- `test/viewmodel` – `ActionNotifier`, hét/fül ViewModel-ek, alkalmazászár (türelmi idő, feloldás, bekapcsolás), munkatársi és vállalkozói ViewModel-ek.
+- `test/app_smoke_test.dart` – az app elindul magyar felülettel: belépő képernyő, zárképernyő, kötelező frissítés.
 - `test/support` – fake repository-k, token-tár, alkalmazászár és push (a hálózat, a Keychain, a biometria és a Firebase nélkül futnak).
 
 ## Android fejlesztői környezet (Windows)
@@ -118,7 +107,3 @@ A cím a build-idejű `API_BASE_URL`-ből jön (`--dart-define=API_BASE_URL=…`
 | Valódi telefon, USB-vel | `http://localhost:8080` + `adb reverse tcp:8080 tcp:8080` | nem kell hálózat |
 | iOS szimulátor | `http://localhost:8080` | a Mac helyi gépe |
 | Éles / teszt-kiadás | `https://<a domain>` | **kötelezően HTTPS**; a sima HTTP csak a debug buildben engedélyezett |
-
-Helyi backend: a `kalenda-java-backend` repóban `docker compose -f docker-compose.mobile-dev.yml up -d --build`, majd `bash scripts/seed-dev.sh` (próba-vállalkozás + vállalkozói fiók).
-A belépő linkek e-mail helyett a backend naplójában jelennek meg: `docker compose -f docker-compose.mobile-dev.yml logs app`.
-Android: a `main` manifestben az `INTERNET` engedély (enélkül a release build nem érné el a hálózatot), a `debug` manifestben a `usesCleartextTraffic` (sima HTTP a helyi backendhez).

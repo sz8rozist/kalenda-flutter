@@ -7,15 +7,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/viewmodel/customer_session_viewmodel.dart';
+import '../../features/staff/viewmodel/staff_session_viewmodel.dart';
 import '../providers.dart';
 
-/// Push értesítések (FCM) – szolgáltatás a ViewModel-ek alatt. Firebase-konfiguráció nélkül (nincs
-/// google-services.json / GoogleService-Info.plist) az egész csendben kikapcsolt marad – az app így Firebase nélkül
-/// is fut és épül.
+/// Push értesítések (FCM) a vállalkozónak és a munkatársnak – szolgáltatás a ViewModel-ek alatt. Firebase-konfiguráció
+/// nélkül (nincs google-services.json / GoogleService-Info.plist) az egész csendben kikapcsolt marad – az app így
+/// Firebase nélkül is fut és épül.
 ///
-/// Az engedélyt NEM indításkor kérjük, hanem az első foglalás után ([enableAfterBooking]); belépett ügyfélnél
-/// a már megadott engedéllyel a token belépéskor regisztrálódik ([registerIfAllowed]).
+/// Az engedélyt az első belépés után kérjük ([enableAfterSignIn]); a későbbi indításoknál, ha az engedély már megvan,
+/// a token magától újraregisztrálódik ([registerIfAllowed]). A szerver kijelentkezéskor törli az eszközt.
 class PushService {
   PushService(this._ref);
 
@@ -41,25 +41,24 @@ class PushService {
     return _available;
   }
 
-  /// Az első foglalás után: engedélykérés, majd a token regisztrálása.
-  Future<void> enableAfterBooking() async {
+  /// Belépés után: engedélykérés, majd a token regisztrálása.
+  Future<void> enableAfterSignIn() async {
     if (!await _ensureInitialized()) return;
     final settings = await FirebaseMessaging.instance.requestPermission();
     if (settings.authorizationStatus == AuthorizationStatus.denied) return;
     await _register();
   }
 
-  /// Belépéskor / indításkor: ha az engedély már megvan, a token (újra)regisztrálása.
+  /// Indításkor: ha az engedély már megvan, a token (újra)regisztrálása.
   Future<void> registerIfAllowed() async {
     if (!await _ensureInitialized()) return;
     final settings = await FirebaseMessaging.instance.getNotificationSettings();
-    if (settings.authorizationStatus == AuthorizationStatus.authorized ||
-        settings.authorizationStatus == AuthorizationStatus.provisional) {
+    if (settings.authorizationStatus == AuthorizationStatus.authorized || settings.authorizationStatus == AuthorizationStatus.provisional) {
       await _register();
     }
   }
 
-  /// Az értesítésre koppintás: ha van foglalás-kezelő token, a foglalás megnyílik.
+  /// Az értesítésre koppintás: foglalás-értesítésnél a foglalás megnyílik (vállalkozónak).
   Future<void> listenForTaps(GoRouter router) async {
     if (!await _ensureInitialized()) return;
     _openedSubscription ??= FirebaseMessaging.onMessageOpenedApp.listen((message) => _open(router, message));
@@ -68,14 +67,16 @@ class PushService {
     if (initial != null) _open(router, initial);
   }
 
-  void _open(GoRouter router, RemoteMessage message) {
-    final token = message.data['manage_token'];
-    if (token is String && token.isNotEmpty) router.push('/manage/$token');
+  Future<void> _open(GoRouter router, RemoteMessage message) async {
+    final id = int.tryParse('${message.data['appointment_id'] ?? ''}');
+    if (id == null) return;
+    final user = await _ref.read(staffSessionProvider.future);
+    if (user != null && user.isOwner) router.push('/owner/appointments/$id');
   }
 
   Future<void> _register() async {
-    // Az eszköz-regisztráció ügyfél-tokent kér: belépés előtt csak az engedélyt kértük, a token belépéskor megy fel.
-    if (!(_ref.read(customerSessionProvider).value ?? false)) return;
+    // Az eszköz-regisztráció belépett felhasználót kér.
+    if (_ref.read(staffSessionProvider).value == null) return;
 
     // ignore: deprecated_member_use
     final token = await FirebaseMessaging.instance.getToken();
@@ -88,10 +89,7 @@ class PushService {
 
   Future<void> _send(String token) async {
     try {
-      _deviceId = await _ref.read(deviceRepositoryProvider).register(
-            pushToken: token,
-            platform: Platform.isIOS ? 'ios' : 'android',
-          );
+      _deviceId = await _ref.read(deviceRepositoryProvider).register(pushToken: token, platform: Platform.isIOS ? 'ios' : 'android');
     } catch (e) {
       debugPrint('Az eszköz regisztrálása sikertelen: $e');
     }

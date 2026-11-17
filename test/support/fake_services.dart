@@ -6,13 +6,13 @@ class NoPush extends PushService {
   NoPush(super.ref);
 
   int registerCalls = 0;
-  int enableAfterBookingCalls = 0;
+  int enableAfterSignInCalls = 0;
 
   @override
   Future<void> registerIfAllowed() async => registerCalls++;
 
   @override
-  Future<void> enableAfterBooking() async => enableAfterBookingCalls++;
+  Future<void> enableAfterSignIn() async => enableAfterSignInCalls++;
 
   @override
   Future<void> listenForTaps(GoRouter router) async {}

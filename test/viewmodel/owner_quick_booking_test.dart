@@ -6,7 +6,7 @@ import 'package:kalenda_mobile/features/owner/data/owner_repository.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/owner_booking_viewmodel.dart';
 
 class _FakeOwnerRepository extends OwnerRepository {
-  _FakeOwnerRepository(this.firstFreeDayOffset) : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null));
+  _FakeOwnerRepository(this.firstFreeDayOffset) : super(ApiClient(readStaffToken: () async => null));
 
   /// Hányadik naptól (a mai naphoz képest) van szabad időpont; null = soha.
   final int? firstFreeDayOffset;

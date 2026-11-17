@@ -12,28 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Kalenda';
 
   @override
-  String get loginTitle => 'Sign in';
-
-  @override
-  String get loginIntro =>
-      'Enter your email and we will send you a sign-in link.';
-
-  @override
   String get email => 'Email';
-
-  @override
-  String get sendLink => 'Send sign-in link';
-
-  @override
-  String get linkSent =>
-      'If the address is known to us, we have sent a sign-in link.';
-
-  @override
-  String get tokenLabel => 'Code from the email';
-
-  @override
-  String get tokenHelp =>
-      'Paste the link from the email (or the code after /belepes/).';
 
   @override
   String get updateRequiredTitle => 'Update required';
@@ -92,13 +71,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Something went wrong on the server. Please try again a little later.';
 
   @override
-  String get welcomeTitle => 'Book appointments in a few taps';
-
-  @override
-  String get welcomeText =>
-      'Find your favourite salon, studio or trainer and book online.';
-
-  @override
   String get splashTagline => 'Appointment booking made simple';
 
   @override
@@ -111,9 +83,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String upcomingBookings(int count) {
     return '$count upcoming bookings';
   }
-
-  @override
-  String get ownerManage => 'Manage';
 
   @override
   String get ownerLeaves => 'Time-off requests';
@@ -259,118 +228,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendReminder => 'Send payment reminder';
 
   @override
-  String get scanQr => 'Scan QR code';
-
-  @override
-  String get scanQrTitle => 'Scan QR code';
-
-  @override
-  String get scanQrHint => 'Point the camera at the business booking QR code.';
-
-  @override
-  String get cameraUnavailable =>
-      'The camera is not available. Allow camera access in the settings.';
-
-  @override
-  String get addToCalendar => 'Add to calendar';
-
-  @override
-  String get passesAndVouchers => 'Passes and vouchers';
-
-  @override
-  String get passPurchaseTitle => 'Buy a pass / voucher';
-
-  @override
-  String sessionsCountLabel(int count) {
-    return '$count sessions';
-  }
-
-  @override
-  String valueLabel(String value) {
-    return 'Value: $value';
-  }
-
-  @override
-  String validityDaysLabel(int days) {
-    return 'valid for $days days';
-  }
-
-  @override
-  String get passBuyerEmail =>
-      'Your email (the receipt and code are sent here)';
-
-  @override
-  String get passGift => 'It is a gift';
-
-  @override
   String get recipientName => 'Recipient name';
-
-  @override
-  String get recipientEmail => 'Recipient email';
-
-  @override
-  String get senderName => 'Your name (sender)';
-
-  @override
-  String get giftMessage => 'Gift message';
-
-  @override
-  String get passBuy => 'Continue to payment';
-
-  @override
-  String get passAfterPayment =>
-      'Payment happens in the browser. Afterwards the pass appears under My account (sign in with the email used for the purchase).';
-
-  @override
-  String get reviewTitle => 'Review';
-
-  @override
-  String get reviewQuestion => 'How did you like the service?';
-
-  @override
-  String get reviewFeedback => 'Anything to add? (optional)';
-
-  @override
-  String get reviewSubmit => 'Send review';
-
-  @override
-  String get reviewThanks => 'Thank you for your review!';
-
-  @override
-  String get reviewOnGoogle => 'Review on Google too';
 
   @override
   String get groupSessions => 'Group sessions';
 
   @override
-  String get groupSessionTitle => 'Join a session';
-
-  @override
   String placesLeft(int count) {
     return '$count places left';
   }
-
-  @override
-  String get sessionFull => 'Full';
-
-  @override
-  String get joinSession => 'Sign up';
-
-  @override
-  String get joinWaitlist => 'Join the waitlist';
-
-  @override
-  String get waitlistJoined =>
-      'You are on the waitlist; we will notify you when a time frees up.';
-
-  @override
-  String get orSignInWith => 'or';
-
-  @override
-  String get continueWithApple => 'Continue with Apple';
-
-  @override
-  String get continueWithGoogle => 'Continue with Google';
 
   @override
   String get settingsTitle => 'Settings';
@@ -417,31 +283,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendEmailLabel => 'Email the customer a confirmation';
 
   @override
-  String get backToStart => 'Back to start';
-
-  @override
   String get signIn => 'Sign in';
 
   @override
   String get signOut => 'Sign out';
 
   @override
-  String get myAppointments => 'My bookings';
-
-  @override
-  String get newBooking => 'New booking';
-
-  @override
   String get upcoming => 'Upcoming';
-
-  @override
-  String get past => 'Past';
-
-  @override
-  String get noUpcoming => 'You have no upcoming bookings.';
-
-  @override
-  String get noPast => 'You have no past bookings yet.';
 
   @override
   String get retry => 'Retry';
@@ -463,13 +311,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get findBusinessTitle => 'Find a business';
-
-  @override
-  String get findBusinessIntro =>
-      'Enter the business booking address (slug) or paste its booking link.';
-
-  @override
   String get businessSlug => 'Slug or link';
 
   @override
@@ -479,31 +320,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get services => 'Services';
 
   @override
-  String get book => 'Book';
-
-  @override
-  String get bookingTitle => 'Book an appointment';
-
-  @override
   String get staffLabel => 'Staff';
 
   @override
   String get addons => 'Extras';
 
   @override
-  String get dateLabel => 'Date';
-
-  @override
   String get pickDate => 'Pick a day';
 
   @override
-  String get timeLabel => 'Time';
-
-  @override
   String get noSlots => 'No free times on this day.';
-
-  @override
-  String get yourDetails => 'Your details';
 
   @override
   String get name => 'Name';
@@ -515,37 +341,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notes => 'Notes';
 
   @override
-  String get passCode => 'Pass code (if any)';
-
-  @override
   String get marketingConsent => 'I would like the newsletter';
 
   @override
-  String get confirmBooking => 'Confirm booking';
-
-  @override
-  String get payDeposit => 'Payment';
-
-  @override
-  String get bookingDone => 'Booking confirmed';
-
-  @override
-  String get bookingDoneText => 'We have emailed you the confirmation.';
-
-  @override
-  String get paymentRequired => 'Payment is required to confirm the booking.';
-
-  @override
-  String get payNow => 'Pay now';
-
-  @override
-  String get manageBooking => 'Manage booking';
-
-  @override
   String get reschedule => 'Reschedule';
-
-  @override
-  String get cancelBooking => 'Cancel booking';
 
   @override
   String get cancelConfirmTitle => 'Cancel this booking?';
@@ -575,25 +374,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get call => 'Call';
 
   @override
-  String get backToBookings => 'Back to bookings';
-
-  @override
   String get required => 'This field is required.';
 
   @override
   String get invalidEmail => 'Invalid email address.';
 
   @override
-  String get accountTitle => 'My account';
-
-  @override
   String get profile => 'Profile';
 
   @override
   String get save => 'Save';
-
-  @override
-  String get loyaltyTitle => 'Loyalty points';
 
   @override
   String loyaltyBalance(int points) {
@@ -606,51 +396,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get passesTitle => 'Passes and vouchers';
-
-  @override
   String sessionsLeft(int count) {
     return '$count sessions left';
-  }
-
-  @override
-  String balanceLeft(String value) {
-    return 'Balance: $value';
-  }
-
-  @override
-  String expiresOn(String date) {
-    return 'Expires: $date';
   }
 
   @override
   String get expired => 'Expired';
 
   @override
-  String get consentsTitle => 'Newsletter consents';
-
-  @override
   String get nothingYet => 'Nothing here yet.';
-
-  @override
-  String get deleteAccount => 'Delete account';
-
-  @override
-  String get deleteAccountTitle => 'Delete your account?';
-
-  @override
-  String get deleteAccountText =>
-      'Your personal data will be erased and your sign-in and devices removed. This cannot be undone. The account cannot be deleted while you have upcoming bookings.';
-
-  @override
-  String get staffLoginLink => 'I am staff or a business owner';
-
-  @override
-  String get staffLoginTitle => 'Staff sign-in';
-
-  @override
-  String get staffLoginIntro =>
-      'Sign in with your Kalenda account email and password.';
 
   @override
   String get password => 'Password';
@@ -748,9 +502,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaveDay => 'Time off';
 
   @override
-  String get ownerLoginLink => 'I am signing in as a business owner';
-
-  @override
   String get ownerOverview => 'Overview';
 
   @override
@@ -776,11 +527,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receivablesTitle => 'Receivables';
 
   @override
-  String receivablesOutstanding(String amount, int count) {
-    return 'Outstanding: $amount ($count)';
-  }
-
-  @override
   String receivablesOverdue(String amount, int count) {
     return 'Overdue: $amount ($count)';
   }
@@ -802,18 +548,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get favorites => 'Your favorites';
-
-  @override
-  String get recentBusinesses => 'Recently opened';
-
-  @override
-  String get addFavorite => 'Add to favorites';
-
-  @override
-  String get removeFavorite => 'Remove from favorites';
-
-  @override
   String get offlineBanner => 'No internet connection';
 
   @override
@@ -823,70 +557,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skip => 'Skip';
 
   @override
-  String get getStarted => 'Get started';
-
-  @override
-  String get onboardingTitle1 => 'Find your place';
-
-  @override
-  String get onboardingText1 =>
-      'Salons, studios, trainers – search by name, open a link or scan a QR code.';
-
-  @override
-  String get onboardingTitle2 => 'Book in a few taps';
-
-  @override
-  String get onboardingText2 =>
-      'Pick a service, a specialist and a free slot, and get your confirmation instantly.';
-
-  @override
-  String get onboardingTitle3 => 'Always in the loop';
-
-  @override
-  String get onboardingText3 =>
-      'Get reminders, see your bookings in one place and reschedule or cancel any time.';
-
-  @override
-  String get stepStaff => 'Who and what?';
-
-  @override
-  String get stepDateTime => 'When?';
-
-  @override
-  String get stepDetails => 'Your details';
-
-  @override
   String get pickAnotherDate => 'Other date';
 
   @override
-  String get dayToday => 'Today';
-
-  @override
-  String get dayTomorrow => 'Tomorrow';
-
-  @override
-  String get bookingDoneTitle => 'Booking confirmed!';
-
-  @override
-  String get statusLabelPrefix => 'Status';
-
-  @override
-  String get customerLabel => 'Customer';
-
-  @override
-  String get offlineShowingSaved => 'Showing saved data';
-
-  @override
-  String get remindersTitle => 'Notifications';
-
-  @override
-  String get profileInitial => 'Profile';
-
-  @override
   String get actionDelete => 'Delete';
-
-  @override
-  String get actionAdd => 'New';
 
   @override
   String get dialogCancel => 'Cancel';
@@ -974,9 +648,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteStaff => 'Send invitation';
 
   @override
-  String get inviteSent => 'The invitation was sent.';
-
-  @override
   String get revokeAccess => 'Revoke access';
 
   @override
@@ -1043,9 +714,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String loyaltyRedeemed(String discount) {
     return 'Redeemed: $discount discount';
   }
-
-  @override
-  String get loyaltyNoReward => 'Not enough points for the reward.';
 
   @override
   String get loyaltyHistory => 'History';
@@ -1391,9 +1059,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerDeleteTitle => 'Delete this entry?';
 
   @override
-  String get registerToday => 'Today';
-
-  @override
   String get ownerProducts => 'Products and stock';
 
   @override
@@ -1404,9 +1069,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newProduct => 'New product';
-
-  @override
-  String get editProduct => 'Edit product';
 
   @override
   String get productPrice => 'Selling price (HUF)';
@@ -1436,9 +1098,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellQuantity => 'Quantity';
 
   @override
-  String get productSold => 'The sale was recorded.';
-
-  @override
   String stockLabel(int count) {
     return 'Stock: $count';
   }
@@ -1448,9 +1107,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newSupplier => 'New supplier';
-
-  @override
-  String get editSupplier => 'Edit supplier';
 
   @override
   String get supplierContact => 'Contact person';
@@ -1466,9 +1122,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderSupplier => 'Supplier';
-
-  @override
-  String get orderLines => 'Items';
 
   @override
   String get orderLineDescription => 'Description';
@@ -1528,9 +1181,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newPassType => 'New type';
-
-  @override
-  String get passTypeKind => 'Kind';
 
   @override
   String get passTypeSessions => 'Number of sessions';
@@ -1597,9 +1247,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newCampaign => 'New campaign';
-
-  @override
-  String get editCampaign => 'Edit campaign';
 
   @override
   String get campaignName => 'Internal name';
@@ -1955,9 +1602,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The old link stops working; add the new one to your calendars again.';
 
   @override
-  String get settingsSaved => 'Saved';
-
-  @override
   String get forgotPassword => 'Forgot password';
 
   @override
@@ -2054,86 +1698,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackSend => 'Send';
-
-  @override
-  String get feedbackThanks => 'Thanks for your feedback!';
-
-  @override
-  String get adminTitle => 'Administration';
-
-  @override
-  String get adminOverview => 'Overview';
-
-  @override
-  String get adminBusinesses => 'Businesses';
-
-  @override
-  String get adminAppointments => 'Bookings';
-
-  @override
-  String get adminFeedback => 'Feedback';
-
-  @override
-  String adminUsers(int count) {
-    return 'Users: $count';
-  }
-
-  @override
-  String adminBusinessCount(int count) {
-    return 'Businesses: $count';
-  }
-
-  @override
-  String adminAppointmentCount(int count) {
-    return 'Bookings: $count';
-  }
-
-  @override
-  String adminToday(int count) {
-    return 'Today: $count';
-  }
-
-  @override
-  String adminThisMonth(int count) {
-    return 'This month: $count';
-  }
-
-  @override
-  String adminActiveSubscriptions(int count) {
-    return 'Active subscriptions: $count';
-  }
-
-  @override
-  String adminPlans(int free, int basic, int pro) {
-    return 'Plans: trial $free · basic $basic · pro $pro';
-  }
-
-  @override
-  String get adminActive => 'Active';
-
-  @override
-  String get adminInactive => 'Disabled';
-
-  @override
-  String get adminAllStatuses => 'All';
-
-  @override
-  String get feedbackStatusNew => 'New';
-
-  @override
-  String get feedbackStatusInProgress => 'In progress';
-
-  @override
-  String get feedbackStatusResolved => 'Resolved';
-
-  @override
-  String get feedbackStatusRejected => 'Rejected';
-
-  @override
-  String get feedbackAnswer => 'Reply';
-
-  @override
-  String get feedbackAnswerPlaceholder => 'Reply to the user (optional)';
 
   @override
   String get ownerAddons => 'Add-ons';
@@ -2294,63 +1858,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markAllRead => 'Mark all as read';
 
   @override
-  String get customerInvoicesTitle => 'My invoices';
-
-  @override
-  String get invoiceOpenPdf => 'Open invoice';
-
-  @override
-  String get rentalsTitle => 'Rentals';
-
-  @override
-  String rentalPricePerHour(String price) {
-    return '$price / hour';
-  }
-
-  @override
-  String get waitlistRemoveTitle => 'Leave the waitlist';
-
-  @override
-  String get waitlistRemoveDone =>
-      'You left the waitlist, we won\'t send more notifications.';
-
-  @override
-  String get unsubscribeTitle => 'Unsubscribe from emails';
-
-  @override
-  String get unsubscribeText => 'You can finish unsubscribing in the browser.';
-
-  @override
-  String get openInBrowser => 'Open in browser';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Hi, $name!';
-  }
-
-  @override
-  String get homeGreetingGuest => 'Hi there!';
-
-  @override
-  String get homeQuestion => 'When are you coming next?';
-
-  @override
-  String get nextAppointmentLabel => 'Your next appointment';
-
-  @override
   String get languageTitle => 'Language';
 
   @override
   String get languageSystem => 'System';
-
-  @override
-  String get rebook => 'Book again';
-
-  @override
-  String get mapOpen => 'Map';
-
-  @override
-  String get mapDirections => 'Directions';
 
   @override
   String get ownerQr => 'QR poster';

@@ -2,5 +2,5 @@ package hu.kalenda.kalenda_mobile
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
-// A Stripe PaymentSheet FragmentActivity-t igényel.
+// A local_auth biometrikus párbeszéde FragmentActivity-t igényel.
 class MainActivity : FlutterFragmentActivity()

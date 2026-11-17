@@ -22,7 +22,9 @@ class _Adapter implements HttpClientAdapter {
     return ResponseBody.fromString(
       jsonEncode({'id': 1, 'name': 'Szalon $slug', 'slug': slug, 'services': [], 'staff': []}),
       status,
-      headers: {Headers.contentTypeHeader: ['application/json']},
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
     );
   }
 
@@ -37,7 +39,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     adapter = _Adapter();
-    final api = ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null);
+    final api = ApiClient(readStaffToken: () async => null);
     api.dio.httpClientAdapter = adapter;
     final prefs = await SharedPreferences.getInstance();
     repository = BookingRepository(api, () async => prefs);

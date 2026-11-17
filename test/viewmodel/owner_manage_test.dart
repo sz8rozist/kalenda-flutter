@@ -9,7 +9,7 @@ import 'package:kalenda_mobile/features/owner/viewmodel/owner_manage_viewmodels.
 
 /// Hívásokat rögzítő repository: a ViewModel-ek a rögzített hívásokból ellenőrizhetők, hálózat nélkül.
 class _RecordingOwnerRepository extends OwnerRepository {
-  _RecordingOwnerRepository() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _RecordingOwnerRepository() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
   bool failNext = false;
@@ -106,7 +106,14 @@ void main() {
   });
 
   test('a szolgáltatás mentési törzse az előleg típusa szerint viszi a százalékot', () {
-    final percentage = OwnerService(id: 1, name: 'A', durationMinutes: 30, isActive: true, depositType: 'percentage', depositPercentage: 20);
+    final percentage = OwnerService(
+      id: 1,
+      name: 'A',
+      durationMinutes: 30,
+      isActive: true,
+      depositType: 'percentage',
+      depositPercentage: 20,
+    );
     final none = OwnerService(id: 1, name: 'A', durationMinutes: 30, isActive: true, depositType: 'none', depositPercentage: 20);
 
     expect(percentage.toSaveJson()['deposit_percentage'], 20);

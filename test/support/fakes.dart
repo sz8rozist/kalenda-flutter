@@ -3,18 +3,18 @@ import 'package:kalenda_mobile/features/app_lock/data/app_lock_repository.dart';
 
 /// Memóriában tartott token-tár (a valódi Keychain / Keystore helyett).
 class FakeTokenStore extends TokenStore {
-  FakeTokenStore({String? customer, String? staff}) : _tokens = {TokenKind.customer: customer, TokenKind.staff: staff};
+  FakeTokenStore({String? staff}) : _token = staff;
 
-  final Map<TokenKind, String?> _tokens;
-
-  @override
-  Future<String?> read([TokenKind kind = TokenKind.customer]) async => _tokens[kind];
+  String? _token;
 
   @override
-  Future<void> write(String token, [TokenKind kind = TokenKind.customer]) async => _tokens[kind] = token;
+  Future<String?> read() async => _token;
 
   @override
-  Future<void> clear([TokenKind kind = TokenKind.customer]) async => _tokens[kind] = null;
+  Future<void> write(String token) async => _token = token;
+
+  @override
+  Future<void> clear() async => _token = null;
 }
 
 /// Az alkalmazászár adatai az eszköz nélkül: beállítható támogatás és azonosítás-eredmény.

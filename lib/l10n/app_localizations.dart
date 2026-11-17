@@ -104,47 +104,11 @@ abstract class AppLocalizations {
   /// **'Kalenda'**
   String get appTitle;
 
-  /// No description provided for @loginTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Belépés'**
-  String get loginTitle;
-
-  /// No description provided for @loginIntro.
-  ///
-  /// In hu, this message translates to:
-  /// **'Add meg az e-mail-címed, és küldünk egy belépő linket.'**
-  String get loginIntro;
-
   /// No description provided for @email.
   ///
   /// In hu, this message translates to:
   /// **'E-mail-cím'**
   String get email;
-
-  /// No description provided for @sendLink.
-  ///
-  /// In hu, this message translates to:
-  /// **'Belépő link küldése'**
-  String get sendLink;
-
-  /// No description provided for @linkSent.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ha az e-mail-cím szerepel nálunk, elküldtük a belépő linket.'**
-  String get linkSent;
-
-  /// No description provided for @tokenLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kód a levélből'**
-  String get tokenLabel;
-
-  /// No description provided for @tokenHelp.
-  ///
-  /// In hu, this message translates to:
-  /// **'Másold be a levélben kapott linket (vagy a kódot a /belepes/ után).'**
-  String get tokenHelp;
 
   /// No description provided for @updateRequiredTitle.
   ///
@@ -248,18 +212,6 @@ abstract class AppLocalizations {
   /// **'Valami félresiklott a szerveren. Próbáld újra egy kicsit később.'**
   String get errorServerText;
 
-  /// No description provided for @welcomeTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalj időpontot pár koppintással'**
-  String get welcomeTitle;
-
-  /// No description provided for @welcomeText.
-  ///
-  /// In hu, this message translates to:
-  /// **'Keresd meg kedvenc szalonod, stúdiód vagy edződ, és foglalj online.'**
-  String get welcomeText;
-
   /// No description provided for @splashTagline.
   ///
   /// In hu, this message translates to:
@@ -283,12 +235,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'{count} közelgő foglalás'**
   String upcomingBookings(int count);
-
-  /// No description provided for @ownerManage.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kezelés'**
-  String get ownerManage;
 
   /// No description provided for @ownerLeaves.
   ///
@@ -560,149 +506,11 @@ abstract class AppLocalizations {
   /// **'Fizetési emlékeztető küldése'**
   String get sendReminder;
 
-  /// No description provided for @scanQr.
-  ///
-  /// In hu, this message translates to:
-  /// **'QR-kód beolvasása'**
-  String get scanQr;
-
-  /// No description provided for @scanQrTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'QR-kód beolvasása'**
-  String get scanQrTitle;
-
-  /// No description provided for @scanQrHint.
-  ///
-  /// In hu, this message translates to:
-  /// **'Irányítsd a kamerát a vállalkozás foglalási QR-kódjára.'**
-  String get scanQrHint;
-
-  /// No description provided for @cameraUnavailable.
-  ///
-  /// In hu, this message translates to:
-  /// **'A kamera nem érhető el. Engedélyezd a kamera használatát a beállításokban.'**
-  String get cameraUnavailable;
-
-  /// No description provided for @addToCalendar.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mentés a naptárba'**
-  String get addToCalendar;
-
-  /// No description provided for @passesAndVouchers.
-  ///
-  /// In hu, this message translates to:
-  /// **'Bérletek és utalványok'**
-  String get passesAndVouchers;
-
-  /// No description provided for @passPurchaseTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Bérlet / utalvány vásárlása'**
-  String get passPurchaseTitle;
-
-  /// No description provided for @sessionsCountLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'{count} alkalom'**
-  String sessionsCountLabel(int count);
-
-  /// No description provided for @valueLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Érték: {value}'**
-  String valueLabel(String value);
-
-  /// No description provided for @validityDaysLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'{days} napig érvényes'**
-  String validityDaysLabel(int days);
-
-  /// No description provided for @passBuyerEmail.
-  ///
-  /// In hu, this message translates to:
-  /// **'Az e-mail-címed (ide megy a bizonylat és a kód)'**
-  String get passBuyerEmail;
-
-  /// No description provided for @passGift.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ajándékba veszem'**
-  String get passGift;
-
   /// No description provided for @recipientName.
   ///
   /// In hu, this message translates to:
   /// **'A megajándékozott neve'**
   String get recipientName;
-
-  /// No description provided for @recipientEmail.
-  ///
-  /// In hu, this message translates to:
-  /// **'A megajándékozott e-mail-címe'**
-  String get recipientEmail;
-
-  /// No description provided for @senderName.
-  ///
-  /// In hu, this message translates to:
-  /// **'A te neved (ajándékozó)'**
-  String get senderName;
-
-  /// No description provided for @giftMessage.
-  ///
-  /// In hu, this message translates to:
-  /// **'Üzenet az ajándékhoz'**
-  String get giftMessage;
-
-  /// No description provided for @passBuy.
-  ///
-  /// In hu, this message translates to:
-  /// **'Tovább a fizetéshez'**
-  String get passBuy;
-
-  /// No description provided for @passAfterPayment.
-  ///
-  /// In hu, this message translates to:
-  /// **'A fizetés a böngészőben történik. Utána a bérleted a Fiókom fülön jelenik meg (a vásárláskor megadott e-mail-címmel belépve).'**
-  String get passAfterPayment;
-
-  /// No description provided for @reviewTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Értékelés'**
-  String get reviewTitle;
-
-  /// No description provided for @reviewQuestion.
-  ///
-  /// In hu, this message translates to:
-  /// **'Hogy tetszett a szolgáltatás?'**
-  String get reviewQuestion;
-
-  /// No description provided for @reviewFeedback.
-  ///
-  /// In hu, this message translates to:
-  /// **'Szeretnél hozzáfűzni valamit? (nem kötelező)'**
-  String get reviewFeedback;
-
-  /// No description provided for @reviewSubmit.
-  ///
-  /// In hu, this message translates to:
-  /// **'Értékelés elküldése'**
-  String get reviewSubmit;
-
-  /// No description provided for @reviewThanks.
-  ///
-  /// In hu, this message translates to:
-  /// **'Köszönjük az értékelésed!'**
-  String get reviewThanks;
-
-  /// No description provided for @reviewOnGoogle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Értékelés a Google-on is'**
-  String get reviewOnGoogle;
 
   /// No description provided for @groupSessions.
   ///
@@ -710,59 +518,11 @@ abstract class AppLocalizations {
   /// **'Csoportos alkalmak'**
   String get groupSessions;
 
-  /// No description provided for @groupSessionTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Jelentkezés alkalomra'**
-  String get groupSessionTitle;
-
   /// No description provided for @placesLeft.
   ///
   /// In hu, this message translates to:
   /// **'{count} szabad hely'**
   String placesLeft(int count);
-
-  /// No description provided for @sessionFull.
-  ///
-  /// In hu, this message translates to:
-  /// **'Betelt'**
-  String get sessionFull;
-
-  /// No description provided for @joinSession.
-  ///
-  /// In hu, this message translates to:
-  /// **'Jelentkezem'**
-  String get joinSession;
-
-  /// No description provided for @joinWaitlist.
-  ///
-  /// In hu, this message translates to:
-  /// **'Várólistára iratkozom'**
-  String get joinWaitlist;
-
-  /// No description provided for @waitlistJoined.
-  ///
-  /// In hu, this message translates to:
-  /// **'Feliratkoztál a várólistára, értesítünk, ha felszabadul egy időpont.'**
-  String get waitlistJoined;
-
-  /// No description provided for @orSignInWith.
-  ///
-  /// In hu, this message translates to:
-  /// **'vagy'**
-  String get orSignInWith;
-
-  /// No description provided for @continueWithApple.
-  ///
-  /// In hu, this message translates to:
-  /// **'Folytatás Apple-fiókkal'**
-  String get continueWithApple;
-
-  /// No description provided for @continueWithGoogle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Folytatás Google-fiókkal'**
-  String get continueWithGoogle;
 
   /// No description provided for @settingsTitle.
   ///
@@ -848,12 +608,6 @@ abstract class AppLocalizations {
   /// **'Értesítő e-mail az ügyfélnek'**
   String get sendEmailLabel;
 
-  /// No description provided for @backToStart.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vissza a kezdőlapra'**
-  String get backToStart;
-
   /// No description provided for @signIn.
   ///
   /// In hu, this message translates to:
@@ -866,41 +620,11 @@ abstract class AppLocalizations {
   /// **'Kijelentkezés'**
   String get signOut;
 
-  /// No description provided for @myAppointments.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalásaim'**
-  String get myAppointments;
-
-  /// No description provided for @newBooking.
-  ///
-  /// In hu, this message translates to:
-  /// **'Új foglalás'**
-  String get newBooking;
-
   /// No description provided for @upcoming.
   ///
   /// In hu, this message translates to:
   /// **'Közelgő'**
   String get upcoming;
-
-  /// No description provided for @past.
-  ///
-  /// In hu, this message translates to:
-  /// **'Korábbi'**
-  String get past;
-
-  /// No description provided for @noUpcoming.
-  ///
-  /// In hu, this message translates to:
-  /// **'Nincs közelgő foglalásod.'**
-  String get noUpcoming;
-
-  /// No description provided for @noPast.
-  ///
-  /// In hu, this message translates to:
-  /// **'Még nincs korábbi foglalásod.'**
-  String get noPast;
 
   /// No description provided for @retry.
   ///
@@ -932,18 +656,6 @@ abstract class AppLocalizations {
   /// **'{count} perc'**
   String minutes(int count);
 
-  /// No description provided for @findBusinessTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vállalkozás keresése'**
-  String get findBusinessTitle;
-
-  /// No description provided for @findBusinessIntro.
-  ///
-  /// In hu, this message translates to:
-  /// **'Írd be a vállalkozás foglalási címét (azonosítóját), vagy másold be a foglalási linket.'**
-  String get findBusinessIntro;
-
   /// No description provided for @businessSlug.
   ///
   /// In hu, this message translates to:
@@ -962,18 +674,6 @@ abstract class AppLocalizations {
   /// **'Szolgáltatások'**
   String get services;
 
-  /// No description provided for @book.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalás'**
-  String get book;
-
-  /// No description provided for @bookingTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Időpontfoglalás'**
-  String get bookingTitle;
-
   /// No description provided for @staffLabel.
   ///
   /// In hu, this message translates to:
@@ -986,35 +686,17 @@ abstract class AppLocalizations {
   /// **'Kiegészítők'**
   String get addons;
 
-  /// No description provided for @dateLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Dátum'**
-  String get dateLabel;
-
   /// No description provided for @pickDate.
   ///
   /// In hu, this message translates to:
   /// **'Válassz napot'**
   String get pickDate;
 
-  /// No description provided for @timeLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Időpont'**
-  String get timeLabel;
-
   /// No description provided for @noSlots.
   ///
   /// In hu, this message translates to:
   /// **'Ezen a napon nincs szabad időpont.'**
   String get noSlots;
-
-  /// No description provided for @yourDetails.
-  ///
-  /// In hu, this message translates to:
-  /// **'Adataid'**
-  String get yourDetails;
 
   /// No description provided for @name.
   ///
@@ -1034,71 +716,17 @@ abstract class AppLocalizations {
   /// **'Megjegyzés'**
   String get notes;
 
-  /// No description provided for @passCode.
-  ///
-  /// In hu, this message translates to:
-  /// **'Bérletkód (ha van)'**
-  String get passCode;
-
   /// No description provided for @marketingConsent.
   ///
   /// In hu, this message translates to:
   /// **'Hírlevelet kérek'**
   String get marketingConsent;
 
-  /// No description provided for @confirmBooking.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalás megerősítése'**
-  String get confirmBooking;
-
-  /// No description provided for @payDeposit.
-  ///
-  /// In hu, this message translates to:
-  /// **'Fizetés'**
-  String get payDeposit;
-
-  /// No description provided for @bookingDone.
-  ///
-  /// In hu, this message translates to:
-  /// **'Sikeres foglalás'**
-  String get bookingDone;
-
-  /// No description provided for @bookingDoneText.
-  ///
-  /// In hu, this message translates to:
-  /// **'A visszaigazolást elküldtük e-mailben.'**
-  String get bookingDoneText;
-
-  /// No description provided for @paymentRequired.
-  ///
-  /// In hu, this message translates to:
-  /// **'A foglalás véglegesítéséhez fizetés szükséges.'**
-  String get paymentRequired;
-
-  /// No description provided for @payNow.
-  ///
-  /// In hu, this message translates to:
-  /// **'Fizetés most'**
-  String get payNow;
-
-  /// No description provided for @manageBooking.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalás kezelése'**
-  String get manageBooking;
-
   /// No description provided for @reschedule.
   ///
   /// In hu, this message translates to:
   /// **'Áthelyezés'**
   String get reschedule;
-
-  /// No description provided for @cancelBooking.
-  ///
-  /// In hu, this message translates to:
-  /// **'Lemondás'**
-  String get cancelBooking;
 
   /// No description provided for @cancelConfirmTitle.
   ///
@@ -1154,12 +782,6 @@ abstract class AppLocalizations {
   /// **'Hívás'**
   String get call;
 
-  /// No description provided for @backToBookings.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vissza a foglalásokhoz'**
-  String get backToBookings;
-
   /// No description provided for @required.
   ///
   /// In hu, this message translates to:
@@ -1171,12 +793,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Érvénytelen e-mail-cím.'**
   String get invalidEmail;
-
-  /// No description provided for @accountTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Fiókom'**
-  String get accountTitle;
 
   /// No description provided for @profile.
   ///
@@ -1190,12 +806,6 @@ abstract class AppLocalizations {
   /// **'Mentés'**
   String get save;
 
-  /// No description provided for @loyaltyTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Hűségpontok'**
-  String get loyaltyTitle;
-
   /// No description provided for @loyaltyBalance.
   ///
   /// In hu, this message translates to:
@@ -1208,29 +818,11 @@ abstract class AppLocalizations {
   /// **'{points} pontért {value}'**
   String loyaltyReward(int points, String value);
 
-  /// No description provided for @passesTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Bérletek és utalványok'**
-  String get passesTitle;
-
   /// No description provided for @sessionsLeft.
   ///
   /// In hu, this message translates to:
   /// **'{count} alkalom van hátra'**
   String sessionsLeft(int count);
-
-  /// No description provided for @balanceLeft.
-  ///
-  /// In hu, this message translates to:
-  /// **'Egyenleg: {value}'**
-  String balanceLeft(String value);
-
-  /// No description provided for @expiresOn.
-  ///
-  /// In hu, this message translates to:
-  /// **'Lejár: {date}'**
-  String expiresOn(String date);
 
   /// No description provided for @expired.
   ///
@@ -1238,53 +830,11 @@ abstract class AppLocalizations {
   /// **'Lejárt'**
   String get expired;
 
-  /// No description provided for @consentsTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Hírlevél-hozzájárulások'**
-  String get consentsTitle;
-
   /// No description provided for @nothingYet.
   ///
   /// In hu, this message translates to:
   /// **'Még nincs itt semmi.'**
   String get nothingYet;
-
-  /// No description provided for @deleteAccount.
-  ///
-  /// In hu, this message translates to:
-  /// **'Fiók törlése'**
-  String get deleteAccount;
-
-  /// No description provided for @deleteAccountTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Biztosan törlöd a fiókod?'**
-  String get deleteAccountTitle;
-
-  /// No description provided for @deleteAccountText.
-  ///
-  /// In hu, this message translates to:
-  /// **'A személyes adataid törlődnek, a belépésed és az eszközeid megszűnnek. Ez nem vonható vissza. Közelgő foglalással nem törölhető a fiók.'**
-  String get deleteAccountText;
-
-  /// No description provided for @staffLoginLink.
-  ///
-  /// In hu, this message translates to:
-  /// **'Munkatárs vagy vállalkozó vagyok'**
-  String get staffLoginLink;
-
-  /// No description provided for @staffLoginTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Belépés munkatársként'**
-  String get staffLoginTitle;
-
-  /// No description provided for @staffLoginIntro.
-  ///
-  /// In hu, this message translates to:
-  /// **'Lépj be a Kalenda-fiókod e-mail-címével és jelszavával.'**
-  String get staffLoginIntro;
 
   /// No description provided for @password.
   ///
@@ -1466,12 +1016,6 @@ abstract class AppLocalizations {
   /// **'Szabadság'**
   String get leaveDay;
 
-  /// No description provided for @ownerLoginLink.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vállalkozóként lépek be'**
-  String get ownerLoginLink;
-
   /// No description provided for @ownerOverview.
   ///
   /// In hu, this message translates to:
@@ -1514,12 +1058,6 @@ abstract class AppLocalizations {
   /// **'Kintlévőségek'**
   String get receivablesTitle;
 
-  /// No description provided for @receivablesOutstanding.
-  ///
-  /// In hu, this message translates to:
-  /// **'Nyitott: {amount} ({count} db)'**
-  String receivablesOutstanding(String amount, int count);
-
   /// No description provided for @receivablesOverdue.
   ///
   /// In hu, this message translates to:
@@ -1550,30 +1088,6 @@ abstract class AppLocalizations {
   /// **'{total} foglalás · {spent} · {noShow} meg nem jelenés'**
   String customerStats(int total, String spent, int noShow);
 
-  /// No description provided for @favorites.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kedvenceid'**
-  String get favorites;
-
-  /// No description provided for @recentBusinesses.
-  ///
-  /// In hu, this message translates to:
-  /// **'Legutóbb megnyitott'**
-  String get recentBusinesses;
-
-  /// No description provided for @addFavorite.
-  ///
-  /// In hu, this message translates to:
-  /// **'Hozzáadás a kedvencekhez'**
-  String get addFavorite;
-
-  /// No description provided for @removeFavorite.
-  ///
-  /// In hu, this message translates to:
-  /// **'Eltávolítás a kedvencek közül'**
-  String get removeFavorite;
-
   /// No description provided for @offlineBanner.
   ///
   /// In hu, this message translates to:
@@ -1592,131 +1106,17 @@ abstract class AppLocalizations {
   /// **'Kihagyom'**
   String get skip;
 
-  /// No description provided for @getStarted.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kezdjük'**
-  String get getStarted;
-
-  /// No description provided for @onboardingTitle1.
-  ///
-  /// In hu, this message translates to:
-  /// **'Találd meg a helyed'**
-  String get onboardingTitle1;
-
-  /// No description provided for @onboardingText1.
-  ///
-  /// In hu, this message translates to:
-  /// **'Szalonok, stúdiók, edzők – keresd meg név szerint, link alapján vagy olvasd be a QR-kódot.'**
-  String get onboardingText1;
-
-  /// No description provided for @onboardingTitle2.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalj pár koppintással'**
-  String get onboardingTitle2;
-
-  /// No description provided for @onboardingText2.
-  ///
-  /// In hu, this message translates to:
-  /// **'Válassz szolgáltatást, szakembert és szabad időpontot, a visszaigazolás azonnal megvan.'**
-  String get onboardingText2;
-
-  /// No description provided for @onboardingTitle3.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mindig tudsz róla'**
-  String get onboardingTitle3;
-
-  /// No description provided for @onboardingText3.
-  ///
-  /// In hu, this message translates to:
-  /// **'Emlékeztetőt kapsz, a foglalásaidat egy helyen látod, és bármikor áthelyezheted vagy lemondhatod.'**
-  String get onboardingText3;
-
-  /// No description provided for @stepStaff.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kivel és mit?'**
-  String get stepStaff;
-
-  /// No description provided for @stepDateTime.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mikor?'**
-  String get stepDateTime;
-
-  /// No description provided for @stepDetails.
-  ///
-  /// In hu, this message translates to:
-  /// **'Adataid'**
-  String get stepDetails;
-
   /// No description provided for @pickAnotherDate.
   ///
   /// In hu, this message translates to:
   /// **'Másik nap'**
   String get pickAnotherDate;
 
-  /// No description provided for @dayToday.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ma'**
-  String get dayToday;
-
-  /// No description provided for @dayTomorrow.
-  ///
-  /// In hu, this message translates to:
-  /// **'Holnap'**
-  String get dayTomorrow;
-
-  /// No description provided for @bookingDoneTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Sikeres foglalás!'**
-  String get bookingDoneTitle;
-
-  /// No description provided for @statusLabelPrefix.
-  ///
-  /// In hu, this message translates to:
-  /// **'Állapot'**
-  String get statusLabelPrefix;
-
-  /// No description provided for @customerLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ügyfél'**
-  String get customerLabel;
-
-  /// No description provided for @offlineShowingSaved.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mentett adatok látszanak'**
-  String get offlineShowingSaved;
-
-  /// No description provided for @remindersTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Értesítések'**
-  String get remindersTitle;
-
-  /// No description provided for @profileInitial.
-  ///
-  /// In hu, this message translates to:
-  /// **'Profil'**
-  String get profileInitial;
-
   /// No description provided for @actionDelete.
   ///
   /// In hu, this message translates to:
   /// **'Törlés'**
   String get actionDelete;
-
-  /// No description provided for @actionAdd.
-  ///
-  /// In hu, this message translates to:
-  /// **'Új'**
-  String get actionAdd;
 
   /// No description provided for @dialogCancel.
   ///
@@ -1886,12 +1286,6 @@ abstract class AppLocalizations {
   /// **'Meghívó küldése'**
   String get inviteStaff;
 
-  /// No description provided for @inviteSent.
-  ///
-  /// In hu, this message translates to:
-  /// **'A meghívó elment.'**
-  String get inviteSent;
-
   /// No description provided for @revokeAccess.
   ///
   /// In hu, this message translates to:
@@ -2023,12 +1417,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Beváltva: {discount} kedvezmény'**
   String loyaltyRedeemed(String discount);
-
-  /// No description provided for @loyaltyNoReward.
-  ///
-  /// In hu, this message translates to:
-  /// **'Nincs elég pont a jutalomhoz.'**
-  String get loyaltyNoReward;
 
   /// No description provided for @loyaltyHistory.
   ///
@@ -2660,12 +2048,6 @@ abstract class AppLocalizations {
   /// **'Törlöd a tételt?'**
   String get registerDeleteTitle;
 
-  /// No description provided for @registerToday.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ma'**
-  String get registerToday;
-
   /// No description provided for @ownerProducts.
   ///
   /// In hu, this message translates to:
@@ -2689,12 +2071,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Új termék'**
   String get newProduct;
-
-  /// No description provided for @editProduct.
-  ///
-  /// In hu, this message translates to:
-  /// **'Termék szerkesztése'**
-  String get editProduct;
 
   /// No description provided for @productPrice.
   ///
@@ -2750,12 +2126,6 @@ abstract class AppLocalizations {
   /// **'Mennyiség'**
   String get sellQuantity;
 
-  /// No description provided for @productSold.
-  ///
-  /// In hu, this message translates to:
-  /// **'Az eladás rögzítve.'**
-  String get productSold;
-
   /// No description provided for @stockLabel.
   ///
   /// In hu, this message translates to:
@@ -2773,12 +2143,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Új beszállító'**
   String get newSupplier;
-
-  /// No description provided for @editSupplier.
-  ///
-  /// In hu, this message translates to:
-  /// **'Beszállító szerkesztése'**
-  String get editSupplier;
 
   /// No description provided for @supplierContact.
   ///
@@ -2809,12 +2173,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Beszállító'**
   String get orderSupplier;
-
-  /// No description provided for @orderLines.
-  ///
-  /// In hu, this message translates to:
-  /// **'Tételek'**
-  String get orderLines;
 
   /// No description provided for @orderLineDescription.
   ///
@@ -2929,12 +2287,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Új típus'**
   String get newPassType;
-
-  /// No description provided for @passTypeKind.
-  ///
-  /// In hu, this message translates to:
-  /// **'Fajta'**
-  String get passTypeKind;
 
   /// No description provided for @passTypeSessions.
   ///
@@ -3055,12 +2407,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Új kampány'**
   String get newCampaign;
-
-  /// No description provided for @editCampaign.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kampány szerkesztése'**
-  String get editCampaign;
 
   /// No description provided for @campaignName.
   ///
@@ -3710,12 +3056,6 @@ abstract class AppLocalizations {
   /// **'A régi hivatkozás megszűnik, a naptáraidban újra fel kell venned az újat.'**
   String get calendarRegenerateText;
 
-  /// No description provided for @settingsSaved.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mentve'**
-  String get settingsSaved;
-
   /// No description provided for @forgotPassword.
   ///
   /// In hu, this message translates to:
@@ -3901,138 +3241,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Küldés'**
   String get feedbackSend;
-
-  /// No description provided for @feedbackThanks.
-  ///
-  /// In hu, this message translates to:
-  /// **'Köszönjük a visszajelzést!'**
-  String get feedbackThanks;
-
-  /// No description provided for @adminTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Adminisztráció'**
-  String get adminTitle;
-
-  /// No description provided for @adminOverview.
-  ///
-  /// In hu, this message translates to:
-  /// **'Áttekintés'**
-  String get adminOverview;
-
-  /// No description provided for @adminBusinesses.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vállalkozások'**
-  String get adminBusinesses;
-
-  /// No description provided for @adminAppointments.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalások'**
-  String get adminAppointments;
-
-  /// No description provided for @adminFeedback.
-  ///
-  /// In hu, this message translates to:
-  /// **'Visszajelzések'**
-  String get adminFeedback;
-
-  /// No description provided for @adminUsers.
-  ///
-  /// In hu, this message translates to:
-  /// **'Felhasználók: {count}'**
-  String adminUsers(int count);
-
-  /// No description provided for @adminBusinessCount.
-  ///
-  /// In hu, this message translates to:
-  /// **'Vállalkozások: {count}'**
-  String adminBusinessCount(int count);
-
-  /// No description provided for @adminAppointmentCount.
-  ///
-  /// In hu, this message translates to:
-  /// **'Foglalások: {count}'**
-  String adminAppointmentCount(int count);
-
-  /// No description provided for @adminToday.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ma: {count}'**
-  String adminToday(int count);
-
-  /// No description provided for @adminThisMonth.
-  ///
-  /// In hu, this message translates to:
-  /// **'Ebben a hónapban: {count}'**
-  String adminThisMonth(int count);
-
-  /// No description provided for @adminActiveSubscriptions.
-  ///
-  /// In hu, this message translates to:
-  /// **'Aktív előfizetés: {count}'**
-  String adminActiveSubscriptions(int count);
-
-  /// No description provided for @adminPlans.
-  ///
-  /// In hu, this message translates to:
-  /// **'Csomagok: próba {free} · alap {basic} · profi {pro}'**
-  String adminPlans(int free, int basic, int pro);
-
-  /// No description provided for @adminActive.
-  ///
-  /// In hu, this message translates to:
-  /// **'Aktív'**
-  String get adminActive;
-
-  /// No description provided for @adminInactive.
-  ///
-  /// In hu, this message translates to:
-  /// **'Kikapcsolva'**
-  String get adminInactive;
-
-  /// No description provided for @adminAllStatuses.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mind'**
-  String get adminAllStatuses;
-
-  /// No description provided for @feedbackStatusNew.
-  ///
-  /// In hu, this message translates to:
-  /// **'Beérkezett'**
-  String get feedbackStatusNew;
-
-  /// No description provided for @feedbackStatusInProgress.
-  ///
-  /// In hu, this message translates to:
-  /// **'Folyamatban'**
-  String get feedbackStatusInProgress;
-
-  /// No description provided for @feedbackStatusResolved.
-  ///
-  /// In hu, this message translates to:
-  /// **'Megoldva'**
-  String get feedbackStatusResolved;
-
-  /// No description provided for @feedbackStatusRejected.
-  ///
-  /// In hu, this message translates to:
-  /// **'Elutasítva'**
-  String get feedbackStatusRejected;
-
-  /// No description provided for @feedbackAnswer.
-  ///
-  /// In hu, this message translates to:
-  /// **'Válasz'**
-  String get feedbackAnswer;
-
-  /// No description provided for @feedbackAnswerPlaceholder.
-  ///
-  /// In hu, this message translates to:
-  /// **'Válasz a felhasználónak (nem kötelező)'**
-  String get feedbackAnswerPlaceholder;
 
   /// No description provided for @ownerAddons.
   ///
@@ -4322,84 +3530,6 @@ abstract class AppLocalizations {
   /// **'Mind olvasott'**
   String get markAllRead;
 
-  /// No description provided for @customerInvoicesTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Számláim'**
-  String get customerInvoicesTitle;
-
-  /// No description provided for @invoiceOpenPdf.
-  ///
-  /// In hu, this message translates to:
-  /// **'Számla megnyitása'**
-  String get invoiceOpenPdf;
-
-  /// No description provided for @rentalsTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Bérelhető'**
-  String get rentalsTitle;
-
-  /// No description provided for @rentalPricePerHour.
-  ///
-  /// In hu, this message translates to:
-  /// **'{price} / óra'**
-  String rentalPricePerHour(String price);
-
-  /// No description provided for @waitlistRemoveTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Leiratkozás a várólistáról'**
-  String get waitlistRemoveTitle;
-
-  /// No description provided for @waitlistRemoveDone.
-  ///
-  /// In hu, this message translates to:
-  /// **'Leiratkoztál a várólistáról, több értesítést nem küldünk.'**
-  String get waitlistRemoveDone;
-
-  /// No description provided for @unsubscribeTitle.
-  ///
-  /// In hu, this message translates to:
-  /// **'Leiratkozás a hírlevélről'**
-  String get unsubscribeTitle;
-
-  /// No description provided for @unsubscribeText.
-  ///
-  /// In hu, this message translates to:
-  /// **'A leiratkozást a böngészőben fejezheted be.'**
-  String get unsubscribeText;
-
-  /// No description provided for @openInBrowser.
-  ///
-  /// In hu, this message translates to:
-  /// **'Megnyitás a böngészőben'**
-  String get openInBrowser;
-
-  /// No description provided for @homeGreeting.
-  ///
-  /// In hu, this message translates to:
-  /// **'Szia, {name}!'**
-  String homeGreeting(String name);
-
-  /// No description provided for @homeGreetingGuest.
-  ///
-  /// In hu, this message translates to:
-  /// **'Szia!'**
-  String get homeGreetingGuest;
-
-  /// No description provided for @homeQuestion.
-  ///
-  /// In hu, this message translates to:
-  /// **'Mikor jössz legközelebb?'**
-  String get homeQuestion;
-
-  /// No description provided for @nextAppointmentLabel.
-  ///
-  /// In hu, this message translates to:
-  /// **'Következő időpontod'**
-  String get nextAppointmentLabel;
-
   /// No description provided for @languageTitle.
   ///
   /// In hu, this message translates to:
@@ -4411,24 +3541,6 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Rendszer'**
   String get languageSystem;
-
-  /// No description provided for @rebook.
-  ///
-  /// In hu, this message translates to:
-  /// **'Újra foglalok'**
-  String get rebook;
-
-  /// No description provided for @mapOpen.
-  ///
-  /// In hu, this message translates to:
-  /// **'Térkép'**
-  String get mapOpen;
-
-  /// No description provided for @mapDirections.
-  ///
-  /// In hu, this message translates to:
-  /// **'Útvonal'**
-  String get mapDirections;
 
   /// No description provided for @ownerQr.
   ///

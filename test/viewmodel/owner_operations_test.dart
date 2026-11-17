@@ -6,7 +6,7 @@ import 'package:kalenda_mobile/features/owner/model/operations_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/operations_viewmodels.dart';
 
 class _FakeOperations extends OperationsRepository {
-  _FakeOperations() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _FakeOperations() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
 
@@ -24,15 +24,27 @@ class _FakeOperations extends OperationsRepository {
   }) async => calls.add('group:$serviceId:$staffId:$time:$capacity:$repeatWeeks');
 
   @override
-  Future<void> addBreak(int businessId, {required int staffId, required int dayOfWeek, required String start, required String end, String? label}) async =>
-      calls.add('break:$staffId:$dayOfWeek:$start-$end');
+  Future<void> addBreak(
+    int businessId, {
+    required int staffId,
+    required int dayOfWeek,
+    required String start,
+    required String end,
+    String? label,
+  }) async => calls.add('break:$staffId:$dayOfWeek:$start-$end');
 
   @override
   Future<void> closeMonth(int businessId, DateTime month) async => calls.add('close:${monthKey(month)}');
 
   @override
-  Future<void> addTimeEntry(int businessId, {required int staffId, required DateTime clockIn, required DateTime clockOut, int breakMinutes = 0, String? note}) async =>
-      calls.add('entry:$staffId:${clockOut.difference(clockIn).inMinutes}:$breakMinutes');
+  Future<void> addTimeEntry(
+    int businessId, {
+    required int staffId,
+    required DateTime clockIn,
+    required DateTime clockOut,
+    int breakMinutes = 0,
+    String? note,
+  }) async => calls.add('entry:$staffId:${clockOut.difference(clockIn).inMinutes}:$breakMinutes');
 }
 
 void main() {
@@ -48,7 +60,15 @@ void main() {
   test('az alkalom, a szünet, a műszak és a hónap-zárás a megadott adatokkal megy a szerverre', () async {
     final actions = container.read(operationsActionsProvider.notifier);
 
-    await actions.createGroupSession(1, serviceId: 2, staffId: 3, date: DateTime(2026, 11, 10), time: '18:00', capacity: 12, repeatWeeks: 4);
+    await actions.createGroupSession(
+      1,
+      serviceId: 2,
+      staffId: 3,
+      date: DateTime(2026, 11, 10),
+      time: '18:00',
+      capacity: 12,
+      repeatWeeks: 4,
+    );
     await actions.addBreak(1, staffId: 3, dayOfWeek: 1, start: '12:00', end: '12:30');
     await actions.addTimeEntry(1, staffId: 3, clockIn: DateTime(2026, 11, 6, 9), clockOut: DateTime(2026, 11, 6, 17), breakMinutes: 30);
     await actions.closeMonth(1, DateTime(2026, 10));
@@ -83,7 +103,12 @@ void main() {
       'month': '2026-11',
       'entries': {
         'content': [
-          {'id': 1, 'staff': {'name': 'Kata'}, 'worked_minutes': 450, 'break_minutes': 30},
+          {
+            'id': 1,
+            'staff': {'name': 'Kata'},
+            'worked_minutes': 450,
+            'break_minutes': 30,
+          },
         ],
       },
       'summary': {

@@ -7,7 +7,7 @@ import 'package:kalenda_mobile/features/owner/model/owner_tools_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/owner_tools_viewmodels.dart';
 
 class _RecordingToolsRepository extends OwnerToolsRepository {
-  _RecordingToolsRepository() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _RecordingToolsRepository() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
 
@@ -28,7 +28,8 @@ class _RecordingToolsRepository extends OwnerToolsRepository {
   Future<void> removeWaitlist(int businessId, int entryId) async => calls.add('remove:$entryId');
 
   @override
-  Future<void> saveReviewSettings(int businessId, {required bool enabled, String? googleUrl}) async => calls.add('reviews:$enabled:$googleUrl');
+  Future<void> saveReviewSettings(int businessId, {required bool enabled, String? googleUrl}) async =>
+      calls.add('reviews:$enabled:$googleUrl');
 }
 
 void main() {

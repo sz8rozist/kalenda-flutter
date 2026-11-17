@@ -6,7 +6,7 @@ import 'package:kalenda_mobile/features/owner/model/marketing_models.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/marketing_viewmodels.dart';
 
 class _FakeMarketing extends MarketingRepository {
-  _FakeMarketing() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _FakeMarketing() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
 
@@ -26,8 +26,14 @@ class _FakeMarketing extends MarketingRepository {
   Future<void> saveLoyaltySettings(int businessId, LoyaltySettings s) async => calls.add('loyalty:${s.enabled}:${s.rewardPoints}');
 
   @override
-  Future<void> saveCampaign(int businessId, {int? id, required String name, required String subject, required String body, required CampaignSegment segment}) async =>
-      calls.add('campaign:$id:$name:${segment.type}:${segment.days}');
+  Future<void> saveCampaign(
+    int businessId, {
+    int? id,
+    required String name,
+    required String subject,
+    required String body,
+    required CampaignSegment segment,
+  }) async => calls.add('campaign:$id:$name:${segment.type}:${segment.days}');
 
   @override
   Future<int> sendCampaign(int businessId, int id) async => 42;
@@ -51,7 +57,13 @@ void main() {
 
     await actions.createPassType(1, kind: 'pass', name: '10 alkalmas', priceHuf: 50000, validityDays: 365, sessionsCount: 10);
     await actions.saveLoyalty(1, const LoyaltySettings(enabled: true, pointsPer1000Huf: 1, rewardPoints: 100, rewardValueHuf: 2000));
-    await actions.saveCampaign(1, name: 'Tavasz', subject: 'Gyere vissza', body: 'Szia!', segment: const CampaignSegment(type: 'inactive', days: 60));
+    await actions.saveCampaign(
+      1,
+      name: 'Tavasz',
+      subject: 'Gyere vissza',
+      body: 'Szia!',
+      segment: const CampaignSegment(type: 'inactive', days: 60),
+    );
 
     expect(repository.calls, ['passType:pass:10 alkalmas:50000:10:null', 'loyalty:true:100', 'campaign:null:Tavasz:inactive:60']);
   });
@@ -83,8 +95,17 @@ void main() {
       'sold_count': 3,
       'service': {'id': 2, 'name': 'Masszázs'},
     });
-    final campaign = Campaign.fromJson({'id': 2, 'status': 'sent', 'recipients_count': 12, 'segment': {'type': 'new', 'days': 30}});
-    final listing = CampaignListing.fromJson({'campaigns': {'content': []}, 'consent_count': 7, 'daily_limit': 100});
+    final campaign = Campaign.fromJson({
+      'id': 2,
+      'status': 'sent',
+      'recipients_count': 12,
+      'segment': {'type': 'new', 'days': 30},
+    });
+    final listing = CampaignListing.fromJson({
+      'campaigns': {'content': []},
+      'consent_count': 7,
+      'daily_limit': 100,
+    });
 
     expect(type.isVoucher, isTrue);
     expect(type.serviceName, 'Masszázs');

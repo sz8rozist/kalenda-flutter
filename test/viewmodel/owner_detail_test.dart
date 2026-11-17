@@ -10,7 +10,7 @@ import 'package:kalenda_mobile/features/owner/model/business_info.dart';
 import 'package:kalenda_mobile/features/owner/viewmodel/owner_tools_viewmodels.dart';
 
 class _FakeRepository extends OwnerToolsRepository {
-  _FakeRepository() : super(ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {}));
+  _FakeRepository() : super(ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {}));
 
   final calls = <String>[];
 
@@ -23,7 +23,8 @@ class _FakeRepository extends OwnerToolsRepository {
       calls.add('invoice:$appointmentId:$paymentMethod');
 
   @override
-  Future<void> cancelDocument(int businessId, String type, int documentId, {String? reason}) async => calls.add('cancel:$type:$documentId:$reason');
+  Future<void> cancelDocument(int businessId, String type, int documentId, {String? reason}) async =>
+      calls.add('cancel:$type:$documentId:$reason');
 
   @override
   Future<Uint8List> documentPdf(int businessId, String type, int documentId) async => Uint8List.fromList([1, 2, 3]);

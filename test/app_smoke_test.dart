@@ -22,10 +22,10 @@ class _FakeRemoteConfig extends RemoteConfigViewModel {
   Future<RemoteAppConfig> build() async => config;
 }
 
-Widget _app({String? customerToken, bool lockEnabled = false, RemoteAppConfig config = const RemoteAppConfig(), String installed = '1.0.0'}) {
+Widget _app({String? staffToken, bool lockEnabled = false, RemoteAppConfig config = const RemoteAppConfig(), String installed = '1.0.0'}) {
   return ProviderScope(
     overrides: [
-      tokenStoreProvider.overrideWithValue(FakeTokenStore(customer: customerToken)),
+      tokenStoreProvider.overrideWithValue(FakeTokenStore(staff: staffToken)),
       pushServiceProvider.overrideWith(NoPush.new),
       appLockRepositoryProvider.overrideWithValue(FakeAppLockRepository(enabled: lockEnabled, authenticates: false)),
       remoteConfigProvider.overrideWith(() => _FakeRemoteConfig(config)),
@@ -42,50 +42,19 @@ void _hungarian(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('az app elindul: a vállalkozás keresése (új foglalás) a kezdőképernyő', (tester) async {
+  testWidgets('az app elindul: belépés nélkül a vállalkozói / munkatársi belépő a kezdőképernyő', (tester) async {
     _hungarian(tester);
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('Mikor jössz legközelebb?'), findsOneWidget);
-    // Belépés nélkül két fül: új foglalás és belépés.
-    expect(find.byType(NavigationDestination), findsNWidgets(2));
-  });
-
-  testWidgets('belépett ügyfélnek három fül van (új foglalás, foglalásaim, fiókom)', (tester) async {
-    _hungarian(tester);
-    await tester.pumpWidget(_app(customerToken: 'tok'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(NavigationDestination), findsNWidgets(3));
-  });
-
-  testWidgets('a belépő fülön látszik a link kérése, közösségi gombok nélkül, ha a szerver nem jelzi', (tester) async {
-    _hungarian(tester);
-    await tester.pumpWidget(_app());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byType(NavigationDestination).last);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Belépő link küldése'), findsOneWidget);
-    expect(find.text('Folytatás Google-fiókkal'), findsNothing);
-  });
-
-  testWidgets('a Google-gomb megjelenik, ha a szerver jelzi', (tester) async {
-    _hungarian(tester);
-    await tester.pumpWidget(_app(config: const RemoteAppConfig(googleLogin: true)));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byType(NavigationDestination).last);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Folytatás Google-fiókkal'), findsOneWidget);
+    expect(find.text('Időpontfoglalás egyszerűen'), findsOneWidget);
+    expect(find.text('Új vállalkozást indítok'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNothing);
   });
 
   testWidgets('bekapcsolt zárnál belépett fiókkal a zárképernyő takarja az appot', (tester) async {
     _hungarian(tester);
-    await tester.pumpWidget(_app(customerToken: 'tok', lockEnabled: true));
+    await tester.pumpWidget(_app(staffToken: 'tok', lockEnabled: true));
     await tester.pumpAndSettle();
 
     expect(find.text('Az alkalmazás zárolva van'), findsOneWidget);
@@ -94,7 +63,12 @@ void main() {
 
   testWidgets('elavult verziónál a kötelező frissítés oldal jelenik meg', (tester) async {
     _hungarian(tester);
-    await tester.pumpWidget(_app(config: const RemoteAppConfig(minVersion: '2.0.0'), installed: '1.0.0'));
+    await tester.pumpWidget(
+      _app(
+        config: const RemoteAppConfig(minVersion: '2.0.0'),
+        installed: '1.0.0',
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Frissítés szükséges'), findsOneWidget);
@@ -102,10 +76,15 @@ void main() {
 
   testWidgets('elég friss verziónál nincs kényszer', (tester) async {
     _hungarian(tester);
-    await tester.pumpWidget(_app(config: const RemoteAppConfig(minVersion: '1.0.0'), installed: '1.0.0'));
+    await tester.pumpWidget(
+      _app(
+        config: const RemoteAppConfig(minVersion: '1.0.0'),
+        installed: '1.0.0',
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Frissítés szükséges'), findsNothing);
-    expect(find.text('Mikor jössz legközelebb?'), findsOneWidget);
+    expect(find.text('Új vállalkozást indítok'), findsOneWidget);
   });
 }

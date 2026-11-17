@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalenda_mobile/core/api/api_client.dart';
-import 'package:kalenda_mobile/core/auth/token_store.dart';
 import 'package:kalenda_mobile/core/providers.dart';
 import 'package:kalenda_mobile/features/staff/data/staff_account_repository.dart';
 import 'package:kalenda_mobile/features/staff/data/staff_repositories.dart';
@@ -11,9 +10,10 @@ import 'package:kalenda_mobile/features/staff/viewmodel/staff_session_viewmodel.
 
 import '../support/fakes.dart';
 
-ApiClient _api() => ApiClient(readCustomerToken: () async => null, readStaffToken: () async => null, onUnauthorized: (_) {});
+ApiClient _api() => ApiClient(readStaffToken: () async => null, onUnauthorized: (_) {});
 
-StaffUser _user({bool owner = false}) => StaffUser(name: 'Anna', email: 'anna@example.com', isStaff: false, isOwner: owner, businessId: owner ? 1 : null);
+StaffUser _user({bool owner = false}) =>
+    StaffUser(name: 'Anna', email: 'anna@example.com', isStaff: false, isOwner: owner, businessId: owner ? 1 : null);
 
 class _FakeAccountRepository extends StaffAccountRepository {
   _FakeAccountRepository() : super(_api());
@@ -72,11 +72,13 @@ void main() {
   test('a regisztráció elmenti a tokent, és be is lépteti a felhasználót', () async {
     await container.read(staffSessionProvider.future);
 
-    final ok = await container.read(staffAccountProvider.notifier).register(name: 'Anna', email: 'anna@example.com', password: 'Jelszo12345');
+    final ok = await container
+        .read(staffAccountProvider.notifier)
+        .register(name: 'Anna', email: 'anna@example.com', password: 'Jelszo12345');
 
     expect(ok, isTrue);
     expect(account.calls, ['register:anna@example.com']);
-    expect(await tokens.read(TokenKind.staff), 'tok-1');
+    expect(await tokens.read(), 'tok-1');
     expect(container.read(staffSessionProvider).value?.email, 'anna@example.com');
   });
 
@@ -104,16 +106,5 @@ void main() {
     await viewModel.changePassword(current: 'regi', password: 'Uj-jelszo-1');
 
     expect(account.calls, ['forgot:anna@example.com', 'password']);
-  });
-
-  test('az admin szerepkör a válaszból olvasódik ki', () {
-    final admin = StaffUser.fromJson({
-      'name': 'Admin',
-      'email': 'a@x.hu',
-      'roles': {'admin': true, 'staff': false, 'business_owner': false},
-    });
-
-    expect(admin.isAdmin, isTrue);
-    expect(StaffUser.fromJson(<String, dynamic>{'roles': <String, dynamic>{}}).isAdmin, isFalse);
   });
 }

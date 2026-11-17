@@ -2,16 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../features/auth/view/login_link_page.dart';
-import '../features/booking/view/booking_page.dart';
-import '../features/booking/view/business_page.dart';
-import '../features/booking/view/group_booking_page.dart';
-import '../features/booking/view/manage_booking_page.dart';
-import '../features/booking/view/pass_purchase_page.dart';
-import '../features/booking/view/rebook_page.dart';
-import '../features/booking/view/public_links_pages.dart';
-import '../features/booking/view/scan_qr_page.dart';
-import '../features/home/view/home_page.dart';
 import '../features/owner/view/customer_detail_page.dart';
 import '../features/owner/view/owner_booking_page.dart';
 import '../features/owner/view/owner_hours_page.dart';
@@ -35,31 +25,19 @@ import '../features/owner/view/owner_register_page.dart';
 import '../features/owner/view/owner_staff_form_page.dart';
 import '../features/owner/view/owner_tools_pages.dart';
 import '../features/owner/view/owner_staff_page.dart';
-import '../features/review/view/review_page.dart';
 import '../features/staff/view/staff_account_pages.dart';
 import '../features/staff/view/staff_home_page.dart';
 import 'push/push_service.dart';
 
-/// Útvonalak. A foglalás nyilvános (belépés nélkül is megy), csak a „Foglalásaim" fül kér belépést –
-/// azt a [HomePage] kezeli.
+/// Útvonalak. A gyökér a vállalkozói / munkatársi felület: belépés nélkül a belépő oldal, belépve a szerep szerinti kezdőlap.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(path: '/', builder: (_, _) => const HomePage()),
-      GoRoute(path: '/staff', builder: (_, _) => const StaffHomePage()),
+      GoRoute(path: '/', builder: (_, _) => const StaffHomePage()),
       GoRoute(path: '/staff/register', builder: (_, _) => const StaffRegisterPage()),
       GoRoute(path: '/owner/setup', builder: (_, _) => const OwnerSetupPage()),
       GoRoute(path: '/account/security', builder: (_, _) => const AccountSecurityPage()),
-      GoRoute(path: '/scan', builder: (_, _) => const ScanQrPage()),
-      GoRoute(
-        path: '/booking/waitlist/remove/:token',
-        builder: (_, state) => WaitlistRemovalPage(token: state.pathParameters['token']!),
-      ),
-      GoRoute(
-        path: '/leiratkozas/:token',
-        builder: (_, state) => MarketingUnsubscribePage(token: state.pathParameters['token']!),
-      ),
       GoRoute(path: '/owner/new-booking', builder: (_, _) => const OwnerBookingPage()),
       GoRoute(path: '/owner/services', builder: (_, _) => const OwnerServicesPage()),
       GoRoute(path: '/owner/services/new', builder: (_, _) => const OwnerServiceFormPage()),
@@ -91,7 +69,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner/invoices/new', builder: (_, _) => const OwnerInvoiceFormPage()),
       GoRoute(path: '/owner/quotes', builder: (_, _) => const OwnerQuotesPage()),
       GoRoute(path: '/owner/quotes/new', builder: (_, _) => const OwnerQuoteFormPage()),
-      GoRoute(path: '/owner/quotes/edit', builder: (_, state) => OwnerQuoteFormPage(quote: state.extra as Quote?)),
+      GoRoute(
+        path: '/owner/quotes/edit',
+        builder: (_, state) => OwnerQuoteFormPage(quote: state.extra as Quote?),
+      ),
       GoRoute(
         path: '/owner/appointments/:id',
         builder: (_, state) => OwnerAppointmentPage(appointmentId: int.parse(state.pathParameters['id']!)),
@@ -113,65 +94,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner/hours', builder: (_, _) => const OwnerHoursPage()),
       GoRoute(path: '/owner/leaves', builder: (_, _) => const OwnerLeavesPage()),
       GoRoute(path: '/owner/staff', builder: (_, _) => const OwnerStaffPage()),
-      // A levélben kapott belépő link (univerzális link / app link ide érkezik).
-      GoRoute(
-        path: '/fiokom/belepes/:code',
-        builder: (_, state) => LoginLinkPage(code: state.pathParameters['code']!),
-      ),
-      GoRoute(
-        path: '/b/:slug',
-        builder: (_, state) => BusinessPage(slug: state.pathParameters['slug']!),
-      ),
-      GoRoute(
-        path: '/b/:slug/rebook',
-        builder: (_, state) => RebookPage(
-          slug: state.pathParameters['slug']!,
-          serviceName: state.uri.queryParameters['service'] ?? '',
-          staffName: state.uri.queryParameters['staff'],
-        ),
-      ),
-      GoRoute(
-        path: '/b/:slug/book/:serviceId',
-        builder: (_, state) => BookingPage(
-          slug: state.pathParameters['slug']!,
-          serviceId: int.parse(state.pathParameters['serviceId']!),
-          rental: state.uri.queryParameters['rental'] == '1',
-          preferredStaff: state.uri.queryParameters['staff'],
-        ),
-      ),
-      // A levelekben és a weben használt útvonalak is megnyílnak az appban (univerzális link).
-      GoRoute(
-        path: '/b/:slug/group/:sessionId',
-        builder: (_, state) =>
-            GroupBookingPage(slug: state.pathParameters['slug']!, sessionId: int.parse(state.pathParameters['sessionId']!)),
-      ),
-      // Értékelés a levélből (a csillag-linkek `?r=1..5`-tel előre kiválasztják az értékelést).
-      GoRoute(
-        path: '/velemeny/:token',
-        builder: (_, state) =>
-            ReviewPage(token: state.pathParameters['token']!, initialRating: int.tryParse(state.uri.queryParameters['r'] ?? '') ?? 0),
-      ),
-      GoRoute(
-        path: '/b/:slug/pass/:passTypeId',
-        builder: (_, state) =>
-            PassPurchasePage(slug: state.pathParameters['slug']!, passTypeId: int.parse(state.pathParameters['passTypeId']!)),
-      ),
-      GoRoute(
-        path: '/booking/manage/:token',
-        builder: (_, state) => ManageBookingPage(token: state.pathParameters['token']!),
-      ),
-      GoRoute(
-        path: '/booking/:slug',
-        builder: (_, state) => BusinessPage(slug: state.pathParameters['slug']!),
-      ),
-      GoRoute(
-        path: '/manage/:token',
-        builder: (_, state) => ManageBookingPage(token: state.pathParameters['token']!),
-      ),
-      GoRoute(
-        path: '/booked/:token',
-        builder: (_, state) => ManageBookingPage(token: state.pathParameters['token']!, justBooked: true),
-      ),
     ],
     errorBuilder: (_, _) => const Scaffold(body: Center(child: Icon(Icons.error_outline))),
   );
