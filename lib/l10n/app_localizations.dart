@@ -3816,6 +3816,12 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'{count} nyitott számla'**
   String kpiOpenInvoices(int count);
+
+  /// No description provided for @kpiInvoiceCount.
+  ///
+  /// In hu, this message translates to:
+  /// **'{count} számla'**
+  String kpiInvoiceCount(int count);
 }
 
 class _AppLocalizationsDelegate

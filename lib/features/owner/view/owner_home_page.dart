@@ -12,7 +12,7 @@ import '../../../shared/ui/empty_state.dart';
 import '../../../shared/week_header.dart';
 import '../../app_lock/view/app_lock_settings.dart';
 import '../../staff/model/staff_models.dart';
-import '../../staff/view/staff_home_page.dart' show AppointmentTile;
+import '../../staff/view/staff_home_page.dart' show TimedAppointmentTile;
 import '../../staff/viewmodel/staff_session_viewmodel.dart';
 import '../model/owner_models.dart';
 import 'owner_invoices_tab.dart';
@@ -174,7 +174,7 @@ class _OverviewTab extends ConsumerWidget {
               Text('${l10n.todaysBookings} (${data.appointmentsToday})', style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               if (data.today.isEmpty) EmptyNote(l10n.noAppointments, icon: Icons.event_available_outlined),
-              for (final a in data.today) AppointmentTile(appointment: a, businessId: businessId),
+              for (final a in data.today) TimedAppointmentTile(appointment: a, businessId: businessId),
             ],
           ),
         );
@@ -221,11 +221,22 @@ class _CalendarTab extends ConsumerWidget {
 
     return [
       Padding(
-        padding: const EdgeInsets.only(top: 12, bottom: 4),
-        child: Text(formatDate(context, day), style: Theme.of(context).textTheme.titleSmall),
+        padding: const EdgeInsets.only(top: 14, bottom: 8),
+        child: Row(
+          children: [
+            Text(formatDate(context, day), style: Theme.of(context).textTheme.titleMedium),
+            if (appointments.isNotEmpty) ...[
+              const SizedBox(width: 8),
+              Text(
+                '${appointments.length}',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ],
+        ),
       ),
       if (appointments.isEmpty) Text(AppLocalizations.of(context).noAppointments, style: Theme.of(context).textTheme.bodySmall),
-      for (final a in appointments) AppointmentTile(appointment: a, businessId: businessId),
+      for (final a in appointments) TimedAppointmentTile(appointment: a, businessId: businessId),
     ];
   }
 }
@@ -277,11 +288,19 @@ class _CustomersTabState extends ConsumerState<_CustomersTab> {
                 children: [
                   if (customers.isEmpty) EmptyNote(l10n.nothingYet, icon: Icons.people_outline),
                   for (final c in customers)
-                    Card(
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
+                      ),
                       child: ListTile(
+                        contentPadding: EdgeInsets.zero,
                         leading: CircleAvatar(
-                          backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
-                          child: Text(c.name.isEmpty ? '?' : c.name.characters.first.toUpperCase()),
+                          radius: 22,
+                          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                          child: Text(
+                            _initials(c.name),
+                            style: TextStyle(color: Theme.of(context).colorScheme.onPrimaryContainer, fontWeight: FontWeight.w700),
+                          ),
                         ),
                         onTap: () => context.push('/owner/customers/${c.id}'),
                         title: Text(c.name),
@@ -309,6 +328,13 @@ class _CustomersTabState extends ConsumerState<_CustomersTab> {
       ],
     );
   }
+}
+
+/// A név kezdőbetűi (legfeljebb kettő) a körben.
+String _initials(String name) {
+  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+  if (parts.isEmpty) return '?';
+  return (parts.first.characters.first + (parts.length > 1 ? parts.last.characters.first : '')).toUpperCase();
 }
 
 /// Egy kulcsszám-kártya az áttekintésen (design: fehér, keretes; címke, nagy érték, színes megjegyzés).

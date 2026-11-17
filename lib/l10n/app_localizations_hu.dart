@@ -2023,4 +2023,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String kpiOpenInvoices(int count) {
     return '$count nyitott számla';
   }
+
+  @override
+  String kpiInvoiceCount(int count) {
+    return '$count számla';
+  }
 }

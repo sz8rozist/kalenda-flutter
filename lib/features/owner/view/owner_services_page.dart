@@ -60,6 +60,12 @@ class _ServiceTile extends ConsumerWidget {
 
     return Card(
       child: ListTile(
+        leading: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
+          child: Icon(Icons.content_cut_rounded, color: Theme.of(context).colorScheme.onPrimaryContainer, size: 22),
+        ),
         title: Text(service.name),
         subtitle: Text(
           [

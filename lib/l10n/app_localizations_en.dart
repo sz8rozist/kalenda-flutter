@@ -2023,4 +2023,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String kpiOpenInvoices(int count) {
     return '$count open invoices';
   }
+
+  @override
+  String kpiInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '1 invoice',
+    );
+    return '$_temp0';
+  }
 }

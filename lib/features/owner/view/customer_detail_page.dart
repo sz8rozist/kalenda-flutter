@@ -141,11 +141,11 @@ class _ContentState extends ConsumerState<_Content> {
           Row(
             children: [
               CircleAvatar(
-                radius: 28,
-                backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.12),
+                radius: 30,
+                backgroundColor: AppColors.brand,
                 child: Text(
-                  d.name.isEmpty ? '?' : d.name.characters.first.toUpperCase(),
-                  style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary),
+                  _initials(d.name),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 20),
                 ),
               ),
               const SizedBox(width: 14),
@@ -153,7 +153,7 @@ class _ContentState extends ConsumerState<_Content> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(d.name, style: theme.textTheme.titleLarge),
+                    Text(d.name, style: theme.textTheme.headlineSmall),
                     if (d.email != null) Text(d.email!, style: theme.textTheme.bodySmall),
                     if (d.phone != null) Text(d.phone!, style: theme.textTheme.bodySmall),
                   ],
@@ -342,4 +342,11 @@ class _Stat extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A név kezdőbetűi (legfeljebb kettő) az avatar körben.
+String _initials(String name) {
+  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+  if (parts.isEmpty) return '?';
+  return (parts.first.characters.first + (parts.length > 1 ? parts.last.characters.first : '')).toUpperCase();
 }

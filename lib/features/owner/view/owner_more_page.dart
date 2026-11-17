@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/async_view.dart';
 import '../../../shared/format.dart';
+import '../../../shared/ui/app_logo.dart';
 import '../../staff/viewmodel/staff_session_viewmodel.dart';
 import '../model/business_info.dart';
 import '../viewmodel/owner_tools_viewmodels.dart';
@@ -51,7 +52,12 @@ final ownerMenu = <OwnerMenuGroup>[
     OwnerMenuItem('/owner/expenses', Icons.receipt_long_outlined, (l) => l.ownerExpenses, feature: 'expenses'),
     OwnerMenuItem('/owner/payouts', Icons.account_balance_outlined, (l) => l.ownerPayouts),
     OwnerMenuItem('/owner/quotes', Icons.request_quote_outlined, (l) => l.ownerQuotes, feature: 'standalone_invoicing'),
-    OwnerMenuItem('/owner/missing-documents', Icons.report_gmailerrorred_outlined, (l) => l.ownerMissingDocuments, feature: 'own_invoicing'),
+    OwnerMenuItem(
+      '/owner/missing-documents',
+      Icons.report_gmailerrorred_outlined,
+      (l) => l.ownerMissingDocuments,
+      feature: 'own_invoicing',
+    ),
   ]),
   OwnerMenuGroup((l) => l.menuGroupOperations, [
     OwnerMenuItem('/owner/products', Icons.inventory_2_outlined, (l) => l.ownerProducts, feature: 'inventory'),
@@ -70,41 +76,123 @@ final ownerMenu = <OwnerMenuGroup>[
   ]),
 ];
 
-/// A vállalkozói „Továbbiak" oldal (View): csoportosított menü, a csomagban nem szereplő funkciók lezárva;
-/// felül a csomag állapota (az előfizetés kezelése a webes felületen történik).
+/// A vállalkozói „Továbbiak" oldal (View): a design szerinti márkaszínű menü – fejléc, a vállalkozás és a felhasználó,
+/// csoportosított pontok; a csomagban nem szereplő funkciók lezárva. A csomag állapota az előfizetés oldalra visz
+/// (a kezelése a webes felületen történik).
 class OwnerMorePage extends ConsumerWidget {
   const OwnerMorePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final businessId = ref.watch(staffSessionProvider).value?.businessId;
+    final theme = Theme.of(context);
+    final user = ref.watch(staffSessionProvider).value;
+    final businessId = user?.businessId;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.ownerMore)),
-      body: businessId == null
-          ? Center(child: Text(l10n.ownerNoBusiness))
-          : AsyncView<BusinessInfo>(
-              value: ref.watch(businessInfoProvider(businessId)),
-              onRetry: () => ref.invalidate(businessInfoProvider(businessId)),
-              builder: (context, info) => RefreshIndicator(
-                onRefresh: () => ref.refresh(businessInfoProvider(businessId).future),
-                child: ListView(
-                  padding: const EdgeInsets.all(AppDimens.pagePadding),
+      backgroundColor: AppColors.brand,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+              child: Row(
+                children: [
+                  const AppLogo(size: 36, onBrand: true),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      l10n.appTitle,
+                      style: theme.textTheme.titleLarge?.copyWith(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                    color: Colors.white,
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                ],
+              ),
+            ),
+            if (user != null)
+              Container(
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppDimens.radiusSmall),
+                ),
+                child: Row(
                   children: [
-                    _PlanCard(info: info),
-                    for (final group in ownerMenu) ...[
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12, bottom: 8),
-                        child: Text(group.title(l10n), style: Theme.of(context).textTheme.titleSmall),
+                    CircleAvatar(
+                      radius: 18,
+                      backgroundColor: Colors.white,
+                      child: Text(
+                        _initials(user.name),
+                        style: const TextStyle(color: AppColors.brand, fontWeight: FontWeight.w800, fontSize: 13),
                       ),
-                      for (final item in group.items) _MenuTile(item: item, enabled: info.hasFeature(item.feature)),
-                    ],
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            user.businessName ?? l10n.appTitle,
+                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+                          ),
+                          Text(user.name, style: const TextStyle(color: AppColors.onBrandMuted, fontSize: 12)),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
+            Expanded(
+              child: businessId == null
+                  ? Center(
+                      child: Text(l10n.ownerNoBusiness, style: const TextStyle(color: Colors.white)),
+                    )
+                  : AsyncView<BusinessInfo>(
+                      value: ref.watch(businessInfoProvider(businessId)),
+                      onRetry: () => ref.invalidate(businessInfoProvider(businessId)),
+                      builder: (context, info) => RefreshIndicator(
+                        onRefresh: () => ref.refresh(businessInfoProvider(businessId).future),
+                        child: ListView(
+                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
+                          children: [
+                            _PlanCard(info: info),
+                            for (final group in ownerMenu) ...[
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(10, 16, 10, 6),
+                                child: Text(
+                                  group.title(l10n).toUpperCase(),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.onBrandAccent,
+                                  ),
+                                ),
+                              ),
+                              for (final item in group.items) _MenuTile(item: item, enabled: info.hasFeature(item.feature)),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
             ),
+          ],
+        ),
+      ),
     );
+  }
+
+  static String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return '?';
+    return (parts.first[0] + (parts.length > 1 ? parts.last[0] : '')).toUpperCase();
   }
 }
 
@@ -122,41 +210,41 @@ class _PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
 
-    return Card(
+    return Material(
+      color: Colors.transparent,
       child: InkWell(
+        borderRadius: BorderRadius.circular(AppDimens.radiusSmall),
         onTap: () => context.push('/owner/subscription'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+            borderRadius: BorderRadius.circular(AppDimens.radiusSmall),
+          ),
           child: Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: (info.locked ? AppColors.danger : theme.colorScheme.primary).withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  info.locked ? Icons.lock_outline : Icons.workspace_premium_outlined,
-                  color: info.locked ? AppColors.danger : theme.colorScheme.primary,
-                ),
+              Icon(
+                info.locked ? Icons.lock_outline : Icons.workspace_premium_outlined,
+                color: info.locked ? const Color(0xFFFFB4B4) : AppColors.onBrandAccent,
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.planName(planLabel(l10n, info.plan)), style: theme.textTheme.titleSmall),
+                    Text(
+                      l10n.planName(planLabel(l10n, info.plan)),
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+                    ),
                     if (info.locked)
-                      Text(l10n.subscriptionLocked, style: theme.textTheme.bodySmall?.copyWith(color: AppColors.danger))
+                      Text(l10n.subscriptionLocked, style: const TextStyle(color: Color(0xFFFFB4B4), fontSize: 12))
                     else if (info.plan == 'trial' && info.trialDaysLeft != null)
-                      Text(l10n.trialDaysLeft(info.trialDaysLeft!), style: theme.textTheme.bodySmall),
+                      Text(l10n.trialDaysLeft(info.trialDaysLeft!), style: const TextStyle(color: AppColors.onBrandMuted, fontSize: 12)),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white70),
             ],
           ),
         ),
@@ -174,16 +262,29 @@ class _MenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final color = enabled ? AppColors.blueSoft : AppColors.onBrandMuted.withValues(alpha: 0.55);
 
-    return Card(
-      child: ListTile(
-        enabled: enabled,
-        leading: Icon(item.icon, color: enabled ? theme.colorScheme.primary : theme.disabledColor),
-        title: Text(item.label(l10n)),
-        subtitle: enabled ? null : Text(l10n.menuNotInPlan),
-        trailing: Icon(enabled ? Icons.chevron_right_rounded : Icons.lock_outline, size: 20),
-        onTap: enabled ? () => context.push(item.route) : null,
+    return InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: enabled ? () => context.push(item.route) : null,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              Icon(item.icon, size: 20, color: enabled ? AppColors.onBrandAccent : color),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  item.label(l10n),
+                  style: TextStyle(color: color, fontSize: 15, fontWeight: FontWeight.w500),
+                ),
+              ),
+              if (!enabled) Icon(Icons.lock_outline, size: 16, color: color),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -121,7 +121,7 @@ class _TodayTab extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(data.staffName, style: Theme.of(context).textTheme.titleLarge),
+            Text(data.staffName, style: Theme.of(context).textTheme.headlineMedium),
             Text(l10n.todayCount(data.todayCount)),
             const SizedBox(height: 16),
             _ClockCard(clock: data.clock),
@@ -188,12 +188,48 @@ class _ClockCard extends ConsumerWidget {
   }
 }
 
-/// Egy foglalás a listában (dátum-blokk, szolgáltatás, ügyfél, állapot-jelvény); koppintásra megnyílik a kezelő lap.
-class AppointmentTile extends StatelessWidget {
-  const AppointmentTile({super.key, required this.appointment, this.businessId});
+/// Foglalás az idővonalon (naptár, mai nap): bal oldalt a kezdés ideje, mellette a kártya (ügyfél, szolgáltatás, állapot).
+class TimedAppointmentTile extends StatelessWidget {
+  const TimedAppointmentTile({super.key, required this.appointment, this.businessId});
 
   final PortalAppointment appointment;
   final int? businessId;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 48,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 16, right: 10),
+            child: Text(
+              formatTime(context, appointment.startsAt),
+              textAlign: TextAlign.right,
+              style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
+        ),
+        Expanded(
+          child: AppointmentTile(appointment: appointment, businessId: businessId, timeline: true),
+        ),
+      ],
+    );
+  }
+}
+
+/// Egy foglalás a listában (dátum-blokk, szolgáltatás, ügyfél, állapot-jelvény); koppintásra megnyílik a kezelő lap.
+class AppointmentTile extends StatelessWidget {
+  const AppointmentTile({super.key, required this.appointment, this.businessId, this.timeline = false});
+
+  final PortalAppointment appointment;
+  final int? businessId;
+
+  /// Naptár-nézet: a dátum-blokk helyett az időt a lista külön oszlopban mutatja, a kártyán az ügyfél és a szolgáltatás áll.
+  final bool timeline;
 
   @override
   Widget build(BuildContext context) {
@@ -207,31 +243,49 @@ class AppointmentTile extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              DateBadge(a.startsAt),
-              const SizedBox(width: 14),
+              if (!timeline) ...[DateBadge(a.startsAt), const SizedBox(width: 14)],
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(a.serviceName, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(Icons.schedule_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
-                        const SizedBox(width: 4),
-                        Text(formatTime(context, a.startsAt), style: theme.textTheme.bodySmall),
-                        if (a.customerName != null) ...[
-                          const SizedBox(width: 10),
-                          Icon(Icons.person_outline_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(a.customerName!, style: theme.textTheme.bodySmall, overflow: TextOverflow.ellipsis),
+                child: timeline
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            a.customerName ?? a.serviceName,
+                            style: theme.textTheme.titleSmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (a.customerName != null)
+                            Text(
+                              a.serviceName,
+                              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(a.serviceName, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Icon(Icons.schedule_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
+                              const SizedBox(width: 4),
+                              Text(formatTime(context, a.startsAt), style: theme.textTheme.bodySmall),
+                              if (a.customerName != null) ...[
+                                const SizedBox(width: 10),
+                                Icon(Icons.person_outline_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(a.customerName!, style: theme.textTheme.bodySmall, overflow: TextOverflow.ellipsis),
+                                ),
+                              ],
+                            ],
                           ),
                         ],
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
               ),
               const SizedBox(width: 8),
               StatusChip(a.status),
@@ -295,7 +349,7 @@ class _CalendarTab extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(l10n.noAppointments, style: Theme.of(context).textTheme.bodySmall),
         ),
-      for (final a in appointments) AppointmentTile(appointment: a),
+      for (final a in appointments) TimedAppointmentTile(appointment: a),
     ];
   }
 }

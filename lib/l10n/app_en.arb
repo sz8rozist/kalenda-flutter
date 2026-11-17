@@ -681,5 +681,7 @@
   "kpiPendingApproval": "{count} awaiting approval",
   "@kpiPendingApproval": { "placeholders": { "count": { "type": "int" } } },
   "kpiOpenInvoices": "{count} open invoices",
-  "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } }
+  "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } },
+  "kpiInvoiceCount": "{count, plural, =1{1 invoice} other{{count} invoices}}",
+  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } }
 }

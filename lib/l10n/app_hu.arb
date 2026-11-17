@@ -681,5 +681,7 @@
   "kpiPendingApproval": "{count} jóváhagyásra vár",
   "@kpiPendingApproval": { "placeholders": { "count": { "type": "int" } } },
   "kpiOpenInvoices": "{count} nyitott számla",
-  "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } }
+  "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } },
+  "kpiInvoiceCount": "{count} számla",
+  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } }
 }

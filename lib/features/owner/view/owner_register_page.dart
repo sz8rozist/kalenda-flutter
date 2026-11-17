@@ -109,7 +109,7 @@ class _DayView extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l10n.registerIncome, style: theme.textTheme.titleSmall?.copyWith(color: Colors.white70)),
-                Text(formatHuf(context, day.incomeTotal), style: theme.textTheme.headlineMedium?.copyWith(color: Colors.white)),
+                Text(formatHuf(context, day.incomeTotal), style: theme.textTheme.headlineLarge?.copyWith(color: Colors.white)),
                 const SizedBox(height: 10),
                 Text('${l10n.registerOpening}: ${formatHuf(context, day.openingCash)}'),
                 Text('${l10n.registerExpected}: ${formatHuf(context, day.expectedCash)}'),
