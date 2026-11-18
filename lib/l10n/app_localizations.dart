@@ -3822,6 +3822,54 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'{count} számla'**
   String kpiInvoiceCount(int count);
+
+  /// No description provided for @customerSection.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ügyfél'**
+  String get customerSection;
+
+  /// No description provided for @staffMemberLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Munkatárs'**
+  String get staffMemberLabel;
+
+  /// No description provided for @dueLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fizetendő'**
+  String get dueLabel;
+
+  /// No description provided for @paidLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kifizetve'**
+  String get paidLabel;
+
+  /// No description provided for @clockWorkTime.
+  ///
+  /// In hu, this message translates to:
+  /// **'Munkaidő'**
+  String get clockWorkTime;
+
+  /// No description provided for @clockedOutLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nincs bejelentkezve'**
+  String get clockedOutLabel;
+
+  /// No description provided for @hoursWorkedLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ledolgozott'**
+  String get hoursWorkedLabel;
+
+  /// No description provided for @hoursPlannedLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tervezett'**
+  String get hoursPlannedLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shared/ui/floating_nav_bar.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/async_view.dart';
 import '../../../shared/flash.dart';
@@ -137,10 +140,48 @@ class _TodayTab extends ConsumerWidget {
   }
 }
 
-class _ClockCard extends ConsumerWidget {
+/// A munkaidő-óra kártyája (design): élő számláló, a bejelentkezés ideje, és a ki- / bejelentkezés gombja.
+class _ClockCard extends ConsumerStatefulWidget {
   const _ClockCard({required this.clock});
 
   final ClockState clock;
+
+  @override
+  ConsumerState<_ClockCard> createState() => _ClockCardState();
+}
+
+class _ClockCardState extends ConsumerState<_ClockCard> {
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncTicker();
+  }
+
+  @override
+  void didUpdateWidget(_ClockCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncTicker();
+  }
+
+  /// Másodpercenként frissül, amíg a munkatárs be van jelentkezve.
+  void _syncTicker() {
+    if (widget.clock.isClockedIn) {
+      _ticker ??= Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted) setState(() {});
+      });
+    } else {
+      _ticker?.cancel();
+      _ticker = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
 
   /// Kicsekkolás előtt: mennyi szünetet tartott (perc). Mégse = null. (A párbeszéd a View dolga.)
   Future<int?> _askBreakMinutes(BuildContext context) {
@@ -166,9 +207,16 @@ class _ClockCard extends ConsumerWidget {
     );
   }
 
+  static String _hms(Duration d) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(d.inHours)}:${two(d.inMinutes.remainder(60))}:${two(d.inSeconds.remainder(60))}';
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final clock = widget.clock;
     final busy = ref.watch(staffActionsProvider.select((s) => s.busy));
     final actions = ref.read(staffActionsProvider.notifier);
 
@@ -178,11 +226,55 @@ class _ClockCard extends ConsumerWidget {
       if (minutes != null) await actions.clockOut(breakMinutes: minutes);
     }
 
-    return Card(
-      child: ListTile(
-        leading: Icon(clock.isClockedIn ? Icons.timer : Icons.timer_outlined),
-        title: Text(clock.isClockedIn ? l10n.clockedInSince(formatDateTime(context, clock.openSince!)) : l10n.clockIn),
-        trailing: FilledButton(onPressed: busy ? null : toggle, child: Text(clock.isClockedIn ? l10n.clockOut : l10n.clockIn)),
+    final elapsed = clock.isClockedIn && clock.openSince != null ? DateTime.now().difference(clock.openSince!) : Duration.zero;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.clockWorkTime.toUpperCase(),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    letterSpacing: 0.6,
+                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                Text(
+                  _hms(elapsed),
+                  style: theme.textTheme.headlineMedium?.copyWith(fontSize: 30, fontFeatures: const [FontFeature.tabularFigures()]),
+                ),
+                Text(
+                  clock.isClockedIn ? '● ${l10n.clockedInSince(formatTime(context, clock.openSince!))}' : l10n.clockedOutLabel,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: clock.isClockedIn ? AppColors.success : theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 52),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              backgroundColor: clock.isClockedIn ? AppColors.danger : null,
+              foregroundColor: clock.isClockedIn ? Colors.white : null,
+            ),
+            onPressed: busy ? null : toggle,
+            child: Text(clock.isClockedIn ? l10n.clockOut : l10n.clockIn, textAlign: TextAlign.center),
+          ),
+        ],
       ),
     );
   }
@@ -416,10 +508,13 @@ class _LeavesTab extends ConsumerWidget {
                   child: ListTile(
                     title: Text('${formatDate(context, leave.dateFrom)} – ${formatDate(context, leave.dateTo)}'),
                     subtitle: leave.reason == null ? null : Text(leave.reason!),
-                    leading: StatusChip(leave.status),
-                    trailing: leave.cancellable
-                        ? TextButton(onPressed: () => actions.cancelLeave(leave.id), child: Text(l10n.withdraw))
-                        : null,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (leave.cancellable) TextButton(onPressed: () => actions.cancelLeave(leave.id), child: Text(l10n.withdraw)),
+                        StatusChip(leave.status),
+                      ],
+                    ),
                   ),
                 ),
             ],

@@ -683,5 +683,13 @@
   "kpiOpenInvoices": "{count} open invoices",
   "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } },
   "kpiInvoiceCount": "{count, plural, =1{1 invoice} other{{count} invoices}}",
-  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } }
+  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } },
+  "customerSection": "Customer",
+  "staffMemberLabel": "Staff member",
+  "dueLabel": "Amount due",
+  "paidLabel": "Paid",
+  "clockWorkTime": "Working time",
+  "clockedOutLabel": "Not clocked in",
+  "hoursWorkedLabel": "Worked",
+  "hoursPlannedLabel": "Planned"
 }

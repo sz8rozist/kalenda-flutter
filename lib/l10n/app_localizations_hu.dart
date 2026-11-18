@@ -2028,4 +2028,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String kpiInvoiceCount(int count) {
     return '$count számla';
   }
+
+  @override
+  String get customerSection => 'Ügyfél';
+
+  @override
+  String get staffMemberLabel => 'Munkatárs';
+
+  @override
+  String get dueLabel => 'Fizetendő';
+
+  @override
+  String get paidLabel => 'Kifizetve';
+
+  @override
+  String get clockWorkTime => 'Munkaidő';
+
+  @override
+  String get clockedOutLabel => 'Nincs bejelentkezve';
+
+  @override
+  String get hoursWorkedLabel => 'Ledolgozott';
+
+  @override
+  String get hoursPlannedLabel => 'Tervezett';
 }

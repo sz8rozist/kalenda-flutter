@@ -683,5 +683,13 @@
   "kpiOpenInvoices": "{count} nyitott számla",
   "@kpiOpenInvoices": { "placeholders": { "count": { "type": "int" } } },
   "kpiInvoiceCount": "{count} számla",
-  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } }
+  "@kpiInvoiceCount": { "placeholders": { "count": { "type": "int" } } },
+  "customerSection": "Ügyfél",
+  "staffMemberLabel": "Munkatárs",
+  "dueLabel": "Fizetendő",
+  "paidLabel": "Kifizetve",
+  "clockWorkTime": "Munkaidő",
+  "clockedOutLabel": "Nincs bejelentkezve",
+  "hoursWorkedLabel": "Ledolgozott",
+  "hoursPlannedLabel": "Tervezett"
 }

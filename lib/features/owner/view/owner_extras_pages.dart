@@ -512,7 +512,9 @@ class _MaterialsSheetState extends ConsumerState<_MaterialsSheet> {
                               if ((double.tryParse(e.value.text.trim().replaceAll(',', '.')) ?? 0) > 0)
                                 e.key: double.parse(e.value.text.trim().replaceAll(',', '.')),
                           };
-                          final ok = await ref.read(extrasActionsProvider.notifier).saveMaterials(widget.businessId, widget.serviceId, materials);
+                          final ok = await ref
+                              .read(extrasActionsProvider.notifier)
+                              .saveMaterials(widget.businessId, widget.serviceId, materials);
                           if (ok) navigator.pop();
                         },
                   child: Text(l10n.save),
@@ -560,35 +562,72 @@ class PortalTimesheetPage extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(l10n.portalClocked(hoursText(data.clockedMinutes)), style: theme.textTheme.titleMedium),
-                            Text(l10n.portalPlanned(hoursText(data.plannedMinutes)), style: theme.textTheme.bodyMedium),
-                            if (data.openSince != null)
-                              Text(
-                                l10n.timesheetOpenSince(formatDateTime(context, data.openSince!)),
-                                style: theme.textTheme.bodySmall?.copyWith(color: data.isStale ? AppColors.warning : AppColors.success),
-                              ),
-                          ],
+                    // A design szerint két összesítő kártya (ledolgozott és tervezett idő), alatta a műszakok.
+                    Row(
+                      spacing: 8,
+                      children: [
+                        Expanded(
+                          child: _HoursCard(label: l10n.hoursWorkedLabel, value: hoursText(data.clockedMinutes)),
+                        ),
+                        Expanded(
+                          child: _HoursCard(label: l10n.hoursPlannedLabel, value: hoursText(data.plannedMinutes)),
+                        ),
+                      ],
+                    ),
+                    if (data.openSince != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          l10n.timesheetOpenSince(formatDateTime(context, data.openSince!)),
+                          style: theme.textTheme.bodySmall?.copyWith(color: data.isStale ? AppColors.warning : AppColors.success),
                         ),
                       ),
-                    ),
+                    const SizedBox(height: 14),
                     if (data.entries.isEmpty) EmptyNote(l10n.nothingYet, icon: Icons.schedule_rounded),
-                    for (final e in data.entries)
-                      Card(
-                        child: ListTile(
-                          dense: true,
-                          title: Text(hoursText(e.workedMinutes)),
-                          subtitle: Text(
-                            [
-                              if (e.clockIn != null) formatDateTime(context, e.clockIn!),
-                              if (e.clockOut != null) formatTime(context, e.clockOut!),
-                            ].join(' – '),
-                          ),
+                    if (data.entries.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surface,
+                          borderRadius: BorderRadius.circular(AppDimens.radius),
+                          border: Border.all(color: theme.dividerColor),
+                        ),
+                        child: Column(
+                          children: [
+                            for (final (index, e) in data.entries.indexed)
+                              Container(
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                decoration: BoxDecoration(
+                                  border: index == 0 ? null : Border(top: BorderSide(color: theme.dividerColor)),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            e.clockIn == null ? '' : formatDate(context, e.clockIn!),
+                                            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                                          ),
+                                          Text(
+                                            [
+                                              if (e.clockIn != null) formatTime(context, e.clockIn!),
+                                              if (e.clockOut != null) formatTime(context, e.clockOut!),
+                                            ].join(' – '),
+                                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Text(
+                                      hoursText(e.workedMinutes),
+                                      style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                   ],
@@ -659,6 +698,35 @@ class PortalProfilePage extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Kis összesítő kártya a munkaidő oldalon (címke + nagy érték).
+class _HoursCard extends StatelessWidget {
+  const _HoursCard({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppDimens.radiusSmall),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, fontSize: 19)),
+        ],
       ),
     );
   }

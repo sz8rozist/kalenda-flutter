@@ -2034,4 +2034,28 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get customerSection => 'Customer';
+
+  @override
+  String get staffMemberLabel => 'Staff member';
+
+  @override
+  String get dueLabel => 'Amount due';
+
+  @override
+  String get paidLabel => 'Paid';
+
+  @override
+  String get clockWorkTime => 'Working time';
+
+  @override
+  String get clockedOutLabel => 'Not clocked in';
+
+  @override
+  String get hoursWorkedLabel => 'Worked';
+
+  @override
+  String get hoursPlannedLabel => 'Planned';
 }

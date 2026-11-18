@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -146,69 +147,96 @@ class _BodyState extends ConsumerState<_Body> {
           child: ListView(
             padding: const EdgeInsets.all(AppDimens.pagePadding),
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DateBadge(d.startsAt),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(d.serviceName, style: theme.textTheme.titleLarge),
-                        Text(
-                          '${formatTime(context, d.startsAt)} – ${formatTime(context, d.endsAt)}${d.staffName == null ? '' : ' · ${d.staffName}'}',
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+              // Összefoglaló sáv: dátum-tábla, időtartam, szolgáltatás és állapot (a design szerint halványkék háttéren).
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(AppDimens.radius)),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(color: theme.colorScheme.surface, borderRadius: BorderRadius.circular(12)),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            DateFormat.MMM(Localizations.localeOf(context).toString()).format(d.startsAt).toUpperCase(),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: theme.colorScheme.onPrimaryContainer),
+                          ),
+                          Text(
+                            '${d.startsAt.day}.',
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              height: 1.1,
+                              color: theme.colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  StatusChip(d.status),
-                ],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('${formatTime(context, d.startsAt)} – ${formatTime(context, d.endsAt)}', style: theme.textTheme.titleLarge),
+                          Text(d.serviceName, style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.mutedStrong)),
+                        ],
+                      ),
+                    ),
+                    StatusChip(d.status),
+                  ],
+                ),
               ),
               if (d.customerName != null) ...[
-                const SizedBox(height: 16),
-                Card(
-                  child: ListTile(
-                    leading: const Icon(Icons.person_outline_rounded),
-                    title: Text(d.customerName!),
-                    subtitle: Text(
-                      [if (d.customerEmail != null) d.customerEmail!, if (d.customerPhone != null) d.customerPhone!].join('\n'),
+                const SizedBox(height: 12),
+                _SectionCard(
+                  title: l10n.customerSection,
+                  children: [
+                    _DetailRow(
+                      l10n.name,
+                      d.customerName!,
+                      onTap: d.customerId == null ? null : () => context.push('/owner/customers/${d.customerId}'),
                     ),
-                    isThreeLine: d.customerEmail != null && d.customerPhone != null,
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
+                    if (d.customerPhone != null && d.customerPhone!.isNotEmpty) _DetailRow(l10n.phone, d.customerPhone!),
+                    if (d.customerEmail != null && d.customerEmail!.isNotEmpty) _DetailRow(l10n.email, d.customerEmail!),
+                    if (d.staffName != null) _DetailRow(l10n.staffMemberLabel, d.staffName!),
+                    if (d.notes != null && d.notes!.isNotEmpty) _DetailRow(l10n.notes, d.notes!, light: true),
+                    const SizedBox(height: 4),
+                    Row(
+                      spacing: 8,
                       children: [
-                        IconButton(
-                          tooltip: l10n.messageCustomer,
-                          icon: const Icon(Icons.chat_bubble_outline_rounded),
-                          onPressed: () => showCustomerMessageSheet(
-                            context,
-                            customerName: d.customerName ?? '',
-                            serviceName: d.serviceName,
-                            startsAt: d.startsAt,
-                            businessName: ref.read(staffSessionProvider).value?.businessName ?? '',
-                            phone: d.customerPhone,
-                            email: d.customerEmail,
+                        if (d.customerPhone != null && d.customerPhone!.isNotEmpty)
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                              icon: const Icon(Icons.phone_outlined, size: 18),
+                              label: Text(l10n.call),
+                              onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.customerPhone)),
+                            ),
+                          ),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                            icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                            label: Text(l10n.messageCustomer, overflow: TextOverflow.ellipsis),
+                            onPressed: () => showCustomerMessageSheet(
+                              context,
+                              customerName: d.customerName ?? '',
+                              serviceName: d.serviceName,
+                              startsAt: d.startsAt,
+                              businessName: ref.read(staffSessionProvider).value?.businessName ?? '',
+                              phone: d.customerPhone,
+                              email: d.customerEmail,
+                            ),
                           ),
                         ),
-                        if (d.customerPhone != null && d.customerPhone!.isNotEmpty)
-                          IconButton(
-                            tooltip: l10n.call,
-                            icon: const Icon(Icons.phone_outlined),
-                            onPressed: () => launchUrl(Uri(scheme: 'tel', path: d.customerPhone)),
-                          ),
                       ],
                     ),
-                    onTap: d.customerId == null ? null : () => context.push('/owner/customers/${d.customerId}'),
-                  ),
+                  ],
                 ),
               ],
-              if (d.notes != null && d.notes!.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(d.notes!, style: theme.textTheme.bodySmall),
-                ),
               if (d.addons.isNotEmpty) ...[
                 Text(l10n.bookingAddons, style: theme.textTheme.titleSmall),
                 for (final a in d.addons)
@@ -220,32 +248,19 @@ class _BodyState extends ConsumerState<_Body> {
                   ),
                 const SizedBox(height: 8),
               ],
-              Text(l10n.paymentsTitle, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 8),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('${l10n.total}: ${formatHuf(context, d.totalHuf)}', style: theme.textTheme.titleSmall),
-                      Text(l10n.paidAmount(formatHuf(context, d.paidHuf))),
-                      if (d.dueHuf > 0)
-                        Text(l10n.dueAmount(formatHuf(context, d.dueHuf)), style: const TextStyle(color: AppColors.warning)),
-                      if (d.coveredByPass) Text(l10n.coveredByPass),
-                      for (final p in d.payments)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Row(
-                            children: [
-                              Expanded(child: Text(paymentMethodLabel(l10n, p.method), style: theme.textTheme.bodySmall)),
-                              Text(formatHuf(context, p.amountHuf), style: theme.textTheme.bodySmall),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+              const SizedBox(height: 12),
+              _SectionCard(
+                title: l10n.paymentsTitle,
+                children: [
+                  _DetailRow(l10n.total, formatHuf(context, d.totalHuf)),
+                  for (final p in d.payments)
+                    _DetailRow(paymentMethodLabel(l10n, p.method), '−${formatHuf(context, p.amountHuf)}', valueColor: AppColors.success),
+                  if (d.coveredByPass) _DetailRow(l10n.coveredByPass, ''),
+                  if (d.dueHuf > 0)
+                    _DetailRow(l10n.dueLabel, formatHuf(context, d.dueHuf), strong: true, valueColor: AppColors.warning)
+                  else
+                    _DetailRow(l10n.paidLabel, formatHuf(context, d.paidHuf), valueColor: AppColors.success),
+                ],
               ),
               const SizedBox(height: 12),
               Text(l10n.documentsTitle, style: theme.textTheme.titleMedium),
@@ -308,18 +323,44 @@ class _BodyState extends ConsumerState<_Body> {
                 ),
               if (d.isLive) ...[
                 const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                if (d.status == 'pending') ...[
+                  FilledButton(onPressed: busy ? null : () => _changeStatus(d, 'confirmed'), child: Text(l10n.actionConfirm)),
+                  const SizedBox(height: 8),
+                ],
+                // A design szerinti 2×2 műveleti rács: a megjelenés kékkel, a nem megjelenés és a lemondás pirossal.
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  childAspectRatio: 3.4,
                   children: [
-                    if (d.status == 'pending')
-                      FilledButton(onPressed: busy ? null : () => _changeStatus(d, 'confirmed'), child: Text(l10n.actionConfirm)),
-                    FilledButton.tonal(onPressed: busy ? null : () => _changeStatus(d, 'completed'), child: Text(l10n.actionComplete)),
-                    OutlinedButton(onPressed: busy ? null : () => _changeStatus(d, 'no_show'), child: Text(l10n.actionNoShow)),
-                    TextButton(
-                      style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: Size.zero,
+                        side: BorderSide(color: theme.colorScheme.primary, width: 1.5),
+                      ),
+                      onPressed: busy ? null : () => _changeStatus(d, 'completed'),
+                      child: Text(l10n.actionComplete, textAlign: TextAlign.center),
+                    ),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: Size.zero,
+                        foregroundColor: theme.colorScheme.error,
+                        side: BorderSide(color: theme.colorScheme.error, width: 1.5),
+                      ),
+                      onPressed: busy ? null : () => _changeStatus(d, 'no_show'),
+                      child: Text(l10n.actionNoShow, textAlign: TextAlign.center),
+                    ),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: Size.zero,
+                        foregroundColor: theme.colorScheme.error,
+                        side: BorderSide(color: theme.colorScheme.error, width: 1.5),
+                      ),
                       onPressed: busy ? null : () => _changeStatus(d, 'cancelled'),
-                      child: Text(l10n.actionCancel),
+                      child: Text(l10n.actionCancel, textAlign: TextAlign.center),
                     ),
                   ],
                 ),
@@ -328,6 +369,85 @@ class _BodyState extends ConsumerState<_Body> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Cím + tartalom kártya (design: fehér, keretes; a címsor Bricolage 17).
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppDimens.radius),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 10),
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+/// Egy címke–érték sor (a címke halvány, az érték jobbra zárva, félkövér).
+class _DetailRow extends StatelessWidget {
+  const _DetailRow(this.label, this.value, {this.onTap, this.valueColor, this.strong = false, this.light = false});
+
+  final String label;
+  final String value;
+  final VoidCallback? onTap;
+  final Color? valueColor;
+  final bool strong;
+  final bool light;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: strong ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,
+                fontWeight: strong ? FontWeight.w700 : null,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                value,
+                textAlign: TextAlign.right,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: light ? FontWeight.w400 : FontWeight.w600,
+                  fontSize: strong ? 18 : null,
+                  color: valueColor,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
