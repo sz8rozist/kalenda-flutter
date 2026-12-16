@@ -3888,6 +3888,126 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Fiók végleges törlése'**
   String get deleteAccountAction;
+
+  /// No description provided for @orderLoadSuggestions.
+  ///
+  /// In hu, this message translates to:
+  /// **'Javaslat betöltése'**
+  String get orderLoadSuggestions;
+
+  /// No description provided for @orderNoSuggestions.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nincs javaslat: ennél a beszállítónál egyik termék készlete sem alacsony.'**
+  String get orderNoSuggestions;
+
+  /// No description provided for @orderEdit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szerkesztés'**
+  String get orderEdit;
+
+  /// No description provided for @ownerAutoDocuments.
+  ///
+  /// In hu, this message translates to:
+  /// **'Automatikus bizonylatok'**
+  String get ownerAutoDocuments;
+
+  /// No description provided for @autoDocumentsIntro.
+  ///
+  /// In hu, this message translates to:
+  /// **'A foglalások, a bérlet- és utalványeladások és a termékeladások után automatikusan kiállított számlák és nyugták. Koppintásra megnyitható a PDF, lekérdezhető a NAV-állapot, vagy sztornózható.'**
+  String get autoDocumentsIntro;
+
+  /// No description provided for @autoDocTypeAppointment.
+  ///
+  /// In hu, this message translates to:
+  /// **'Foglalás'**
+  String get autoDocTypeAppointment;
+
+  /// No description provided for @autoDocTypePass.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bérlet / utalvány'**
+  String get autoDocTypePass;
+
+  /// No description provided for @autoDocTypeSale.
+  ///
+  /// In hu, this message translates to:
+  /// **'Termékeladás'**
+  String get autoDocTypeSale;
+
+  /// No description provided for @navStatusAction.
+  ///
+  /// In hu, this message translates to:
+  /// **'NAV-állapot'**
+  String get navStatusAction;
+
+  /// No description provided for @navStatusTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'NAV-beküldés'**
+  String get navStatusTitle;
+
+  /// No description provided for @closeButton.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bezárás'**
+  String get closeButton;
+
+  /// No description provided for @receivableSettingsTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kintlévőség-beállítások'**
+  String get receivableSettingsTitle;
+
+  /// No description provided for @receivableTermsDays.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fizetési határidő (nap)'**
+  String get receivableTermsDays;
+
+  /// No description provided for @receivableAutoReminders.
+  ///
+  /// In hu, this message translates to:
+  /// **'Automatikus fizetési emlékeztetők'**
+  String get receivableAutoReminders;
+
+  /// No description provided for @invoicingLoadBlocks.
+  ///
+  /// In hu, this message translates to:
+  /// **'Számlatömbök betöltése'**
+  String get invoicingLoadBlocks;
+
+  /// No description provided for @invoicingBlocksTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Válassz számlatömböt'**
+  String get invoicingBlocksTitle;
+
+  /// No description provided for @invoicingBlockInvoice.
+  ///
+  /// In hu, this message translates to:
+  /// **'Számla'**
+  String get invoicingBlockInvoice;
+
+  /// No description provided for @invoicingBlockReceipt.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nyugta'**
+  String get invoicingBlockReceipt;
+
+  /// No description provided for @invoicingTestKey.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kulcs ellenőrzése'**
+  String get invoicingTestKey;
+
+  /// No description provided for @invoicingKeyOk.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kulcs rendben van.'**
+  String get invoicingKeyOk;
 }
 
 class _AppLocalizationsDelegate

@@ -128,6 +128,7 @@ class PurchaseOrder {
     required this.totalHuf,
     required this.items,
     this.number,
+    this.supplierId,
     this.supplierName,
     this.expectedDate,
     this.receivedAt,
@@ -136,6 +137,7 @@ class PurchaseOrder {
 
   final int id;
   final String? number;
+  final int? supplierId;
 
   /// `draft` | `ordered` | `received` | `cancelled`.
   final String status;
@@ -151,6 +153,7 @@ class PurchaseOrder {
   factory PurchaseOrder.fromJson(Map<String, dynamic> j) => PurchaseOrder(
     id: _int(j['id']),
     number: j['number'] as String?,
+    supplierId: (j['supplier_id'] as num?)?.toInt(),
     status: j['status'] as String? ?? 'draft',
     supplierName: (j['supplier'] as Map<String, dynamic>?)?['name'] as String?,
     expectedDate: _date(j['expected_date']),
@@ -161,4 +164,21 @@ class PurchaseOrder {
   );
 
   static List<PurchaseOrder> fromPaged(Object? paged) => [for (final e in pagedContent(paged)) PurchaseOrder.fromJson(e)];
+}
+
+/// Rendelési javaslat egy beszállítóhoz: az alacsony készletű termékek javasolt darabszámmal és beszerzési árral.
+class OrderSuggestion {
+  const OrderSuggestion({required this.productId, required this.description, required this.quantity, required this.unitCostHuf});
+
+  final int? productId;
+  final String description;
+  final int quantity;
+  final int unitCostHuf;
+
+  factory OrderSuggestion.fromJson(Map<String, dynamic> j) => OrderSuggestion(
+    productId: (j['product_id'] as num?)?.toInt(),
+    description: j['description'] as String? ?? '',
+    quantity: _int(j['quantity']),
+    unitCostHuf: _int(j['unit_cost_huf']),
+  );
 }

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/viewmodel/action_state.dart';
 import '../data/owner_repository.dart';
+import '../model/finance_models.dart' show ReceivableSettings;
 import '../model/owner_models.dart';
 import 'owner_viewmodels.dart';
 
@@ -54,3 +55,26 @@ class InvoiceActionsViewModel extends ActionNotifier {
 }
 
 final invoiceActionsProvider = NotifierProvider.autoDispose<InvoiceActionsViewModel, ActionState>(InvoiceActionsViewModel.new);
+
+/// A kintlévőség-kezelés beállításai (fizetési határidő, automatikus emlékeztetők); a kulcs a vállalkozás azonosítója.
+final receivableSettingsProvider = FutureProvider.autoDispose.family<ReceivableSettings, int>(
+  (ref, businessId) => ref.watch(ownerRepositoryProvider).receivableSettings(businessId),
+);
+
+/// A kintlévőség-beállítások mentése.
+class ReceivableSettingsActionsViewModel extends ActionNotifier {
+  Future<bool> save(int businessId, {required int paymentTermsDays, required bool autoPaymentReminders}) async {
+    final ok = await perform(
+      () => ref
+          .read(ownerRepositoryProvider)
+          .saveReceivableSettings(businessId, paymentTermsDays: paymentTermsDays, autoPaymentReminders: autoPaymentReminders),
+      success: FlashKind.saved,
+    );
+    if (ok) ref.invalidate(receivableSettingsProvider(businessId));
+    return ok;
+  }
+}
+
+final receivableSettingsActionsProvider = NotifierProvider.autoDispose<ReceivableSettingsActionsViewModel, ActionState>(
+  ReceivableSettingsActionsViewModel.new,
+);

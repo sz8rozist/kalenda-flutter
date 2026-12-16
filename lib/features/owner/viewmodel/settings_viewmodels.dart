@@ -108,6 +108,16 @@ class SettingsActionsViewModel extends ActionNotifier {
 
   Future<bool> syncStripe(int businessId) => _run(businessId, () => _repo.syncStripe(businessId));
 
+  /// Billingo: a kulcs ellenőrzése és a számlatömbök betöltése (nem ment semmit, ezért nem „_run"); hibánál (flash-sel) üres lista.
+  Future<List<InvoiceBlock>> loadBillingoBlocks(int businessId, {String? apiKey}) async {
+    final blocks = <InvoiceBlock>[];
+    final ok = await perform(() async => blocks.addAll(await _repo.billingoBlocks(businessId, apiKey: apiKey)));
+    return ok ? blocks : const [];
+  }
+
+  /// Számlázz.hu: az Agent-kulcs ellenőrzése bizonylat kiállítása nélkül; igaz, ha rendben van (hibánál a flash a hibát hordozza).
+  Future<bool> testSzamlazz(int businessId, {String? agentKey}) => perform(() => _repo.testSzamlazz(businessId, agentKey: agentKey));
+
   Future<bool> saveInvoicing(
     int businessId, {
     required bool enabled,
@@ -198,7 +208,10 @@ class ExtrasActionsViewModel extends ActionNotifier {
   SettingsRepository get _repo => ref.read(settingsRepositoryProvider);
 
   Future<bool> saveAddon(int businessId, Addon addon, {int? id}) async {
-    final ok = await perform(() => _repo.saveAddon(businessId, id: id, addon: addon), success: FlashKind.saved);
+    final ok = await perform(
+      () => _repo.saveAddon(businessId, id: id, addon: addon),
+      success: FlashKind.saved,
+    );
     if (ok) ref.invalidate(addonsProvider(businessId));
     return ok;
   }
@@ -215,9 +228,24 @@ class ExtrasActionsViewModel extends ActionNotifier {
     return ok;
   }
 
-  Future<bool> saveStaffPay(StaffKey key, {required String payType, required int payRateHuf, required String hoursSource, double serviceCommission = 0, double productCommission = 0}) async {
+  Future<bool> saveStaffPay(
+    StaffKey key, {
+    required String payType,
+    required int payRateHuf,
+    required String hoursSource,
+    double serviceCommission = 0,
+    double productCommission = 0,
+  }) async {
     final ok = await perform(
-      () => _repo.saveStaffPay(key.businessId, key.staffId, payType: payType, payRateHuf: payRateHuf, hoursSource: hoursSource, serviceCommission: serviceCommission, productCommission: productCommission),
+      () => _repo.saveStaffPay(
+        key.businessId,
+        key.staffId,
+        payType: payType,
+        payRateHuf: payRateHuf,
+        hoursSource: hoursSource,
+        serviceCommission: serviceCommission,
+        productCommission: productCommission,
+      ),
       success: FlashKind.saved,
     );
     if (ok) ref.invalidate(staffPayProvider(key));

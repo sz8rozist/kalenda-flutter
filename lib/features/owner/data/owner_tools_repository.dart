@@ -218,6 +218,18 @@ class OwnerToolsRepository {
 
   Future<void> retryMissingDocument(int businessId, String key) => _api.call((d) => d.post('/businesses/$businessId/documents/missing/retry', data: {'key': key}));
 
+  /// Az automatikusan kiállított bizonylatok (foglalás, bérlet / utalvány, termékeladás), a legújabbak elöl.
+  Future<List<AutoDocument>> autoDocuments(int businessId) async {
+    final response = await _api.call((d) => d.get('/businesses/$businessId/invoices/auto-documents'));
+    return [for (final e in response.data as List) AutoDocument.fromJson(e as Map<String, dynamic>)];
+  }
+
+  /// A bizonylat NAV-beküldési állapota (a szolgáltató felől kérdezi le, ezért lassabb lehet).
+  Future<NavStatus> navStatus(int businessId, String type, int documentId) async {
+    final response = await _api.call((d) => d.get('/businesses/$businessId/documents/$type/$documentId/nav-status'));
+    return NavStatus.fromJson(response.data as Map<String, dynamic>);
+  }
+
   // ─── Exportok és költség-bizonylat ────────────────────────────
 
   String _monthKey(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}';

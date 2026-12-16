@@ -626,6 +626,14 @@ class OwnerPurchasingPage extends ConsumerWidget {
                                 onPressed: () => actions.cancelOrder(businessId, o.id),
                                 child: Text(l10n.orderCancel),
                               ),
+                              TextButton(
+                                onPressed: () async {
+                                  final suppliers = await ref.read(suppliersProvider(businessId).future);
+                                  if (!context.mounted || suppliers.isEmpty) return;
+                                  await _sheet(context, (_) => _OrderSheet(businessId: businessId, suppliers: suppliers, order: o));
+                                },
+                                child: Text(l10n.orderEdit),
+                              ),
                               if (o.status == 'draft')
                                 OutlinedButton(onPressed: () => actions.markOrdered(businessId, o.id), child: Text(l10n.orderMarkOrdered)),
                               FilledButton(
@@ -648,9 +656,16 @@ class OwnerPurchasingPage extends ConsumerWidget {
 }
 
 class _OrderLineRow {
-  final description = TextEditingController();
-  final quantity = TextEditingController(text: '1');
-  final cost = TextEditingController();
+  _OrderLineRow({this.productId, String description = '', String quantity = '1', String cost = ''})
+    : description = TextEditingController(text: description),
+      quantity = TextEditingController(text: quantity),
+      cost = TextEditingController(text: cost);
+
+  /// A termékhez kötött tétel (készlet-javaslatból vagy szerkesztett rendelésből); a kézzel felvett tételnek nincs.
+  final int? productId;
+  final TextEditingController description;
+  final TextEditingController quantity;
+  final TextEditingController cost;
 
   void dispose() {
     description.dispose();
@@ -663,18 +678,49 @@ class _OrderLineRow {
 }
 
 class _OrderSheet extends ConsumerStatefulWidget {
-  const _OrderSheet({required this.businessId, required this.suppliers});
+  const _OrderSheet({required this.businessId, required this.suppliers, this.order});
 
   final int businessId;
   final List<Supplier> suppliers;
+
+  /// Megadva: a nyitott rendelés szerkesztése (a tételek, a beszállító, a határidő és a megjegyzés előre kitöltve).
+  final PurchaseOrder? order;
 
   @override
   ConsumerState<_OrderSheet> createState() => _OrderSheetState();
 }
 
 class _OrderSheetState extends ConsumerState<_OrderSheet> {
-  late int _supplierId = widget.suppliers.first.id;
-  final _lines = [_OrderLineRow()];
+  late int _supplierId = widget.order?.supplierId != null && widget.suppliers.any((s) => s.id == widget.order!.supplierId)
+      ? widget.order!.supplierId!
+      : widget.suppliers.first.id;
+  late final List<_OrderLineRow> _lines = [
+    for (final i in widget.order?.items ?? const <OrderLine>[])
+      _OrderLineRow(productId: i.productId, description: i.description, quantity: '${i.quantity}', cost: '${i.unitCostHuf}'),
+    if (widget.order == null || widget.order!.items.isEmpty) _OrderLineRow(),
+  ];
+
+  /// A beszállító alacsony készletű termékeiből készült javaslat betöltése: a meglévő tételek helyére kerül.
+  Future<void> _loadSuggestions() async {
+    final l10n = AppLocalizations.of(context);
+    final suggestions = await ref.read(inventoryActionsProvider.notifier).suggestions(widget.businessId, _supplierId);
+    if (!mounted) return;
+    if (suggestions.isEmpty) {
+      showToast(context, l10n.orderNoSuggestions, kind: AlertKind.info);
+      return;
+    }
+    setState(() {
+      for (final l in _lines) {
+        l.dispose();
+      }
+      _lines
+        ..clear()
+        ..addAll([
+          for (final s in suggestions)
+            _OrderLineRow(productId: s.productId, description: s.description, quantity: '${s.quantity}', cost: '${s.unitCostHuf}'),
+        ]);
+    });
+  }
 
   @override
   void dispose() {
@@ -692,21 +738,27 @@ class _OrderSheetState extends ConsumerState<_OrderSheet> {
       return;
     }
     final navigator = Navigator.of(context);
-    final ok = await ref
-        .read(inventoryActionsProvider.notifier)
-        .createOrder(
-          widget.businessId,
-          supplierId: _supplierId,
-          lines: [
-            for (final l in valid)
-              (
-                productId: null,
-                description: l.description.text.trim(),
-                quantity: int.parse(l.quantity.text.trim()),
-                unitCostHuf: int.parse(l.cost.text.trim()),
-              ),
-          ],
-        );
+    final lines = [
+      for (final l in valid)
+        (
+          productId: l.productId,
+          description: l.description.text.trim(),
+          quantity: int.parse(l.quantity.text.trim()),
+          unitCostHuf: int.parse(l.cost.text.trim()),
+        ),
+    ];
+    final actions = ref.read(inventoryActionsProvider.notifier);
+    final order = widget.order;
+    final ok = order == null
+        ? await actions.createOrder(widget.businessId, supplierId: _supplierId, lines: lines)
+        : await actions.updateOrder(
+            widget.businessId,
+            order.id,
+            supplierId: _supplierId,
+            lines: lines,
+            expectedDate: order.expectedDate,
+            note: order.note,
+          );
     if (ok) navigator.pop();
   }
 
@@ -727,7 +779,15 @@ class _OrderSheetState extends ConsumerState<_OrderSheet> {
               items: [for (final s in widget.suppliers) DropdownMenuItem(value: s.id, child: Text(s.name))],
               onChanged: (v) => setState(() => _supplierId = v ?? _supplierId),
             ),
-            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: busy ? null : _loadSuggestions,
+                icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+                label: Text(l10n.orderLoadSuggestions),
+              ),
+            ),
+            const SizedBox(height: 4),
             for (final (index, line) in _lines.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),

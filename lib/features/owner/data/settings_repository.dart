@@ -107,6 +107,25 @@ class SettingsRepository {
     return InvoicingSettings.fromJson(response.data as Map<String, dynamic>);
   }
 
+  /// A Billingo-kapcsolat tesztje és a számla- / nyugtatömbök listája; a most beírt kulccsal, üresen a mentettel.
+  Future<List<InvoiceBlock>> billingoBlocks(int businessId, {String? apiKey}) async {
+    final response = await _api.call(
+      (d) => d.post(
+        '/businesses/$businessId/invoicing-settings/billingo-blocks',
+        data: {if (_blank(apiKey) != null) 'api_key': _blank(apiKey)},
+      ),
+    );
+    return [for (final e in response.data as List) InvoiceBlock.fromJson(e as Map<String, dynamic>)];
+  }
+
+  /// A Számlázz.hu Agent-kulcs ellenőrzése bizonylat kiállítása nélkül; a most beírt kulccsal, üresen a mentettel.
+  Future<void> testSzamlazz(int businessId, {String? agentKey}) => _api.call(
+    (d) => d.post(
+      '/businesses/$businessId/invoicing-settings/test-szamlazz',
+      data: {if (_blank(agentKey) != null) 'agent_key': _blank(agentKey)},
+    ),
+  );
+
   /// A kulcsokat csak akkor küldjük, ha újat írtak be (üresen hagyva a régi marad).
   Future<void> saveInvoicingSettings(
     int businessId, {
@@ -217,27 +236,40 @@ class SettingsRepository {
     return StaffHour.weekFrom([for (final e in response.data as List) StaffHour.fromJson(e as Map<String, dynamic>)]);
   }
 
-  Future<void> saveStaffHours(int businessId, int staffId, List<StaffHour> hours) =>
-      _api.call((d) => d.put('/businesses/$businessId/staff/$staffId/hours', data: {'hours': [for (final h in hours) h.toJson()]}));
+  Future<void> saveStaffHours(int businessId, int staffId, List<StaffHour> hours) => _api.call(
+    (d) => d.put(
+      '/businesses/$businessId/staff/$staffId/hours',
+      data: {
+        'hours': [for (final h in hours) h.toJson()],
+      },
+    ),
+  );
 
   Future<StaffPay> staffPay(int businessId, int staffId) async {
     final response = await _api.call((d) => d.get('/businesses/$businessId/staff/$staffId/pay'));
     return StaffPay.fromJson(response.data as Map<String, dynamic>);
   }
 
-  Future<void> saveStaffPay(int businessId, int staffId, {required String payType, required int payRateHuf, required String hoursSource, double serviceCommission = 0, double productCommission = 0}) =>
-      _api.call(
-        (d) => d.put(
-          '/businesses/$businessId/staff/$staffId/pay',
-          data: {
-            'pay_type': payType,
-            'pay_rate_huf': payRateHuf,
-            'hours_source': hoursSource,
-            'service_commission_percent': serviceCommission,
-            'product_commission_percent': productCommission,
-          },
-        ),
-      );
+  Future<void> saveStaffPay(
+    int businessId,
+    int staffId, {
+    required String payType,
+    required int payRateHuf,
+    required String hoursSource,
+    double serviceCommission = 0,
+    double productCommission = 0,
+  }) => _api.call(
+    (d) => d.put(
+      '/businesses/$businessId/staff/$staffId/pay',
+      data: {
+        'pay_type': payType,
+        'pay_rate_huf': payRateHuf,
+        'hours_source': hoursSource,
+        'service_commission_percent': serviceCommission,
+        'product_commission_percent': productCommission,
+      },
+    ),
+  );
 
   // ─── Szolgáltatás: anyagok ────────────────────────────────────
 

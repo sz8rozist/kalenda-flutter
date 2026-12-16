@@ -68,6 +68,16 @@ class OwnerInvoicesTab extends ConsumerWidget {
                 label: Text(l10n.newInvoice),
                 onPressed: () => context.push('/owner/invoices/new'),
               ),
+              ActionChip(
+                avatar: const Icon(Icons.tune_rounded, size: 18),
+                label: Text(l10n.receivableSettingsTitle),
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  showDragHandle: true,
+                  builder: (_) => _ReceivableSettingsSheet(businessId: businessId),
+                ),
+              ),
             ],
           ),
         ),
@@ -88,6 +98,88 @@ class OwnerInvoicesTab extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A kintlévőség-kezelés beállításai (alsó lap): fizetési határidő napokban és az automatikus fizetési emlékeztetők.
+class _ReceivableSettingsSheet extends ConsumerStatefulWidget {
+  const _ReceivableSettingsSheet({required this.businessId});
+
+  final int businessId;
+
+  @override
+  ConsumerState<_ReceivableSettingsSheet> createState() => _ReceivableSettingsSheetState();
+}
+
+class _ReceivableSettingsSheetState extends ConsumerState<_ReceivableSettingsSheet> {
+  final _days = TextEditingController();
+  bool _auto = false;
+  bool _loaded = false;
+
+  @override
+  void dispose() {
+    _days.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final days = int.tryParse(_days.text.trim());
+    if (days == null || days < 0 || days > 365) return;
+    final navigator = Navigator.of(context);
+    final ok = await ref
+        .read(receivableSettingsActionsProvider.notifier)
+        .save(widget.businessId, paymentTermsDays: days, autoPaymentReminders: _auto);
+    if (ok) navigator.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    listenFlash(ref, context, receivableSettingsActionsProvider.select((s) => s.flash));
+    final busy = ref.watch(receivableSettingsActionsProvider.select((s) => s.busy));
+    final settings = ref.watch(receivableSettingsProvider(widget.businessId));
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+        child: settings.when(
+          loading: () => const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+          error: (_, _) =>
+              TextButton(onPressed: () => ref.invalidate(receivableSettingsProvider(widget.businessId)), child: Text(l10n.retry)),
+          data: (s) {
+            if (!_loaded) {
+              _loaded = true;
+              _days.text = '${s.paymentTermsDays}';
+              _auto = s.autoPaymentReminders;
+            }
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.receivableSettingsTitle, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _days,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: l10n.receivableTermsDays),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.receivableAutoReminders),
+                  value: _auto,
+                  onChanged: (v) => setState(() => _auto = v),
+                ),
+                const SizedBox(height: 8),
+                FilledButton(onPressed: busy ? null : _save, child: Text(l10n.save)),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

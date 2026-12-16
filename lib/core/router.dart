@@ -9,6 +9,7 @@ import '../features/owner/view/owner_leaves_page.dart';
 import '../features/owner/view/owner_service_form_page.dart';
 import '../features/owner/view/owner_services_page.dart';
 import '../features/owner/view/owner_appointment_page.dart';
+import '../features/owner/view/owner_auto_documents_page.dart';
 import '../features/owner/view/owner_invoice_form_page.dart';
 import '../features/owner/view/owner_quotes_pages.dart';
 import '../features/owner/model/quote_models.dart';
@@ -52,6 +53,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/owner/notifications', builder: (_, _) => const OwnerNotificationsPage()),
       GoRoute(path: '/owner/payouts', builder: (_, _) => const OwnerPayoutsPage()),
       GoRoute(path: '/owner/missing-documents', builder: (_, _) => const OwnerMissingDocumentsPage()),
+      GoRoute(path: '/owner/auto-documents', builder: (_, _) => const OwnerAutoDocumentsPage()),
       GoRoute(path: '/owner/addons', builder: (_, _) => const OwnerAddonsPage()),
       GoRoute(path: '/staff/timesheet', builder: (_, _) => const PortalTimesheetPage()),
       GoRoute(path: '/staff/profile', builder: (_, _) => const PortalProfilePage()),

@@ -68,6 +68,25 @@ class InventoryActionsViewModel extends ActionNotifier {
     String? note,
   }) => _run(businessId, () => _repo.createOrder(businessId, supplierId: supplierId, lines: lines, expectedDate: expectedDate, note: note));
 
+  Future<bool> updateOrder(
+    int businessId,
+    int orderId, {
+    required int supplierId,
+    required List<({int? productId, String description, int quantity, int unitCostHuf})> lines,
+    DateTime? expectedDate,
+    String? note,
+  }) => _run(
+    businessId,
+    () => _repo.updateOrder(businessId, orderId, supplierId: supplierId, lines: lines, expectedDate: expectedDate, note: note),
+  );
+
+  /// A beállított beszállító rendelési javaslata (nem módosít semmit, ezért nem „művelet": hiba esetén üres lista).
+  Future<List<OrderSuggestion>> suggestions(int businessId, int supplierId) async {
+    final result = <OrderSuggestion>[];
+    final ok = await perform(() async => result.addAll(await _repo.suggestions(businessId, supplierId)));
+    return ok ? result : const [];
+  }
+
   Future<bool> markOrdered(int businessId, int orderId) => _run(businessId, () => _repo.markOrdered(businessId, orderId));
 
   Future<bool> cancelOrder(int businessId, int orderId) => _run(businessId, () => _repo.cancelOrder(businessId, orderId));

@@ -642,6 +642,61 @@ class _InvoicingFormState extends ConsumerState<_InvoicingForm> {
     super.dispose();
   }
 
+  /// Számlázz.hu: a most beírt (vagy a mentett) Agent-kulcs ellenőrzése; a hibát a lap flash-e mutatja.
+  Future<void> _testSzamlazz() async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await ref.read(settingsActionsProvider.notifier).testSzamlazz(widget.businessId, agentKey: _agentKey.text);
+    if (ok && mounted) showToast(context, l10n.invoicingKeyOk);
+  }
+
+  /// Billingo: kulcs-ellenőrzés és a tömbök listája; a kiválasztott tömb azonosítója a számla- vagy a nyugta-mezőbe kerül.
+  Future<void> _pickBlocks() async {
+    final l10n = AppLocalizations.of(context);
+    final blocks = await ref.read(settingsActionsProvider.notifier).loadBillingoBlocks(widget.businessId, apiKey: _apiKey.text);
+    if (!mounted || blocks.isEmpty) return;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          children: [
+            Text(l10n.invoicingBlocksTitle, style: Theme.of(sheetContext).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            for (final b in blocks)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(b.label),
+                subtitle: Text('#${b.id} · ${b.type}'),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        setState(() => _block?.text = '${b.id}');
+                        Navigator.pop(sheetContext);
+                      },
+                      child: Text(l10n.invoicingBlockInvoice),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() => _receiptBlock?.text = '${b.id}');
+                        Navigator.pop(sheetContext);
+                      },
+                      child: Text(l10n.invoicingBlockReceipt),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _load(InvoicingSettings s) {
     if (_loaded) return;
     _loaded = true;
@@ -713,6 +768,14 @@ class _InvoicingFormState extends ConsumerState<_InvoicingForm> {
                   obscureText: true,
                   decoration: InputDecoration(labelText: l10n.invoicingAgentKey, helperText: s.hasAgentKey ? l10n.invoicingKeySet : null),
                 ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () => _testSzamlazz(),
+                    icon: const Icon(Icons.verified_outlined, size: 18),
+                    label: Text(l10n.invoicingTestKey),
+                  ),
+                ),
               ],
               if (_provider == 'billingo') ...[
                 const SizedBox(height: 12),
@@ -734,6 +797,14 @@ class _InvoicingFormState extends ConsumerState<_InvoicingForm> {
                       ),
                     ),
                   ],
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () => _pickBlocks(),
+                    icon: const Icon(Icons.list_alt_rounded, size: 18),
+                    label: Text(l10n.invoicingLoadBlocks),
+                  ),
                 ),
               ],
               SwitchListTile(

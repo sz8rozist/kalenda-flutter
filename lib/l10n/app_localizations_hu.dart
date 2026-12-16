@@ -2062,4 +2062,66 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get deleteAccountAction => 'Fiók végleges törlése';
+
+  @override
+  String get orderLoadSuggestions => 'Javaslat betöltése';
+
+  @override
+  String get orderNoSuggestions =>
+      'Nincs javaslat: ennél a beszállítónál egyik termék készlete sem alacsony.';
+
+  @override
+  String get orderEdit => 'Szerkesztés';
+
+  @override
+  String get ownerAutoDocuments => 'Automatikus bizonylatok';
+
+  @override
+  String get autoDocumentsIntro =>
+      'A foglalások, a bérlet- és utalványeladások és a termékeladások után automatikusan kiállított számlák és nyugták. Koppintásra megnyitható a PDF, lekérdezhető a NAV-állapot, vagy sztornózható.';
+
+  @override
+  String get autoDocTypeAppointment => 'Foglalás';
+
+  @override
+  String get autoDocTypePass => 'Bérlet / utalvány';
+
+  @override
+  String get autoDocTypeSale => 'Termékeladás';
+
+  @override
+  String get navStatusAction => 'NAV-állapot';
+
+  @override
+  String get navStatusTitle => 'NAV-beküldés';
+
+  @override
+  String get closeButton => 'Bezárás';
+
+  @override
+  String get receivableSettingsTitle => 'Kintlévőség-beállítások';
+
+  @override
+  String get receivableTermsDays => 'Fizetési határidő (nap)';
+
+  @override
+  String get receivableAutoReminders => 'Automatikus fizetési emlékeztetők';
+
+  @override
+  String get invoicingLoadBlocks => 'Számlatömbök betöltése';
+
+  @override
+  String get invoicingBlocksTitle => 'Válassz számlatömböt';
+
+  @override
+  String get invoicingBlockInvoice => 'Számla';
+
+  @override
+  String get invoicingBlockReceipt => 'Nyugta';
+
+  @override
+  String get invoicingTestKey => 'Kulcs ellenőrzése';
+
+  @override
+  String get invoicingKeyOk => 'A kulcs rendben van.';
 }

@@ -73,8 +73,8 @@ Architektúra: `features/app_lock` (`AppLockViewModel`, `AppLockGate` az egész 
 
 ## Funkciók
 Vállalkozó: áttekintés, naptár, foglalások (felvitel, áthelyezés, fizetés, számla / nyugta, üzenet az ügyfélnek), ügyfelek, szolgáltatások és kiegészítők,
-munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak, várólista, számlák és kintlévőségek, ajánlatok, pénztár, költségek, kifizetések, riportok,
-termékek és beszerzés, bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő, tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás,
+munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak, várólista, számlák és kintlévőségek (határidő, automatikus emlékeztető), automatikus bizonylatok (PDF, NAV-állapot, sztornó), ajánlatok, pénztár, költségek, kifizetések, riportok,
+termékek és beszerzés (rendelési javaslat, rendelés szerkesztése), bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő, tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás: kulcs-ellenőrzés, Billingo-tömbök,
 naptár-szinkron, QR-plakát), előfizetés (csak olvasható; a csomag szerint zárolódnak a funkciók).
 Munkatárs: ma és naptár, foglalás állapota és áthelyezése, szabadság, ki- és bejelentkezés, saját profil és naptár-feed.
 Fiók: jelszócsere, visszajelzés, a fiók végleges törlése jelszóval (Fiók és visszajelzés oldal; `DELETE /me`).
@@ -82,7 +82,7 @@ Engedélyek: értesítések, fényképek (logó, szolgáltatás-képek, bizonyla
 
 ## Tesztek
 ```bash
-flutter test      # 106 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
+flutter test      # 114 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
 flutter analyze
 ```
 - `test/model` – JSON-értelmezés, verzió-összehasonlítás, nyitvatartás / számla / foglalás modellek.

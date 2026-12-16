@@ -145,3 +145,17 @@ class BookingPageSettings {
     bookingUrl: j['booking_url'] as String?,
   );
 }
+
+/// Egy Billingo számla- / nyugtatömb (`POST /invoicing-settings/billingo-blocks`).
+class InvoiceBlock {
+  const InvoiceBlock({required this.id, required this.label, required this.type});
+
+  final int id;
+  final String label;
+
+  /// `invoice` | `receipt` (a Billingo tömbjének típusa).
+  final String type;
+
+  factory InvoiceBlock.fromJson(Map<String, dynamic> j) =>
+      InvoiceBlock(id: (j['id'] as num?)?.toInt() ?? 0, label: j['label'] as String? ?? '', type: j['type'] as String? ?? 'invoice');
+}

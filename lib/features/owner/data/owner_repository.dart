@@ -5,6 +5,7 @@ import '../../../core/api/date_param.dart';
 import '../../../core/providers.dart';
 import '../../booking/model/booking_models.dart' show TimeSlot;
 import '../model/customer_detail.dart';
+import '../model/finance_models.dart' show ReceivableSettings;
 import '../model/owner_models.dart';
 
 /// A vállalkozói végpontok (`/businesses/{id}/…`).
@@ -139,6 +140,20 @@ class OwnerRepository {
     final content = ((response.data as Map<String, dynamic>)['invoices'] as Map<String, dynamic>)['content'] as List;
     return content.map((e) => InvoiceItem.fromJson(e as Map<String, dynamic>)).toList();
   }
+
+  /// A kintlévőség-kezelés beállításai (a számla-lista `meta.receivable_settings` mezőjéből; egy elemet kérünk le).
+  Future<ReceivableSettings> receivableSettings(int businessId) async {
+    final response = await _api.call((d) => d.get('/businesses/$businessId/invoices', queryParameters: {'size': 1}));
+    final meta = (response.data as Map<String, dynamic>)['meta'] as Map<String, dynamic>? ?? const {};
+    return ReceivableSettings.fromJson(meta['receivable_settings'] as Map<String, dynamic>? ?? const {});
+  }
+
+  Future<void> saveReceivableSettings(int businessId, {required int paymentTermsDays, required bool autoPaymentReminders}) => _api.call(
+    (d) => d.put(
+      '/businesses/$businessId/invoices/receivable-settings',
+      data: {'payment_terms_days': paymentTermsDays, 'auto_payment_reminders': autoPaymentReminders},
+    ),
+  );
 
   /// Kifizetettnek jelölés; a `method`: cash | card | transfer | other, a dátum a mai nap.
   Future<void> markInvoicePaid(int businessId, int invoiceId, {required String method, required DateTime date}) => _api.call(

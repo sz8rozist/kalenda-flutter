@@ -2068,4 +2068,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountAction => 'Delete account permanently';
+
+  @override
+  String get orderLoadSuggestions => 'Load suggestions';
+
+  @override
+  String get orderNoSuggestions =>
+      'No suggestions: none of this supplier\'s products is low on stock.';
+
+  @override
+  String get orderEdit => 'Edit';
+
+  @override
+  String get ownerAutoDocuments => 'Automatic documents';
+
+  @override
+  String get autoDocumentsIntro =>
+      'Invoices and receipts issued automatically after bookings, pass and voucher sales and product sales. Tap one to open the PDF, check its tax authority (NAV) status or cancel it.';
+
+  @override
+  String get autoDocTypeAppointment => 'Booking';
+
+  @override
+  String get autoDocTypePass => 'Pass / voucher';
+
+  @override
+  String get autoDocTypeSale => 'Product sale';
+
+  @override
+  String get navStatusAction => 'NAV status';
+
+  @override
+  String get navStatusTitle => 'NAV submission';
+
+  @override
+  String get closeButton => 'Close';
+
+  @override
+  String get receivableSettingsTitle => 'Receivables settings';
+
+  @override
+  String get receivableTermsDays => 'Payment terms (days)';
+
+  @override
+  String get receivableAutoReminders => 'Automatic payment reminders';
+
+  @override
+  String get invoicingLoadBlocks => 'Load document blocks';
+
+  @override
+  String get invoicingBlocksTitle => 'Choose a document block';
+
+  @override
+  String get invoicingBlockInvoice => 'Invoice';
+
+  @override
+  String get invoicingBlockReceipt => 'Receipt';
+
+  @override
+  String get invoicingTestKey => 'Check key';
+
+  @override
+  String get invoicingKeyOk => 'The key is valid.';
 }

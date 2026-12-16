@@ -52,6 +52,7 @@ final ownerMenu = <OwnerMenuGroup>[
     OwnerMenuItem('/owner/expenses', Icons.receipt_long_outlined, (l) => l.ownerExpenses, feature: 'expenses'),
     OwnerMenuItem('/owner/payouts', Icons.account_balance_outlined, (l) => l.ownerPayouts),
     OwnerMenuItem('/owner/quotes', Icons.request_quote_outlined, (l) => l.ownerQuotes, feature: 'standalone_invoicing'),
+    OwnerMenuItem('/owner/auto-documents', Icons.receipt_outlined, (l) => l.ownerAutoDocuments, feature: 'own_invoicing'),
     OwnerMenuItem(
       '/owner/missing-documents',
       Icons.report_gmailerrorred_outlined,

@@ -164,6 +164,13 @@ class DocumentActionsViewModel extends ActionNotifier {
     });
   }
 
+  /// A bizonylat NAV-állapota; hiba esetén (flash-sel) null.
+  Future<NavStatus?> navStatus(int businessId, String type, int id) async {
+    NavStatus? status;
+    final ok = await perform(() async => status = await ref.read(ownerToolsRepositoryProvider).navStatus(businessId, type, id));
+    return ok ? status : null;
+  }
+
   Future<bool> cancel(int businessId, String type, int id, String? reason, {void Function()? onDone}) async {
     final ok = await perform(
       () => ref.read(ownerToolsRepositoryProvider).cancelDocument(businessId, type, id, reason: reason),
@@ -287,6 +294,11 @@ final payoutsProvider = FutureProvider.autoDispose.family<PayoutsOverview, int>(
 
 final missingDocumentsProvider = FutureProvider.autoDispose.family<List<MissingDocument>, int>(
   (ref, businessId) => ref.watch(ownerToolsRepositoryProvider).missingDocuments(businessId),
+);
+
+/// Az automatikusan kiállított bizonylatok (foglalás, bérlet / utalvány, termékeladás).
+final autoDocumentsProvider = FutureProvider.autoDispose.family<List<AutoDocument>, int>(
+  (ref, businessId) => ref.watch(ownerToolsRepositoryProvider).autoDocuments(businessId),
 );
 
 /// Kimaradt bizonylat újrapróbálása.

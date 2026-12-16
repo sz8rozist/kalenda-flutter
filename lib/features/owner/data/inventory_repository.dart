@@ -93,26 +93,45 @@ class InventoryRepository {
     return PurchaseOrder.fromPaged(response.data);
   }
 
+  Map<String, dynamic> _orderBody(
+    int supplierId,
+    List<({int? productId, String description, int quantity, int unitCostHuf})> lines,
+    DateTime? expectedDate,
+    String? note,
+  ) => {
+    'supplier_id': supplierId,
+    'expected_date': expectedDate == null ? null : dateParam(expectedDate),
+    'note': note == null || note.trim().isEmpty ? null : note.trim(),
+    'items': [
+      for (final l in lines)
+        {'product_id': l.productId, 'description': l.description, 'quantity': l.quantity, 'unit_cost_huf': l.unitCostHuf},
+    ],
+  };
+
   Future<void> createOrder(
     int businessId, {
     required int supplierId,
     required List<({int? productId, String description, int quantity, int unitCostHuf})> lines,
     DateTime? expectedDate,
     String? note,
-  }) => _api.call(
-    (d) => d.post(
-      '/businesses/$businessId/purchase-orders',
-      data: {
-        'supplier_id': supplierId,
-        'expected_date': expectedDate == null ? null : dateParam(expectedDate),
-        'note': note == null || note.trim().isEmpty ? null : note.trim(),
-        'items': [
-          for (final l in lines)
-            {'product_id': l.productId, 'description': l.description, 'quantity': l.quantity, 'unit_cost_huf': l.unitCostHuf},
-        ],
-      },
-    ),
-  );
+  }) => _api.call((d) => d.post('/businesses/$businessId/purchase-orders', data: _orderBody(supplierId, lines, expectedDate, note)));
+
+  /// Nyitott (piszkozat / megrendelt) rendelés módosítása; bevételezett vagy sztornózott már nem szerkeszthető.
+  Future<void> updateOrder(
+    int businessId,
+    int orderId, {
+    required int supplierId,
+    required List<({int? productId, String description, int quantity, int unitCostHuf})> lines,
+    DateTime? expectedDate,
+    String? note,
+  }) =>
+      _api.call((d) => d.put('/businesses/$businessId/purchase-orders/$orderId', data: _orderBody(supplierId, lines, expectedDate, note)));
+
+  /// Rendelési javaslat: a beszállító alacsony készletű termékei javasolt mennyiséggel.
+  Future<List<OrderSuggestion>> suggestions(int businessId, int supplierId) async {
+    final response = await _api.call((d) => d.get('/businesses/$businessId/suppliers/$supplierId/suggestions'));
+    return [for (final e in response.data as List) OrderSuggestion.fromJson(e as Map<String, dynamic>)];
+  }
 
   Future<void> markOrdered(int businessId, int orderId) =>
       _api.call((d) => d.post('/businesses/$businessId/purchase-orders/$orderId/ordered'));
