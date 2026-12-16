@@ -9,6 +9,7 @@ import '../../../shared/flash.dart';
 import '../../../shared/format.dart';
 import '../../../shared/ui/app_alerts.dart';
 import '../../../shared/ui/empty_state.dart';
+import '../../../shared/ui/status_chip.dart';
 import '../../../shared/ui/step_section.dart';
 import '../../staff/viewmodel/staff_session_viewmodel.dart';
 import '../model/customer_detail.dart';
@@ -196,6 +197,8 @@ class _ContentState extends ConsumerState<_Content> {
               _Stat(label: l10n.customerSpent, value: formatHuf(context, d.totalSpentHuf)),
             ],
           ),
+          const SizedBox(height: 20),
+          _VisitsCard(keyOf: widget.keyOf),
           const SizedBox(height: 24),
           StepSection(
             number: 1,
@@ -349,4 +352,93 @@ String _initials(String name) {
   final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
   if (parts.isEmpty) return '?';
   return (parts.first.characters.first + (parts.length > 1 ? parts.last.characters.first : '')).toUpperCase();
+}
+
+/// Az ügyfél foglalás-előzményei (design: fehér kártya, sorok dátummal, szolgáltatással, állapottal és árral); lapozva tölthető.
+class _VisitsCard extends ConsumerWidget {
+  const _VisitsCard({required this.keyOf});
+
+  final CustomerKey keyOf;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final visits = ref.watch(customerVisitsProvider(keyOf));
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(AppDimens.radius),
+        border: Border.all(color: theme.dividerColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.customerHistory, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 6),
+          visits.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+            error: (_, _) => TextButton(onPressed: () => ref.invalidate(customerVisitsProvider(keyOf)), child: Text(l10n.retry)),
+            data: (state) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (state.visits.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      l10n.customerHistoryNone,
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ),
+                for (final (index, v) in state.visits.indexed)
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    decoration: BoxDecoration(
+                      border: index == 0 ? null : Border(top: BorderSide(color: theme.dividerColor)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                formatDateTime(context, v.startsAt),
+                                style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                              Text(
+                                [?v.serviceName, ?v.staffName, if (v.priceHuf != null) formatHuf(context, v.priceHuf!)].join(' · '),
+                                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        StatusChip(v.status),
+                      ],
+                    ),
+                  ),
+                if (state.hasMore)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: () => ref.read(customerVisitsProvider(keyOf).notifier).loadMore(),
+                      child: Text(l10n.customerHistoryMore),
+                    ),
+                  )
+                else
+                  const SizedBox(height: 6),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

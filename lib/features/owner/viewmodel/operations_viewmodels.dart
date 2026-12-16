@@ -70,6 +70,26 @@ class OperationsActionsViewModel extends ActionNotifier {
 
   Future<bool> cancelGroupSession(int businessId, int id) => _run(businessId, () => _repo.cancelGroupSession(businessId, id));
 
+  Future<bool> updateGroupSession(
+    int businessId,
+    int id, {
+    required int capacity,
+    int? priceHuf,
+    String? notes,
+    DateTime? date,
+    String? time,
+  }) => _run(
+    businessId,
+    () => _repo.updateGroupSession(businessId, id, capacity: capacity, priceHuf: priceHuf, notes: notes, date: date, time: time),
+  );
+
+  /// A hónap béreinek könyvelése kiadásként; a felvett és a már szereplő tételek száma, hibánál (flash-sel) null.
+  Future<({int created, int skipped})?> bookPayroll(int businessId, DateTime month) async {
+    ({int created, int skipped})? result;
+    final ok = await perform(() async => result = await _repo.bookPayrollExpenses(businessId, month));
+    return ok ? result : null;
+  }
+
   Future<bool> addAttendee(int businessId, int id, {required String name, required String email, String? phone}) =>
       _run(businessId, () => _repo.addAttendee(businessId, id, name: name, email: email, phone: phone));
 

@@ -2124,4 +2124,32 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get invoicingKeyOk => 'A kulcs rendben van.';
+
+  @override
+  String get customerHistory => 'Előzmények';
+
+  @override
+  String get customerHistoryNone => 'Még nincs foglalás.';
+
+  @override
+  String get customerHistoryMore => 'Továbbiak betöltése';
+
+  @override
+  String get timesheetBookExpenses => 'Bérek könyvelése kiadásként';
+
+  @override
+  String get timesheetBookConfirmText =>
+      'A hónap becsült béreit kiadásként felvesszük a hónap utolsó napjára. Ami már szerepel a kiadások között, az kimarad.';
+
+  @override
+  String timesheetBooked(int created, int skipped) {
+    return '$created bérkiadás felvéve, $skipped már szerepelt.';
+  }
+
+  @override
+  String get groupEdit => 'Szerkesztés';
+
+  @override
+  String get groupEditTimeLocked =>
+      'Az időpont nem módosítható, amíg vannak jelentkezők – mondd le az alkalmat, és hozz létre újat.';
 }

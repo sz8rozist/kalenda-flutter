@@ -714,5 +714,14 @@
   "invoicingBlockInvoice": "Számla",
   "invoicingBlockReceipt": "Nyugta",
   "invoicingTestKey": "Kulcs ellenőrzése",
-  "invoicingKeyOk": "A kulcs rendben van."
+  "invoicingKeyOk": "A kulcs rendben van.",
+  "customerHistory": "Előzmények",
+  "customerHistoryNone": "Még nincs foglalás.",
+  "customerHistoryMore": "Továbbiak betöltése",
+  "timesheetBookExpenses": "Bérek könyvelése kiadásként",
+  "timesheetBookConfirmText": "A hónap becsült béreit kiadásként felvesszük a hónap utolsó napjára. Ami már szerepel a kiadások között, az kimarad.",
+  "timesheetBooked": "{created} bérkiadás felvéve, {skipped} már szerepelt.",
+  "@timesheetBooked": { "placeholders": { "created": { "type": "int" }, "skipped": { "type": "int" } } },
+  "groupEdit": "Szerkesztés",
+  "groupEditTimeLocked": "Az időpont nem módosítható, amíg vannak jelentkezők – mondd le az alkalmat, és hozz létre újat."
 }

@@ -140,3 +140,44 @@ class CustomerActionsViewModel extends ActionNotifier {
 }
 
 final customerActionsProvider = NotifierProvider.autoDispose<CustomerActionsViewModel, ActionState>(CustomerActionsViewModel.new);
+
+/// Az ügyfél foglalás-előzményei: az eddig betöltött oldalak, és hogy lehet-e még tölteni.
+class CustomerVisitsState {
+  const CustomerVisitsState({required this.visits, required this.nextPage, required this.hasMore});
+
+  final List<CustomerVisit> visits;
+  final int nextPage;
+  final bool hasMore;
+}
+
+/// Az ügyfél foglalás-előzményei lapozva: az első oldal betöltődik, a többit a [loadMore] hozza.
+class CustomerVisitsViewModel extends AsyncNotifier<CustomerVisitsState> {
+  CustomerVisitsViewModel(this.key);
+
+  final CustomerKey key;
+
+  @override
+  Future<CustomerVisitsState> build() async {
+    final page = await ref.watch(ownerRepositoryProvider).customerVisits(key.businessId, key.customerId, 0);
+    return CustomerVisitsState(visits: page.visits, nextPage: 1, hasMore: page.hasMore);
+  }
+
+  /// A következő oldal hozzáfűzése; hibánál az eddigi lista marad.
+  Future<void> loadMore() async {
+    final current = state.value;
+    if (current == null || !current.hasMore) return;
+    try {
+      final page = await ref.read(ownerRepositoryProvider).customerVisits(key.businessId, key.customerId, current.nextPage);
+      if (!ref.mounted) return;
+      state = AsyncData(
+        CustomerVisitsState(visits: [...current.visits, ...page.visits], nextPage: current.nextPage + 1, hasMore: page.hasMore),
+      );
+    } catch (_) {
+      // Az eddig betöltött előzmények maradnak; a gomb újra megnyomható.
+    }
+  }
+}
+
+final customerVisitsProvider = AsyncNotifierProvider.autoDispose.family<CustomerVisitsViewModel, CustomerVisitsState, CustomerKey>(
+  CustomerVisitsViewModel.new,
+);

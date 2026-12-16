@@ -2130,4 +2130,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicingKeyOk => 'The key is valid.';
+
+  @override
+  String get customerHistory => 'History';
+
+  @override
+  String get customerHistoryNone => 'No bookings yet.';
+
+  @override
+  String get customerHistoryMore => 'Load more';
+
+  @override
+  String get timesheetBookExpenses => 'Book wages as expenses';
+
+  @override
+  String get timesheetBookConfirmText =>
+      'The month\'s estimated wages will be added as expenses on the last day of the month. Anything already in the expenses is skipped.';
+
+  @override
+  String timesheetBooked(int created, int skipped) {
+    return '$created wage expenses added, $skipped already existed.';
+  }
+
+  @override
+  String get groupEdit => 'Edit';
+
+  @override
+  String get groupEditTimeLocked =>
+      'The time cannot be changed while there are attendees – cancel the session and create a new one.';
 }

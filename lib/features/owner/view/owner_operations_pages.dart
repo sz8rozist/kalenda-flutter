@@ -330,6 +330,22 @@ class _GroupDetailSheetState extends ConsumerState<_GroupDetailSheet> {
               ),
               const SizedBox(height: 12),
               FilledButton(onPressed: busy || s.placesLeft <= 0 ? null : _add, child: Text(l10n.groupAddAttendee)),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(l10n.groupEdit),
+                onPressed: busy
+                    ? null
+                    : () async {
+                        final navigator = Navigator.of(context);
+                        final saved = await showModalBottomSheet<bool>(
+                          context: context,
+                          isScrollControlled: true,
+                          showDragHandle: true,
+                          builder: (_) => _GroupEditSheet(businessId: widget.businessId, session: s),
+                        );
+                        if (saved == true) navigator.pop();
+                      },
+              ),
               TextButton.icon(
                 icon: const Icon(Icons.event_busy_outlined),
                 label: Text(l10n.actionCancel),
@@ -337,6 +353,123 @@ class _GroupDetailSheetState extends ConsumerState<_GroupDetailSheet> {
                 onPressed: busy ? null : _cancel,
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Csoportos alkalom módosítása (alsó lap): férőhely, ár, megjegyzés; a dátum és az idő csak jelentkező nélküli alkalmon.
+class _GroupEditSheet extends ConsumerStatefulWidget {
+  const _GroupEditSheet({required this.businessId, required this.session});
+
+  final int businessId;
+  final GroupSessionItem session;
+
+  @override
+  ConsumerState<_GroupEditSheet> createState() => _GroupEditSheetState();
+}
+
+class _GroupEditSheetState extends ConsumerState<_GroupEditSheet> {
+  late final _capacity = TextEditingController(text: '${widget.session.capacity}');
+  late final _price = TextEditingController(text: widget.session.priceHuf?.toString() ?? '');
+  late final _notes = TextEditingController(text: widget.session.notes ?? '');
+  late final _time = TextEditingController(text: formatTime(context, widget.session.startsAt));
+  late DateTime _date = DateTime(widget.session.startsAt.year, widget.session.startsAt.month, widget.session.startsAt.day);
+
+  bool get _timeEditable => widget.session.booked == 0;
+
+  @override
+  void dispose() {
+    for (final c in [_capacity, _price, _notes, _time]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final capacity = _int(_capacity);
+    if (capacity == null || capacity < 1) return;
+    if (_timeEditable && !_validTime(_time.text)) return;
+    final navigator = Navigator.of(context);
+    final ok = await ref
+        .read(operationsActionsProvider.notifier)
+        .updateGroupSession(
+          widget.businessId,
+          widget.session.id,
+          capacity: capacity,
+          priceHuf: _int(_price),
+          notes: _notes.text,
+          date: _timeEditable ? _date : null,
+          time: _timeEditable ? _normalizeTime(_time.text) : null,
+        );
+    if (ok) navigator.pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final busy = ref.watch(operationsActionsProvider.select((s) => s.busy));
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.session.serviceName ?? l10n.groupEdit, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            if (_timeEditable) ...[
+              OutlinedButton.icon(
+                icon: const Icon(Icons.event),
+                label: Text(formatDate(context, _date)),
+                onPressed: () async {
+                  final picked = await showDatePicker(
+                    context: context,
+                    initialDate: _date.isBefore(DateTime.now()) ? DateTime.now() : _date,
+                    firstDate: DateTime.now(),
+                    lastDate: DateTime.now().add(const Duration(days: 365)),
+                  );
+                  if (picked != null) setState(() => _date = picked);
+                },
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _time,
+                decoration: InputDecoration(labelText: l10n.groupTime),
+              ),
+            ] else
+              Text(l10n.groupEditTimeLocked, style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _capacity,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: l10n.groupCapacity),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextField(
+                    controller: _price,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: l10n.servicePriceHuf),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _notes,
+              maxLines: 3,
+              decoration: InputDecoration(labelText: l10n.notes),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: busy ? null : _save, child: Text(l10n.save)),
           ],
         ),
       ),
@@ -580,6 +713,23 @@ class OwnerTimesheetPage extends ConsumerWidget {
                         label: Text(l10n.timesheetClose),
                         onPressed: () => actions.closeMonth(businessId, month),
                       ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.request_quote_outlined),
+                      label: Text(l10n.timesheetBookExpenses),
+                      onPressed: () async {
+                        final confirmed = await showConfirmAlert(
+                          context,
+                          title: l10n.timesheetBookExpenses,
+                          message: l10n.timesheetBookConfirmText,
+                          confirmLabel: l10n.yes,
+                          icon: Icons.request_quote_outlined,
+                        );
+                        if (!confirmed || !context.mounted) return;
+                        final result = await actions.bookPayroll(businessId, month);
+                        if (result != null && context.mounted) showToast(context, l10n.timesheetBooked(result.created, result.skipped));
+                      },
+                    ),
                     const SizedBox(height: 12),
                     for (final r in data.rows)
                       Card(

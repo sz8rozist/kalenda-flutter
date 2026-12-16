@@ -4008,6 +4008,54 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'A kulcs rendben van.'**
   String get invoicingKeyOk;
+
+  /// No description provided for @customerHistory.
+  ///
+  /// In hu, this message translates to:
+  /// **'Előzmények'**
+  String get customerHistory;
+
+  /// No description provided for @customerHistoryNone.
+  ///
+  /// In hu, this message translates to:
+  /// **'Még nincs foglalás.'**
+  String get customerHistoryNone;
+
+  /// No description provided for @customerHistoryMore.
+  ///
+  /// In hu, this message translates to:
+  /// **'Továbbiak betöltése'**
+  String get customerHistoryMore;
+
+  /// No description provided for @timesheetBookExpenses.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bérek könyvelése kiadásként'**
+  String get timesheetBookExpenses;
+
+  /// No description provided for @timesheetBookConfirmText.
+  ///
+  /// In hu, this message translates to:
+  /// **'A hónap becsült béreit kiadásként felvesszük a hónap utolsó napjára. Ami már szerepel a kiadások között, az kimarad.'**
+  String get timesheetBookConfirmText;
+
+  /// No description provided for @timesheetBooked.
+  ///
+  /// In hu, this message translates to:
+  /// **'{created} bérkiadás felvéve, {skipped} már szerepelt.'**
+  String timesheetBooked(int created, int skipped);
+
+  /// No description provided for @groupEdit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szerkesztés'**
+  String get groupEdit;
+
+  /// No description provided for @groupEditTimeLocked.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az időpont nem módosítható, amíg vannak jelentkezők – mondd le az alkalmat, és hozz létre újat.'**
+  String get groupEditTimeLocked;
 }
 
 class _AppLocalizationsDelegate

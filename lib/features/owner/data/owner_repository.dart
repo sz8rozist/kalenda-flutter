@@ -214,6 +214,14 @@ class OwnerRepository {
 
   // ─── Ügyfél részletei ─────────────────────────────────────────
 
+  /// Az ügyfél foglalás-előzményei lapozva (20 foglalás / oldal; az oldalszám 0-tól indul).
+  Future<CustomerVisitPage> customerVisits(int businessId, int customerId, int page) async {
+    final response = await _api.call(
+      (d) => d.get('/businesses/$businessId/customers/$customerId/appointments', queryParameters: {'page': page}),
+    );
+    return CustomerVisitPage.fromJson(response.data as Map<String, dynamic>);
+  }
+
   Future<CustomerDetail> customerDetail(int businessId, int customerId) async {
     final response = await _api.call((d) => d.get('/businesses/$businessId/customers/$customerId'));
     return CustomerDetail.fromJson(response.data as Map<String, dynamic>);

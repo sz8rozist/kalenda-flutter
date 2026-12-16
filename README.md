@@ -72,9 +72,9 @@ Architektúra: `features/app_lock` (`AppLockViewModel`, `AppLockGate` az egész 
 - **Akadálymentesség:** betűméret-skálázás 0,9–1,4 között, `Semantics` a választókon.
 
 ## Funkciók
-Vállalkozó: áttekintés, naptár, foglalások (felvitel, áthelyezés, fizetés, számla / nyugta, üzenet az ügyfélnek), ügyfelek, szolgáltatások és kiegészítők,
-munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak, várólista, számlák és kintlévőségek (határidő, automatikus emlékeztető), automatikus bizonylatok (PDF, NAV-állapot, sztornó), ajánlatok, pénztár, költségek, kifizetések, riportok,
-termékek és beszerzés (rendelési javaslat, rendelés szerkesztése), bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő, tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás: kulcs-ellenőrzés, Billingo-tömbök,
+Vállalkozó: áttekintés, naptár, foglalások (felvitel, áthelyezés, fizetés, számla / nyugta, üzenet az ügyfélnek), ügyfelek (foglalás-előzmények lapozva), szolgáltatások és kiegészítők,
+munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak (módosítás), várólista, számlák és kintlévőségek (határidő, automatikus emlékeztető), automatikus bizonylatok (PDF, NAV-állapot, sztornó), ajánlatok, pénztár, költségek, kifizetések, riportok,
+termékek és beszerzés (rendelési javaslat, rendelés szerkesztése), bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő (bérek könyvelése kiadásként), tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás: kulcs-ellenőrzés, Billingo-tömbök,
 naptár-szinkron, QR-plakát), előfizetés (csak olvasható; a csomag szerint zárolódnak a funkciók).
 Munkatárs: ma és naptár, foglalás állapota és áthelyezése, szabadság, ki- és bejelentkezés, saját profil és naptár-feed.
 Fiók: jelszócsere, visszajelzés, a fiók végleges törlése jelszóval (Fiók és visszajelzés oldal; `DELETE /me`).
@@ -82,7 +82,7 @@ Engedélyek: értesítések, fényképek (logó, szolgáltatás-képek, bizonyla
 
 ## Tesztek
 ```bash
-flutter test      # 114 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
+flutter test      # 120 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
 flutter analyze
 ```
 - `test/model` – JSON-értelmezés, verzió-összehasonlítás, nyitvatartás / számla / foglalás modellek.

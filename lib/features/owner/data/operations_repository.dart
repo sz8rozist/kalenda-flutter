@@ -47,6 +47,35 @@ class OperationsRepository {
 
   Future<void> cancelGroupSession(int businessId, int id) => _api.call((d) => d.post('/businesses/$businessId/group-sessions/$id/cancel'));
 
+  /// Csoportos alkalom módosítása: férőhely, ár és megjegyzés mindig; a dátum / idő csak jelentkező nélküli alkalmon küldhető
+  /// (a szerver másképp elutasítja).
+  Future<void> updateGroupSession(
+    int businessId,
+    int id, {
+    required int capacity,
+    int? priceHuf,
+    String? notes,
+    DateTime? date,
+    String? time,
+  }) => _api.call(
+    (d) => d.put(
+      '/businesses/$businessId/group-sessions/$id',
+      data: {
+        'capacity': capacity,
+        'price_huf': priceHuf,
+        'notes': notes == null || notes.trim().isEmpty ? null : notes.trim(),
+        if (date != null && time != null) ...{'date': dateParam(date), 'time': time},
+      },
+    ),
+  );
+
+  /// A hónap becsült béreinek könyvelése kiadásként (a hónap utolsó napjára; ami már szerepel, kimarad).
+  Future<({int created, int skipped})> bookPayrollExpenses(int businessId, DateTime month) async {
+    final response = await _api.call((d) => d.post('/businesses/$businessId/timesheet/book-expenses', data: {'month': monthKey(month)}));
+    final data = response.data as Map<String, dynamic>;
+    return (created: (data['created'] as num?)?.toInt() ?? 0, skipped: (data['skipped'] as num?)?.toInt() ?? 0);
+  }
+
   Future<void> addAttendee(int businessId, int id, {required String name, required String email, String? phone}) => _api.call(
     (d) => d.post(
       '/businesses/$businessId/group-sessions/$id/attendees',

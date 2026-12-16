@@ -109,3 +109,54 @@ class LoyaltyEntry {
     note: j['note'] as String?,
   );
 }
+
+/// Egy korábbi (vagy jövőbeli) foglalás az ügyfél előzményei között (`GET /customers/{id}/appointments`).
+class CustomerVisit {
+  const CustomerVisit({
+    required this.id,
+    required this.startsAt,
+    required this.status,
+    this.serviceName,
+    this.staffName,
+    this.priceHuf,
+    this.notes,
+  });
+
+  final int id;
+  final DateTime startsAt;
+  final String status;
+  final String? serviceName;
+  final String? staffName;
+  final int? priceHuf;
+  final String? notes;
+
+  factory CustomerVisit.fromJson(Map<String, dynamic> j) => CustomerVisit(
+    id: (j['id'] as num?)?.toInt() ?? 0,
+    startsAt: DateTime.tryParse(j['starts_at'] as String? ?? '') ?? DateTime.fromMillisecondsSinceEpoch(0),
+    status: j['status'] as String? ?? 'pending',
+    serviceName: j['service_name'] as String?,
+    staffName: j['staff_name'] as String?,
+    priceHuf: (j['price_huf'] as num?)?.toInt(),
+    notes: j['notes'] as String?,
+  );
+}
+
+/// Az ügyfél-előzmények egy oldala: a foglalások és az, hogy van-e még további oldal.
+class CustomerVisitPage {
+  const CustomerVisitPage({required this.visits, required this.hasMore});
+
+  final List<CustomerVisit> visits;
+  final bool hasMore;
+
+  /// A válasz: `{appointments: {content: [...], page: {number, totalPages}}}` (a lapozás kulcsai camelCase vagy snake_case).
+  factory CustomerVisitPage.fromJson(Map<String, dynamic> j) {
+    final appointments = j['appointments'] as Map<String, dynamic>? ?? const {};
+    final page = appointments['page'] as Map<String, dynamic>? ?? const {};
+    final number = (page['number'] as num?)?.toInt() ?? 0;
+    final totalPages = (page['totalPages'] ?? page['total_pages']) as num?;
+    return CustomerVisitPage(
+      visits: [for (final e in (appointments['content'] as List?) ?? const []) CustomerVisit.fromJson(e as Map<String, dynamic>)],
+      hasMore: totalPages != null && number + 1 < totalPages.toInt(),
+    );
+  }
+}

@@ -714,5 +714,14 @@
   "invoicingBlockInvoice": "Invoice",
   "invoicingBlockReceipt": "Receipt",
   "invoicingTestKey": "Check key",
-  "invoicingKeyOk": "The key is valid."
+  "invoicingKeyOk": "The key is valid.",
+  "customerHistory": "History",
+  "customerHistoryNone": "No bookings yet.",
+  "customerHistoryMore": "Load more",
+  "timesheetBookExpenses": "Book wages as expenses",
+  "timesheetBookConfirmText": "The month's estimated wages will be added as expenses on the last day of the month. Anything already in the expenses is skipped.",
+  "timesheetBooked": "{created} wage expenses added, {skipped} already existed.",
+  "@timesheetBooked": { "placeholders": { "created": { "type": "int" }, "skipped": { "type": "int" } } },
+  "groupEdit": "Edit",
+  "groupEditTimeLocked": "The time cannot be changed while there are attendees – cancel the session and create a new one."
 }
