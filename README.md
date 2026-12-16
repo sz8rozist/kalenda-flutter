@@ -77,11 +77,12 @@ munkatársak, nyitvatartás, szabadságok, szünetek, csoportos alkalmak, váró
 termékek és beszerzés, bérletek és utalványok, hűségprogram, kampányok, értékelések, munkaidő, tevékenység-napló, beállítások (foglalási oldal, Stripe, számlázás,
 naptár-szinkron, QR-plakát), előfizetés (csak olvasható; a csomag szerint zárolódnak a funkciók).
 Munkatárs: ma és naptár, foglalás állapota és áthelyezése, szabadság, ki- és bejelentkezés, saját profil és naptár-feed.
+Fiók: jelszócsere, visszajelzés, a fiók végleges törlése jelszóval (Fiók és visszajelzés oldal; `DELETE /me`).
 Engedélyek: értesítések, fényképek (logó, szolgáltatás-képek, bizonylat), biometria (zár).
 
 ## Tesztek
 ```bash
-flutter test      # 104 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
+flutter test      # 106 teszt: modellek, ViewModel-ek, az app indulása (widget-tesztek)
 flutter analyze
 ```
 - `test/model` – JSON-értelmezés, verzió-összehasonlítás, nyitvatartás / számla / foglalás modellek.

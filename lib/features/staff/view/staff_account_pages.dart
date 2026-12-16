@@ -403,6 +403,48 @@ class _AccountSecurityPageState extends ConsumerState<AccountSecurityPage> {
     }
   }
 
+  /// A törlés külön megerősítést és a jelszót kéri; sikernél a belépőre lépünk.
+  Future<void> _deleteAccount() async {
+    final l10n = AppLocalizations.of(context);
+    final router = GoRouter.of(context);
+    final password = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        final scheme = Theme.of(dialogContext).colorScheme;
+        return AlertDialog(
+          title: Text(l10n.deleteAccountTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.deleteAccountText),
+              const SizedBox(height: 16),
+              TextField(
+                controller: password,
+                obscureText: true,
+                autofocus: true,
+                decoration: InputDecoration(labelText: l10n.currentPassword),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(l10n.dialogCancel)),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: scheme.error, foregroundColor: scheme.onError, minimumSize: const Size(0, 44)),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.deleteAccountAction),
+            ),
+          ],
+        );
+      },
+    );
+    final value = password.text;
+    password.dispose();
+    if (confirmed != true || value.isEmpty) return;
+    if (await ref.read(staffAccountProvider.notifier).deleteAccount(value)) router.go('/');
+  }
+
   Future<void> _sendFeedback() async {
     if (_subject.text.trim().isEmpty || _message.text.trim().isEmpty) return;
     if (await ref.read(staffAccountProvider.notifier).sendFeedback(type: _type, subject: _subject.text, message: _message.text)) {
@@ -492,6 +534,26 @@ class _AccountSecurityPageState extends ConsumerState<AccountSecurityPage> {
                     onPressed: busy ? null : _sendFeedback,
                     child: Text(l10n.feedbackSend),
                   ),
+                ),
+              ],
+            ),
+          ),
+          StepSection(
+            number: 3,
+            title: l10n.deleteAccountTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.deleteAccountText, style: Theme.of(context).textTheme.bodyMedium),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                    side: BorderSide(color: Theme.of(context).colorScheme.error, width: 1.5),
+                  ),
+                  icon: const Icon(Icons.delete_forever_outlined),
+                  label: Text(l10n.deleteAccountAction),
+                  onPressed: busy ? null : _deleteAccount,
                 ),
               ],
             ),

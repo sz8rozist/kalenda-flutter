@@ -691,5 +691,8 @@
   "clockWorkTime": "Munkaidő",
   "clockedOutLabel": "Nincs bejelentkezve",
   "hoursWorkedLabel": "Ledolgozott",
-  "hoursPlannedLabel": "Tervezett"
+  "hoursPlannedLabel": "Tervezett",
+  "deleteAccountTitle": "Fiók törlése",
+  "deleteAccountText": "A fiókod és a hozzá tartozó adatok véglegesen törlődnek, ez nem vonható vissza. A megerősítéshez add meg a jelszavad.",
+  "deleteAccountAction": "Fiók végleges törlése"
 }

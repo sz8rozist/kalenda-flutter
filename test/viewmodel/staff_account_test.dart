@@ -32,6 +32,14 @@ class _FakeAccountRepository extends StaffAccountRepository {
   @override
   Future<void> changePassword({required String current, required String password}) async => calls.add('password');
 
+  bool deleteFails = false;
+
+  @override
+  Future<void> deleteAccount(String password) async {
+    if (deleteFails) throw StateError('wrong password');
+    calls.add('delete:$password');
+  }
+
   @override
   Future<void> createBusiness({
     required String name,
@@ -106,5 +114,33 @@ void main() {
     await viewModel.changePassword(current: 'regi', password: 'Uj-jelszo-1');
 
     expect(account.calls, ['forgot:anna@example.com', 'password']);
+  });
+
+  test('a fiók törlése elküldi a jelszót, és kilépteti a felhasználót', () async {
+    await container.read(staffSessionProvider.future);
+    container.read(staffSessionProvider.notifier).adopt(_user(owner: true));
+    await tokens.write('tok-1');
+
+    final ok = await container.read(staffAccountProvider.notifier).deleteAccount('Jelszo12345');
+
+    expect(ok, isTrue);
+    expect(account.calls, ['delete:Jelszo12345']);
+    expect(container.read(staffSessionProvider).value, isNull);
+    expect(await tokens.read(), isNull);
+  });
+
+  test('hibás jelszónál a fiók és a munkamenet megmarad, a hiba a flash-ben van', () async {
+    await container.read(staffSessionProvider.future);
+    container.read(staffSessionProvider.notifier).adopt(_user(owner: true));
+    await tokens.write('tok-1');
+    account.deleteFails = true;
+    container.listen(staffAccountProvider, (_, _) {}); // az autoDispose ViewModel állapota maradjon meg
+
+    final ok = await container.read(staffAccountProvider.notifier).deleteAccount('rossz');
+
+    expect(ok, isFalse);
+    expect(container.read(staffSessionProvider).value, isNotNull);
+    expect(await tokens.read(), 'tok-1');
+    expect(container.read(staffAccountProvider).flash?.error, isNotNull);
   });
 }

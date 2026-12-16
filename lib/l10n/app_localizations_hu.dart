@@ -2052,4 +2052,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get hoursPlannedLabel => 'Tervezett';
+
+  @override
+  String get deleteAccountTitle => 'Fiók törlése';
+
+  @override
+  String get deleteAccountText =>
+      'A fiókod és a hozzá tartozó adatok véglegesen törlődnek, ez nem vonható vissza. A megerősítéshez add meg a jelszavad.';
+
+  @override
+  String get deleteAccountAction => 'Fiók végleges törlése';
 }

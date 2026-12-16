@@ -32,6 +32,9 @@ class StaffAccountRepository {
 
   Future<void> forgotPassword(String email) => _api.call((d) => d.post('/auth/forgot-password', data: {'email': email.trim()}));
 
+  /// A fiók végleges törlése a jelszóval megerősítve (`DELETE /me`).
+  Future<void> deleteAccount(String password) => _api.call((d) => d.delete('/me', data: {'password': password}));
+
   Future<void> changePassword({required String current, required String password}) =>
       _api.call((d) => d.put('/me/password', data: {'current_password': current, 'password': password, 'password_confirmation': password}));
 

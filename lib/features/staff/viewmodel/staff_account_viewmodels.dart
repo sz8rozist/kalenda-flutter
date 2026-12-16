@@ -17,6 +17,12 @@ class StaffAccountViewModel extends ActionNotifier {
     ref.read(staffSessionProvider.notifier).adopt(result.user);
   });
 
+  /// Fiók törlése a jelszóval; sikernél a helyi munkamenet is megszűnik (a felület a belépőre vált), hibánál a kivétel a flash-ben marad.
+  Future<bool> deleteAccount(String password) => perform(() async {
+    await _repo.deleteAccount(password);
+    await ref.read(staffSessionProvider.notifier).sessionExpired();
+  });
+
   Future<bool> forgotPassword(String email) => perform(() => _repo.forgotPassword(email), success: FlashKind.saved);
 
   Future<bool> changePassword({required String current, required String password}) => perform(

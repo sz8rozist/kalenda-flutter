@@ -3870,6 +3870,24 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Tervezett'**
   String get hoursPlannedLabel;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fiók törlése'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountText.
+  ///
+  /// In hu, this message translates to:
+  /// **'A fiókod és a hozzá tartozó adatok véglegesen törlődnek, ez nem vonható vissza. A megerősítéshez add meg a jelszavad.'**
+  String get deleteAccountText;
+
+  /// No description provided for @deleteAccountAction.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fiók végleges törlése'**
+  String get deleteAccountAction;
 }
 
 class _AppLocalizationsDelegate

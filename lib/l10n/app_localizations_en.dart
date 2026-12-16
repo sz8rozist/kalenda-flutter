@@ -2058,4 +2058,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hoursPlannedLabel => 'Planned';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountText =>
+      'Your account and its data will be deleted permanently and this cannot be undone. Enter your password to confirm.';
+
+  @override
+  String get deleteAccountAction => 'Delete account permanently';
 }

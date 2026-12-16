@@ -691,5 +691,8 @@
   "clockWorkTime": "Working time",
   "clockedOutLabel": "Not clocked in",
   "hoursWorkedLabel": "Worked",
-  "hoursPlannedLabel": "Planned"
+  "hoursPlannedLabel": "Planned",
+  "deleteAccountTitle": "Delete account",
+  "deleteAccountText": "Your account and its data will be deleted permanently and this cannot be undone. Enter your password to confirm.",
+  "deleteAccountAction": "Delete account permanently"
 }
